@@ -1232,7 +1232,7 @@ body.m .modal-head { margin: -14px -14px 12px; padding: 14px 14px 12px; top: -14
 <body>
   <div id="app">
     <canvas id="world" aria-label="Tloris kazinoja"></canvas>
-    <div id="betaTag" aria-hidden="true">BETA v5.0<small>testna verzija</small></div>
+    <div id="betaTag" aria-hidden="true">BETA v5.2<small>testna verzija</small></div>
 
     <header id="hud"></header>
 
@@ -1292,14 +1292,14 @@ body.m .modal-head { margin: -14px -14px 12px; padding: 14px 14px 12px; top: -14
     <div id="modal" class="hidden"><div id="modalCard" class="modal-card"></div></div>
   </div>
 <script>
-/* ---- src/core/util.js ---- */
+/* ---- src/game/util.js ---- */
 /* =========================================================================
  * CASINO TYCOON — skupni imenski prostor, pomožne funkcije in vodilo dogodkov
  * ========================================================================= */
 window.CT = window.CT || {};
 </script>
 <script>
-/* ---- src/core/i18n.js (v5.0) ---- */
+/* ---- src/i18n/i18n.js ---- */
 /* =========================================================================
  * CASINO TYCOON — jeziki (SL / EN). Slovenščina je izvorni jezik v kodi;
  * angleščina se uporabi na izrisanem vmesniku (DOM in platno) prek slovarja.
@@ -1425,6 +1425,7 @@ window.CT = window.CT || {};
 
 </script>
 <script>
+/* ---- src/game/core.js ---- */
 
 (function (CT) {
   'use strict';
@@ -1530,7 +1531,7 @@ window.CT = window.CT || {};
   };
 })(window.CT);
 
-/* ---- src/data/config.js ---- */
+/* ---- src/cfg/config.js ---- */
 /* =========================================================================
  * CASINO TYCOON — podatkovni model: cone, naprave, profili gostov, osebje
  * Vse številke na enem mestu, da je ekonomijo enostavno uravnotežiti.
@@ -2062,7 +2063,7 @@ window.CT = window.CT || {};
   CT.CFG = CFG;
 })(window.CT);
 
-/* ---- src/data/items2.js ---- */
+/* ---- src/cfg/items2.js ---- */
 /* =========================================================================
  * CASINO TYCOON v4.0 — razširjen katalog: več avtomatov (stil Novomatic/IGT, mehanski
  * na ročko), poker in kolo sreče, več dekorja, Pulse arena z video wallom, varnostniki,
@@ -2364,7 +2365,7 @@ window.CT = window.CT || {};
   };
 })(window.CT);
 
-/* ---- src/engine/probability.js ---- */
+/* ---- src/sim/probability.js ---- */
 /* =========================================================================
  * CASINO TYCOON — verjetnostni modeli iger
  * Avtomati: diskretne izplačilne tabele, umerjene na ciljni RTP.
@@ -2608,7 +2609,7 @@ window.CT = window.CT || {};
   CT.Prob = Prob;
 })(window.CT);
 
-/* ---- src/engine/grid.js ---- */
+/* ---- src/sim/grid.js ---- */
 /* =========================================================================
  * CASINO TYCOON — mreža resorta: nadstropja, cone, odtisi naprav, sedeži,
  * postavitev, poti in dvigalo.
@@ -2926,7 +2927,7 @@ window.CT = window.CT || {};
   CT.Grid = Grid;
 })(window.CT);
 
-/* ---- src/engine/state.js ---- */
+/* ---- src/sim/state.js ---- */
 /* =========================================================================
  * CASINO TYCOON — stanje igre: ustvarjanje, hidracija in izpeljane vrednosti
  * ========================================================================= */
@@ -3138,7 +3139,7 @@ window.CT = window.CT || {};
   CT.State = State;
 })(window.CT);
 
-/* ---- src/engine/economy.js ---- */
+/* ---- src/econ/economy.js ---- */
 /* =========================================================================
  * CASINO TYCOON — ekonomija: knjiženje, nakupi, prostor, osebje, posojila,
  * urni stroški in dnevni zaključek. Vse akcije igralca gredo skozi ta modul.
@@ -3527,7 +3528,7 @@ window.CT = window.CT || {};
   CT.Econ = Econ;
 })(window.CT);
 
-/* ---- src/engine/guests.js ---- */
+/* ---- src/sim/guests.js ---- */
 /* =========================================================================
  * CASINO TYCOON — gostje: prihod, odločanje, potrebe, razpoloženje, odhod
  * Stanja: arrive → seek → walk → play / eat / use / sleep → … → leave → gone
@@ -4249,7 +4250,7 @@ window.CT = window.CT || {};
   CT.Guests = G;
 })(window.CT);
 
-/* ---- src/engine/sim.js ---- */
+/* ---- src/sim/sim.js ---- */
 /* =========================================================================
  * CASINO TYCOON — simulacija: čas, igre (verjetnost), delivci, urni obračun
  * Logika ne pozna DOM-a; vizualne in zvočne odzive sporoča prek CT.Events.
@@ -4561,7 +4562,7 @@ window.CT = window.CT || {};
   CT.Sim = Sim;
 })(window.CT);
 
-/* ---- src/engine/maintenance.js ---- */
+/* ---- src/sim/maintenance.js ---- */
 /* =========================================================================
  * CASINO TYCOON — okvare naprav in serviser
  *
@@ -4826,7 +4827,7 @@ window.CT = window.CT || {};
   CT.Maint = M;
 })(window.CT);
 
-/* ---- src/engine/staff.js ---- */
+/* ---- src/sim/staff.js ---- */
 /* =========================================================================
  * CASINO TYCOON — osebje na terenu: natakarji in hišni serviserji
  *
@@ -5132,7 +5133,7 @@ window.CT = window.CT || {};
   CT.Staff = St;
 })(window.CT);
 
-/* ---- src/engine/tiles.js ---- */
+/* ---- src/sim/tiles.js ---- */
 /* =========================================================================
  * CASINO TYCOON — tla: kazino tepihi, marmor, parket, terasa, mozaik
  * Polaganje po poljih zakupljenega prostora. Lepša tla dvignejo prestiž
@@ -5285,7 +5286,7 @@ window.CT = window.CT || {};
   CT.Tiles = T;
 })(window.CT);
 
-/* ---- src/engine/queue.js ---- */
+/* ---- src/sim/queue.js ---- */
 /* =========================================================================
  * CASINO TYCOON — vrste čakajočih pred priljubljenimi (nadgrajenimi) napravami
  *
@@ -5385,7 +5386,7 @@ window.CT = window.CT || {};
   CT.Queue = Q;
 })(window.CT);
 
-/* ---- src/engine/arena.js ---- */
+/* ---- src/sim/arena.js ---- */
 /* =========================================================================
  * CASINO TYCOON — Športna arena (3. nadstropje)
  * Prenosi tekem na velikem LED platnu: urnik tekem, rezultat v živo, goli.
@@ -5511,7 +5512,7 @@ window.CT = window.CT || {};
   CT.Arena = A;
 })(window.CT);
 
-/* ---- src/engine/venue.js ---- */
+/* ---- src/sim/venue.js ---- */
 /* =========================================================================
  * CASINO TYCOON v4.0 — varnost (incidenti, varnostniki, kamere), oder (koncerti,
  * gala večerje) in nove igre (poker proti hiši, kolo sreče).
@@ -5782,7 +5783,7 @@ window.CT = window.CT || {};
   CT.Venue = V;
 })(window.CT);
 
-/* ---- src/engine/sites.js ---- */
+/* ---- src/sim/sites.js ---- */
 /* =========================================================================
  * CASINO TYCOON — lokacije (v3.7)
  * Ko dosežeš raven 5, lahko kupiš novo lokacijo (Las Vegas, Macau, Dubaj):
@@ -6059,7 +6060,7 @@ window.CT = window.CT || {};
   CT.Sites = Sites;
 })(window.CT);
 
-/* ---- src/render/sprites.js ---- */
+/* ---- src/sprites/sprites.js ---- */
 /* =========================================================================
  * CASINO TYCOON — proceduralni izometrični sprite-i (brez zunanjih slik)
  * Vsaka naprava se riše v lokalnem okviru (Grid.frame), zato je risanje
@@ -6446,12 +6447,12 @@ window.CT = window.CT || {};
   function terminal(ctx, r, dir, def, v, on) {
     box(ctx, r, 8, 16, '#232a3a');
     const f = face(r, dir, 8, 16);
-    if (f) {
+    if (f) S.dyn(ctx, (ctx) => {
       if (on) glow(ctx, def.accent, 10);
       quadOn(ctx, f, 0.12, 0.3, 0.88, 0.9, on ? def.accent : '#1a2433');
       noGlow(ctx);
       if (on) quadOn(ctx, f, 0.2, 0.45, 0.5, 0.75, 'rgba(255,255,255,0.55)');
-    }
+    });
   }
 
   function wheel(ctx, tx, ty, z, rT, angle, ballA, small) {
@@ -6577,14 +6578,16 @@ window.CT = window.CT || {};
         const f = face(b, fr.dir, 8, 30);
         if (f) {
           quadOn(ctx, f, 0.08, 0.3, 0.92, 0.95, '#06080c');
-          if (on) glow(ctx, def.accent, 12);
-          quadOn(ctx, f, 0.13, 0.38, 0.87, 0.88, on ? '#0f5132' : '#0b1f17');
-          noGlow(ctx);
-          quadOn(ctx, f, 0.22, 0.5, 0.42, 0.8, '#f8f8f2');
-          quadOn(ctx, f, 0.5, 0.5, 0.7, 0.8, '#f8f8f2');
-          quadOn(ctx, f, 0.0, 0.03, 1, 0.1, on ? def.accent : shade(def.accent, -0.5));
+          S.dyn(ctx, (ctx) => {
+            if (on) glow(ctx, def.accent, 12);
+            quadOn(ctx, f, 0.13, 0.38, 0.87, 0.88, on ? '#0f5132' : '#0b1f17');
+            noGlow(ctx);
+            quadOn(ctx, f, 0.22, 0.5, 0.42, 0.8, '#f8f8f2');
+            quadOn(ctx, f, 0.5, 0.5, 0.7, 0.8, '#f8f8f2');
+            quadOn(ctx, f, 0.0, 0.03, 1, 0.1, on ? def.accent : shade(def.accent, -0.5));
+          });
         }
-        box(ctx, inset(b, 0.2), 38, 4, on ? def.accent : '#2d3a2f');
+        S.dyn(ctx, (ctx) => box(ctx, inset(b, 0.2), 38, 4, on ? def.accent : '#2d3a2f'));
       }]);
     }
   };
@@ -6630,20 +6633,22 @@ window.CT = window.CT || {};
     etgBase(ctx, it, def, fr, v, els, (c) => {
       cylinder(ctx, c[0], c[1], 8, 18, 0.72, '#3a1616', '#5a1e1e');
       isoEllipse(ctx, c[0], c[1], 18.5, 0.6, '#0e4d2a');
-      const rolling = v.active && v.t % 3 < 0.9;
-      const last = v.last || [3, 5, 6];
-      const offs = [[-0.22, -0.05], [0.18, -0.16], [0.02, 0.2]];
-      offs.forEach((o, i) => {
-        const val = rolling ? 1 + Math.floor((v.t * 11 + i * 7) % 6) : last[i];
-        const j = rolling ? Math.sin(v.t * 30 + i) * 0.05 : 0;
-        die(ctx, c[0] + o[0] + j, c[1] + o[1], 18 + (rolling ? Math.abs(Math.sin(v.t * 12 + i)) * 10 : 0), 0.22, val);
+      S.dyn(ctx, (ctx) => {
+        const rolling = v.active && v.t % 3 < 0.9;
+        const last = v.last || [3, 5, 6];
+        const offs = [[-0.22, -0.05], [0.18, -0.16], [0.02, 0.2]];
+        offs.forEach((o, i) => {
+          const val = rolling ? 1 + Math.floor((v.t * 11 + i * 7) % 6) : last[i];
+          const j = rolling ? Math.sin(v.t * 30 + i) * 0.05 : 0;
+          die(ctx, c[0] + o[0] + j, c[1] + o[1], 18 + (rolling ? Math.abs(Math.sin(v.t * 12 + i)) * 10 : 0), 0.22, val);
+        });
+        const p = P(c[0], c[1], 26);
+        ctx.fillStyle = 'rgba(255,220,180,0.10)';
+        ctx.beginPath();
+        ctx.ellipse(p[0], p[1] - 4, 40, 26, 0, Math.PI, 0);
+        ctx.ellipse(p[0], p[1] - 4, 40, 20, 0, 0, Math.PI);
+        ctx.fill();
       });
-      const p = P(c[0], c[1], 26);
-      ctx.fillStyle = 'rgba(255,220,180,0.10)';
-      ctx.beginPath();
-      ctx.ellipse(p[0], p[1] - 4, 40, 26, 0, Math.PI, 0);
-      ctx.ellipse(p[0], p[1] - 4, 40, 20, 0, 0, Math.PI);
-      ctx.fill();
     });
   };
 
@@ -6695,17 +6700,18 @@ window.CT = window.CT || {};
         const z0 = [fp(0.15, 0.22), fp(0.33, 0.22), fp(0.33, 0.92), fp(0.15, 0.92)];
         poly(ctx, z0, 'rgba(10,138,58,0.9)', 'rgba(255,255,255,0.35)', 0.4);
         const wc = fr.pt(W - 0.55, (Dd - 0.6) / 2);
-        wheel(ctx, wc[0], wc[1], fz + 1, 0.34, v.anim.a, v.anim.b, true);
+        S.dyn(ctx, (ctx) => wheel(ctx, wc[0], wc[1], fz + 1, 0.34, v.anim.a, v.anim.b, true));
       } else if (variant === 'blackjack') {
         for (let i = 0; i < 5; i++) {
           const lu = 0.42 + i * 0.54;
           const lv = 0.3 + Math.abs(i - 2) * 0.08;
           const t = fr.pt(lu, lv);
           isoEllipse(ctx, t[0], t[1], fz + 0.5, 0.1, null, 'rgba(255,255,255,0.55)', 0.8);
-          if (v.active && v.occ[i]) {
+          S.dyn(ctx, (ctx) => {
+            if (!(v.active && v.occ[i])) return;
             card(ctx, fr, lu - 0.04, lv + 0.16, fz + 0.8, i % 2 === 0);
             card(ctx, fr, lu + 0.06, lv + 0.18, fz + 1.2, false);
-          }
+          });
         }
         if (v.active) {
           card(ctx, fr, W / 2 - 0.08, 0.95, fz + 0.8, true);
@@ -6715,15 +6721,17 @@ window.CT = window.CT || {};
         box(ctx, shoe, fz, 5, '#6b1b1b');
       } else if (variant === 'poker') {
         // 5 skupnih kart na sredini, žetoni pred igralci
-        for (let i = 0; i < 5; i++) {
-          const open = v.active && (i < 3 || ((Math.floor(v.t * 0.5) + i) % 3 !== 0));
-          if (v.active) card(ctx, fr, W / 2 - 0.62 + i * 0.31, 0.78, fz + 0.8, open);
-        }
+        S.dyn(ctx, (ctx) => {
+          for (let i = 0; i < 5; i++) {
+            const open = v.active && (i < 3 || ((Math.floor(v.t * 0.5) + i) % 3 !== 0));
+            if (v.active) card(ctx, fr, W / 2 - 0.62 + i * 0.31, 0.78, fz + 0.8, open);
+          }
+        });
         for (let i = 0; i < Math.min(W + 1, 5); i++) {
           const lu = 0.4 + i * (W - 0.8) / Math.max(1, Math.min(W + 1, 5) - 1);
           const t = fr.pt(lu, 0.3);
           isoEllipse(ctx, t[0], t[1], fz + 0.5, 0.12, null, 'rgba(255,215,120,0.7)', 0.9);
-          if (v.active && v.occ[i % v.occ.length]) { card(ctx, fr, lu - 0.05, 0.38, fz + 0.9, false); card(ctx, fr, lu + 0.05, 0.4, fz + 1.2, false); }
+          S.dyn(ctx, (ctx) => { if (v.active && v.occ[i % v.occ.length]) { card(ctx, fr, lu - 0.05, 0.38, fz + 0.9, false); card(ctx, fr, lu + 0.05, 0.4, fz + 1.2, false); } });
         }
         const pot = fr.pt(W / 2, 0.5);
         chips(ctx, pot[0], pot[1], fz, 6, ['#e74c3c', '#f1c40f', '#2ecc71']);
@@ -6733,6 +6741,7 @@ window.CT = window.CT || {};
         const cols = ['#ffd34d', '#e63946', '#2f8cff', '#06d6a0', '#ff8c1a', '#9b5de5', '#f4f1de', '#ef476f'];
         const spin = v.active ? v.t * 2.4 : 0.4;
         const rT = 0.78;
+        S.dyn(ctx, (ctx) => {
         for (let k = 0; k < 24; k++) {
           const a0 = spin + (k / 24) * Math.PI * 2, a1 = spin + ((k + 1) / 24) * Math.PI * 2;
           const q = [P(wc[0], wc[1], fz + 1.4), P(wc[0] + Math.cos(a0) * rT, wc[1] + Math.sin(a0) * rT, fz + 1.4), P(wc[0] + Math.cos((a0 + a1) / 2) * rT, wc[1] + Math.sin((a0 + a1) / 2) * rT, fz + 1.4), P(wc[0] + Math.cos(a1) * rT, wc[1] + Math.sin(a1) * rT, fz + 1.4)];
@@ -6742,6 +6751,7 @@ window.CT = window.CT || {};
         isoEllipse(ctx, wc[0], wc[1], fz + 1.8, 0.1, '#ffd34d');
         const pt = P(wc[0] + rT, wc[1], fz + 3);
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(pt[0] + 6, pt[1] - 3); ctx.lineTo(pt[0] - 3, pt[1]); ctx.lineTo(pt[0] + 6, pt[1] + 3); ctx.closePath(); ctx.fill();
+        });
       } else {
         const zb = [fp(0.4, 0.2), fp(1.4, 0.2), fp(1.4, 0.75), fp(0.4, 0.75)];
         const zp = [fp(1.6, 0.2), fp(2.6, 0.2), fp(2.6, 0.75), fp(1.6, 0.75)];
@@ -6761,12 +6771,13 @@ window.CT = window.CT || {};
       chips(ctx, tray[0] - 0.12, tray[1], fz, 4, ['#e74c3c', '#2ecc71', '#3498db']);
       chips(ctx, tray[0] + 0.12, tray[1], fz, 5, ['#f1c40f', '#111111', '#ecf0f1']);
       for (let i = 0; i < W; i++) {
-        if (v.occ[i]) {
+        S.dyn(ctx, (ctx) => {
+          if (!v.occ[i]) return;
           const t = fr.pt(i + 0.5, 0.12);
           chips(ctx, t[0], t[1], fz, 2 + ((it.uid + i) % 4), ['#9b59b6', '#f1c40f', '#e67e22']);
-        }
+        });
       }
-      // lučka nad mizo
+      // lučka nad mizo (stanje delivca je v ključu peke; pri peki gre v zgornjo plast nad karte in kolo)
       const lc = fr.pt(W / 2, (Dd - 0.6) / 2);
       const lp = P(lc[0], lc[1], fz + 1);
       const g = ctx.createRadialGradient(lp[0], lp[1], 2, lp[0], lp[1], 60);
@@ -6792,18 +6803,20 @@ window.CT = window.CT || {};
           const t = fr.pt(i + 0.5, lv);
           const seatIdx = k === 0 ? i : fr.W + i;
           isoEllipse(ctx, t[0], t[1], 13.5, 0.11, '#ffffff', 'rgba(0,0,0,0.25)', 0.5);
-          if (v.occ[seatIdx]) isoEllipse(ctx, t[0], t[1], 14, 0.06, ['#c0392b', '#e67e22', '#27ae60'][(it.uid + i + k) % 3]);
+          S.dyn(ctx, (ctx) => v.occ[seatIdx] && isoEllipse(ctx, t[0], t[1], 14, 0.06, ['#c0392b', '#e67e22', '#27ae60'][(it.uid + i + k) % 3]));
         });
       }
       const c = fr.pt(fr.W / 2, fr.D / 2);
       const p = P(c[0], c[1], 13);
       ctx.fillStyle = '#f5f0e0';
       ctx.fillRect(p[0] - 1, p[1] - 8, 2, 8);
-      const fl = 0.7 + 0.3 * Math.sin(v.t * 9 + it.uid);
-      glow(ctx, '#ffb347', 12);
-      ctx.fillStyle = 'rgba(255,190,90,' + fl.toFixed(2) + ')';
-      ctx.beginPath(); ctx.ellipse(p[0], p[1] - 10, 1.8, 3, 0, 0, Math.PI * 2); ctx.fill();
-      noGlow(ctx);
+      S.dyn(ctx, (ctx) => {
+        const fl = 0.7 + 0.3 * Math.sin(v.t * 9 + it.uid);
+        glow(ctx, '#ffb347', 12);
+        ctx.fillStyle = 'rgba(255,190,90,' + fl.toFixed(2) + ')';
+        ctx.beginPath(); ctx.ellipse(p[0], p[1] - 10, 1.8, 3, 0, 0, Math.PI * 2); ctx.fill();
+        noGlow(ctx);
+      });
     }]);
   };
 
@@ -6834,13 +6847,14 @@ window.CT = window.CT || {};
         noGlow(ctx);
       }
       for (let i = 0; i < fr.W; i++) {
-        if (v.occ[i]) {
+        S.dyn(ctx, (ctx) => {
+          if (!v.occ[i]) return;
           const t = fr.pt(i + 0.5, 0.18);
           const p = P(t[0], t[1], 22);
           ctx.fillStyle = 'rgba(255,255,255,0.75)';
           ctx.beginPath(); ctx.moveTo(p[0] - 3, p[1] - 7); ctx.lineTo(p[0] + 3, p[1] - 7); ctx.lineTo(p[0], p[1] - 3); ctx.fill();
           ctx.fillRect(p[0] - 0.5, p[1] - 3, 1, 3);
-        }
+        });
       }
     }]);
   };
@@ -6854,7 +6868,7 @@ window.CT = window.CT || {};
       const s1 = fr.pt(0.6, fr.D - 0.32), s2 = fr.pt(1.4, fr.D - 0.32);
       [s1, s2].forEach((s, i) => {
         isoEllipse(ctx, s[0], s[1], 24.3, 0.16, '#222');
-        if (v.ok && v.busy) {
+        if (v.ok && v.busy) S.dyn(ctx, (ctx) => {
           const fl = 0.6 + 0.4 * Math.sin(v.t * 17 + i * 2);
           glow(ctx, '#ff8c42', 10);
           isoEllipse(ctx, s[0], s[1], 25, 0.1 * fl + 0.03, 'rgba(255,120,40,0.9)');
@@ -6865,14 +6879,15 @@ window.CT = window.CT || {};
             ctx.fillStyle = 'rgba(235,240,245,' + (0.35 * (1 - ph)).toFixed(2) + ')';
             ctx.beginPath(); ctx.arc(p[0] + Math.sin(ph * 6 + k) * 4, p[1], 4 + ph * 6, 0, Math.PI * 2); ctx.fill();
           }
-        }
+        });
       });
     }]);
     els.push([S.dkr(side) + 0.2, () => box(ctx, side, 0, 24, '#8e98a3', { top: '#c9d0d6' })]);
     if (v.ok) {
       els.push([S.dkp(cook[0], cook[1]), () => {
         const p = P(cook[0], cook[1], 0);
-        S.person(ctx, p[0], p[1], { style: 'cook', skin: '#ffdbac', phase: v.t, walking: v.busy });
+        if (v.busy) S.dyn(ctx, (ctx) => S.person(ctx, p[0], p[1], { style: 'cook', skin: '#ffdbac', phase: v.t, walking: true }));
+        else S.person(ctx, p[0], p[1], { style: 'cook', skin: '#ffdbac', phase: v.t, walking: false });
       }]);
     }
   };
@@ -6930,24 +6945,26 @@ window.CT = window.CT || {};
       ctx.fillStyle = lit ? '#ffe3a3' : '#6b5a3a';
       ctx.beginPath(); ctx.moveTo(lp[0] - 5, lp[1]); ctx.lineTo(lp[0] + 5, lp[1]); ctx.lineTo(lp[0] + 3, lp[1] - 6); ctx.lineTo(lp[0] - 3, lp[1] - 6); ctx.fill();
       noGlow(ctx);
-      if (v.sleeping) {
+      if (v.sleeping) S.dyn(ctx, (ctx) => {
         const bc = fr.pt(fr.W / 2 + (suite ? 0.35 : 0), fr.D - 0.5);
         const bp = P(bc[0], bc[1], 30 + (v.t * 8) % 14);
         ctx.font = 'bold 11px system-ui, sans-serif';
         ctx.fillStyle = 'rgba(200,220,255,0.9)';
         ctx.textAlign = 'center';
         ctx.fillText('Z z z', bp[0], bp[1]);
-      }
+      });
     }]);
     if (suite) {
       const jc = fr.pt(0.55, 0.65);
       els.push([S.dkp(jc[0], jc[1]), () => {
         cylinder(ctx, jc[0], jc[1], 0, 8, 0.42, '#d9d2c5', '#efe9dd');
         isoEllipse(ctx, jc[0], jc[1], 8.3, 0.34, '#4fc3f7');
-        for (let k = 0; k < 2; k++) {
-          const ph = (v.t * 0.5 + k / 2) % 1;
-          isoEllipse(ctx, jc[0], jc[1], 8.5, 0.05 + ph * 0.28, null, 'rgba(255,255,255,' + (0.6 * (1 - ph)).toFixed(2) + ')', 0.8);
-        }
+        S.dyn(ctx, (ctx) => {
+          for (let k = 0; k < 2; k++) {
+            const ph = (v.t * 0.5 + k / 2) % 1;
+            isoEllipse(ctx, jc[0], jc[1], 8.5, 0.05 + ph * 0.28, null, 'rgba(255,255,255,' + (0.6 * (1 - ph)).toFixed(2) + ')', 0.8);
+          }
+        });
       }]);
     }
     const mat = fr.rect(fr.W / 2 - 0.35, 0.02, fr.W / 2 + 0.35, 0.22);
@@ -6963,6 +6980,7 @@ window.CT = window.CT || {};
       const c = fr.pt(0.5, 0.5);
       const base = P(c[0], c[1], 11);
       const topP = P(c[0], c[1], 48);
+      S.dyn(ctx, (ctx) => {
       const sway = Math.sin(v.t * 1.3 + it.uid) * 2;
       ctx.strokeStyle = '#7a5230';
       ctx.lineWidth = 3;
@@ -6979,6 +6997,8 @@ window.CT = window.CT || {};
         ctx.quadraticCurveTo(topP[0] + sway + Math.cos(a) * 9, topP[1] - 6, ex, ey);
         ctx.stroke();
       }
+      ctx.lineCap = 'butt';
+      });
     }]);
   };
 
@@ -6987,6 +7007,7 @@ window.CT = window.CT || {};
       const c = fr.pt(fr.W / 2, fr.D / 2);
       cylinder(ctx, c[0], c[1], 0, 11, 0.9, '#bfc6cc', '#e3e7ea');
       isoEllipse(ctx, c[0], c[1], 11.3, 0.78, '#3fa9d6');
+      S.dyn(ctx, (ctx) => {
       for (let k = 0; k < 3; k++) {
         const ph = (v.t * 0.4 + k / 3) % 1;
         isoEllipse(ctx, c[0], c[1], 11.5, 0.2 + ph * 0.55, null, 'rgba(255,255,255,' + (0.5 * (1 - ph)).toFixed(2) + ')', 0.8);
@@ -7002,6 +7023,7 @@ window.CT = window.CT || {};
         const dy = Math.sin(a) * ph * 17 - (Math.sin(ph * Math.PI) * 16 - ph * 20);
         ctx.beginPath(); ctx.arc(top[0] + dx, top[1] + dy, 1.4, 0, Math.PI * 2); ctx.fill();
       }
+      });
     }]);
   };
 
@@ -7021,9 +7043,11 @@ window.CT = window.CT || {};
       ctx.strokeStyle = '#d4af37';
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(p[0] + 4, p[1] - 22); ctx.lineTo(p[0] + 11, p[1] - 38); ctx.stroke();
-      const sp = 0.5 + 0.5 * Math.sin(v.t * 3 + it.uid);
-      ctx.fillStyle = 'rgba(255,255,220,' + sp.toFixed(2) + ')';
-      ctx.beginPath(); ctx.arc(p[0] + 12, p[1] - 40, 2.2, 0, Math.PI * 2); ctx.fill();
+      S.dyn(ctx, (ctx) => {
+        const sp = 0.5 + 0.5 * Math.sin(v.t * 3 + it.uid);
+        ctx.fillStyle = 'rgba(255,255,220,' + sp.toFixed(2) + ')';
+        ctx.beginPath(); ctx.arc(p[0] + 12, p[1] - 40, 2.2, 0, Math.PI * 2); ctx.fill();
+      });
     }]);
   };
 
@@ -7043,11 +7067,13 @@ window.CT = window.CT || {};
       ctx.fillRect(pm[0] - 6, pm[1] - 10, 12, 10);
       ctx.fillStyle = '#c0392b';
       ctx.fillRect(pm[0] - 4, pm[1] - 8, 3, 3);
-      for (let k = 0; k < 3; k++) {
-        const ph = (v.t * 0.5 + k / 3) % 1;
-        ctx.fillStyle = 'rgba(240,240,240,' + (0.3 * (1 - ph)).toFixed(2) + ')';
-        ctx.beginPath(); ctx.arc(pm[0] + Math.sin(ph * 5) * 3, pm[1] - 14 - ph * 26, 3 + ph * 4, 0, Math.PI * 2); ctx.fill();
-      }
+      S.dyn(ctx, (ctx) => {
+        for (let k = 0; k < 3; k++) {
+          const ph = (v.t * 0.5 + k / 3) % 1;
+          ctx.fillStyle = 'rgba(240,240,240,' + (0.3 * (1 - ph)).toFixed(2) + ')';
+          ctx.beginPath(); ctx.arc(pm[0] + Math.sin(ph * 5) * 3, pm[1] - 14 - ph * 26, 3 + ph * 4, 0, Math.PI * 2); ctx.fill();
+        }
+      });
     }]);
     els.push([S.dkp(cook[0], cook[1]), () => {
       const p = P(cook[0], cook[1], 0);
@@ -7064,7 +7090,7 @@ window.CT = window.CT || {};
       for (let i = 0; i < fr.W; i++) {
         const t = fr.pt(i + 0.5, 0.2);
         isoEllipse(ctx, t[0], t[1], 20.4, 0.12, '#fff', 'rgba(0,0,0,0.2)', 0.5);
-        if (v.occ[i]) isoEllipse(ctx, t[0], t[1], 20.8, 0.07, ['#e67e22', '#27ae60', '#c0392b'][(it.uid + i) % 3]);
+        S.dyn(ctx, (ctx) => v.occ[i] && isoEllipse(ctx, t[0], t[1], 20.8, 0.07, ['#e67e22', '#27ae60', '#c0392b'][(it.uid + i) % 3]));
       }
       const sc = fr.pt(fr.W / 2, 0.5);
       const sp = P(sc[0], sc[1], 58);
@@ -7117,10 +7143,10 @@ window.CT = window.CT || {};
       els.push([S.dkr(cab), () => {
         box(ctx, cab, 0, 34, '#90a4ae', { top: '#b0bec5' });
         const f = face(cab, fr.dir, 0, 34);
-        if (f) {
+        if (f) S.dyn(ctx, (ctx) => {
           quadOn(ctx, f, 0.25, 0.05, 0.75, 0.85, v.occ[i] ? '#c0392b' : '#78909c');
           quadOn(ctx, f, 0.62, 0.42, 0.68, 0.5, '#eceff1');
-        }
+        });
       }]);
     }
     els.push([99, () => {
@@ -7136,9 +7162,11 @@ window.CT = window.CT || {};
       box(ctx, r, 0, 40, def.color, { top: '#2b4a75' });
       const f = face(r, fr.dir, 0, 40);
       if (f) {
-        glow(ctx, def.accent, 10);
-        quadOn(ctx, f, 0.15, 0.55, 0.85, 0.85, v.occ[0] ? '#2ecc71' : '#1e8449');
-        noGlow(ctx);
+        S.dyn(ctx, (ctx) => {
+          glow(ctx, def.accent, 10);
+          quadOn(ctx, f, 0.15, 0.55, 0.85, 0.85, v.occ[0] ? '#2ecc71' : '#1e8449');
+          noGlow(ctx);
+        });
         quadOn(ctx, f, 0.2, 0.3, 0.8, 0.45, '#0b1626');
         quadOn(ctx, f, 0.3, 0.18, 0.7, 0.22, '#111');
       }
@@ -7183,6 +7211,7 @@ window.CT = window.CT || {};
       g.addColorStop(1, '#5fd1f5');
       poly(ctx, pts, g, '#b9e8ff', 1);
       // valovanje
+      S.dyn(ctx, (ctx) => {
       ctx.strokeStyle = 'rgba(255,255,255,0.35)';
       ctx.lineWidth = 1;
       for (let k = 0; k < 7; k++) {
@@ -7206,6 +7235,7 @@ window.CT = window.CT || {};
       ctx.strokeStyle = '#d9dde2';
       ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(lp[0] - 3, lp[1]); ctx.lineTo(lp[0] - 3, lp[1] - 12); ctx.quadraticCurveTo(lp[0], lp[1] - 16, lp[0] + 3, lp[1] - 12); ctx.lineTo(lp[0] + 3, lp[1]); ctx.stroke();
+      });
     }]);
   };
 
@@ -7238,6 +7268,7 @@ window.CT = window.CT || {};
         quadOn(ctx, f, 0.42, 0.55, 0.58, 0.75, 'rgba(255,210,140,0.9)');
         noGlow(ctx);
       }
+      S.dyn(ctx, (ctx) => {
       for (let k = 0; k < 3; k++) {
         const ph = (v.t * 0.35 + k / 3) % 1;
         const c = fr.pt(fr.W * 0.75, 0.8);
@@ -7245,6 +7276,7 @@ window.CT = window.CT || {};
         ctx.fillStyle = 'rgba(255,255,255,' + (0.25 * (1 - ph)).toFixed(2) + ')';
         ctx.beginPath(); ctx.arc(p[0], p[1], 5 + ph * 8, 0, Math.PI * 2); ctx.fill();
       }
+      });
     }]);
     for (let i = 0; i < fr.W; i++) {
       const bed = fr.rect(i + 0.15, 0.08, i + 0.85, 0.5);
@@ -7264,13 +7296,53 @@ window.CT = window.CT || {};
   /**
    * Nariše napravo. v = pogled { t, active, occ[], dealer, ok, busy, last, pool, sleeping, anim }.
    */
+  /* ---------- v5.2: način risanja za peko ----------
+   * all     = vse (kot prej)
+   * static  = samo nepremični deli (ohišja, mize, okrasje) — to se speče v sliko
+   * dynamic = samo deli, označeni s S.dyn (zasloni, lučke, utripi, sedeči gostje …)
+   * V načinu dynamic slog dobi prazen kontekst (GHOST), zato se nariše le to, kar je v S.dyn. */
+  S.drawMode = 'all';
+  S._real = null;
+  const NOOP = function () {};
+  const GRAD = { addColorStop: NOOP };
+  const GHOST = {};
+  ['beginPath', 'closePath', 'moveTo', 'lineTo', 'arc', 'arcTo', 'ellipse', 'rect', 'roundRect', 'quadraticCurveTo', 'bezierCurveTo',
+    'fill', 'stroke', 'clip', 'fillRect', 'strokeRect', 'clearRect', 'fillText', 'strokeText', 'drawImage', 'putImageData',
+    'save', 'restore', 'translate', 'scale', 'rotate', 'transform', 'setTransform', 'resetTransform', 'setLineDash'].forEach((k) => { GHOST[k] = NOOP; });
+  GHOST.createLinearGradient = GHOST.createRadialGradient = GHOST.createConicGradient = GHOST.createPattern = () => GRAD;
+  GHOST.measureText = () => ({ width: 0 });
+  GHOST.getLineDash = () => [];
+  GHOST.getTransform = () => new DOMMatrix();
+  S.GHOST = GHOST;
+  /** Dinamičen del naprave: v static se izpusti, v dynamic se nariše na pravi kontekst. */
+  S._seg = 0;
+  S._dynDepth = 0;
+  S.dyn = function (ctx, fn) {
+    const m = S.drawMode;
+    // meja plasti peke: vsak klic na najvišji ravni začne novo statično plast (S._seg)
+    if (m === 'static') { S._seg++; if (S._onSeg) S._onSeg(); return; }
+    S._dynDepth++;
+    try { fn(ctx === GHOST ? S._real : ctx); } finally { S._dynDepth--; }
+    if (m === 'dynamic' && S._dynDepth === 0) { S._seg++; if (S._onSeg) S._onSeg(); }
+  };
+
+  /** Nariše napravo; s peko (bake.js) se nepremični del kopira iz pečene slike. */
   S.drawItem = function (ctx, it, v) {
+    if (S.bakeDraw && !v.icon && S.drawMode === 'all' && S.bakeDraw(ctx, it, v)) return;
+    drawItemRaw(ctx, it, v);
+  };
+  /** Risanje brez peke (v trenutnem načinu S.drawMode). */
+  function drawItemRaw(ctx0, it, v) {
+    const dynMode = S.drawMode === 'dynamic';
+    if (dynMode) S._real = ctx0;
+    const ctx = dynMode ? GHOST : ctx0;
     const def = CFG.ITEMS[it.type];
     const s = Grid.size(def, it.rot);
     const fr = Grid.frame({ x: it.x, y: it.y, w: s[0], h: s[1] }, Grid.dir(it.rot));
     const els = [];
     const fn = D[def.style];
     if (!fn) return;
+    S._seg = 0; // v5.2: števec plasti peke (glej S.dyn)
     fn(ctx, it, def, fr, v, els);
     if (!v.icon && def.style !== 'pool' && def.style !== 'loungeSofa' && def.style !== 'toilet' && def.group !== 'hotel') {
       // mehka senca (zamaknjena proti svetlobi)
@@ -7283,7 +7355,8 @@ window.CT = window.CT || {};
     for (let i = 0; i < els.length; i++) els[i][1]();
     if (lvl >= 2 && !v.icon && S.upOver) S.upOver(ctx, it, def, v, lvl);
     // značke ★★/★★★ in bleski nad napravami odstranjeni (v4.7) — stopnjo pokaže inšpektor
-  };
+  }
+  S.drawItemRaw = drawItemRaw;
 
   /** Sij na tleh pod nadgrajeno napravo. */
   function upgradeAura(ctx, it, def, sz, v, lvl) {
@@ -7334,7 +7407,7 @@ window.CT = window.CT || {};
   CT.Sprites = S;
 })(window.CT);
 
-/* ---- src/render/hd.js ---- */
+/* ---- src/sprites/hd.js ---- */
 /* =========================================================================
  * CASINO TYCOON v3 — HD grafika
  * Avtomati petih proizvajalcev, avtomatske rulete petih razredov in nove
@@ -7396,13 +7469,16 @@ window.CT = window.CT || {};
   let fcNew = 0, fcRe = 0;
   S.resetFaceBudget = () => { fcNew = 0; fcRe = 0; };
   S.clearFaceCache = () => { for (const e of FC.values()) fcFree(e); FC.clear(); fcBytes = 0; };
-  const FC_MAX_BYTES = 72e6, FC_MAX_N = 1400;
+  const FC_MAX_N = 1400;
+  // v5.2: skupna meja pomnilnika z pečenimi slikami (bake.js); zasloni obdržijo vsaj četrtino meje
+  const fcOver = () => { const lim = S.memLimit ? S.memLimit() : 72e6; return fcBytes + (S.bakeBytes ? S.bakeBytes() : 0) > lim && fcBytes > lim * 0.25; };
+  S.faceBytes = () => fcBytes;
   function fcFree(e) { fcBytes -= e.cv.width * e.cv.height * 4; e.cv.width = 0; e.cv.height = 0; }
   function cached(key, W, H, stamp, fn) {
     let e = FC.get(key);
     if (e && (e.W !== W || e.H !== H)) { FC.delete(key); fcFree(e); e = null; }
     if (!e) {
-      if (fcNew >= 28) return null;
+      if (fcNew >= 28 && !S._baking) return null;
       fcNew++;
       e = { cv: document.createElement('canvas'), stamp: null, W, H };
       e.cv.width = Math.ceil(W * FS); e.cv.height = Math.ceil(H * FS);
@@ -7410,12 +7486,12 @@ window.CT = window.CT || {};
       FC.set(key, e);
       // najstarejši (najdlje nerabljeni) vnosi gredo ven, pomnilnik se sprosti takoj
       for (const [k, old] of FC) {
-        if (fcBytes <= FC_MAX_BYTES && FC.size <= FC_MAX_N) break;
+        if (!fcOver() && FC.size <= FC_MAX_N) break;
         if (old === e) break;
         FC.delete(k); fcFree(old);
       }
     } else { FC.delete(key); FC.set(key, e); }
-    if (e.stamp !== stamp && (e.stamp === null || fcRe < 40)) {
+    if (e.stamp !== stamp && (e.stamp === null || fcRe < 40 || S._baking)) {
       if (e.stamp !== null) fcRe++;
       const c = e.cv.getContext('2d');
       c.setTransform(FS, 0, 0, FS, 0, 0);
@@ -7441,7 +7517,7 @@ window.CT = window.CT || {};
   /** Valji kot ločena (manjša) predpomnjena ploskev znotraj ploskve f (W×H). */
   function reelFace(ctx, f, W, H, x, y, w, h, key, n, rows, th, v, on, seed) {
     const g = sub(f, x / W, 1 - (y + h) / H, (x + w) / W, 1 - y / H);
-    cface(ctx, g, key + 'r', w, h, rstamp(v, on, seed, n), (c) => reels(c, 0, 0, w, h, n, rows, th, v.t, on, seed, v.flash));
+    S.dyn(ctx, (ctx) => cface(ctx, g, key + 'r', w, h, rstamp(v, on, seed, n), (c) => reels(c, 0, 0, w, h, n, rows, th, v.t, on, seed, v.flash)));
   }
   /** Svetleč trak (brez dragega shadowBlur). */
   function strip(ctx, f, u0, v0, u1, v1, col, a) {
@@ -7831,6 +7907,7 @@ window.CT = window.CT || {};
     lbox(ctx, fr, lu0, lv0, lu1, lv1, z - 4, 4, color);
     const f = lflat(fr, lu0, lu1, lv0, lv1, z);
     const n = btnCols.length;
+    S.dyn(ctx, (ctx) => {
     for (let k = 0; k < n; k++) {
       const p = f((k + 0.5) / n, 0.45);
       const lit = on && (k === n - 1 || Math.sin(t * 5 + k) > 0.4);
@@ -7843,6 +7920,7 @@ window.CT = window.CT || {};
       ctx.fillStyle = lit ? btnCols[k] : shade(btnCols[k], -0.45);
       ctx.beginPath(); ctx.ellipse(p[0], p[1], rx, rx * 0.54, 0, 0, TAU); ctx.fill();
     }
+    });
   }
   /** Stol pred avtomatom (kromirana noga, usnjen sedež). */
   function stool(ctx, fr, lu, lv, col) {
@@ -7883,14 +7961,16 @@ window.CT = window.CT || {};
       });
       // zaslon z valji
       fquad(ctx, sub(f, 0.06, 0.4, 0.94, 0.96), '#0a0a0e');
-      cface(ctx, sub(f, 0.1, 0.44, 0.9, 0.92), key + 's', 120, 90, rstamp(v, on, seed, 3), (c) => {
-        c.fillStyle = th.bg[1]; c.fillRect(0, 0, 120, 90);
-        reels(c, 4, 18, 112, 68, 3, 3, th, v.t, on, seed, v.flash);
-        c.fillStyle = th.bg[0]; c.fillRect(0, 0, 120, 16);
-        c.font = '900 11px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-        c.fillStyle = th.t1; c.fillText(titleOf(def), 60, 8.5);
+      S.dyn(ctx, (ctx) => {
+        cface(ctx, sub(f, 0.1, 0.44, 0.9, 0.92), key + 's', 120, 90, rstamp(v, on, seed, 3), (c) => {
+          c.fillStyle = th.bg[1]; c.fillRect(0, 0, 120, 90);
+          reels(c, 4, 18, 112, 68, 3, 3, th, v.t, on, seed, v.flash);
+          c.fillStyle = th.bg[0]; c.fillRect(0, 0, 120, 16);
+          c.font = '900 11px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+          c.fillStyle = th.t1; c.fillText(titleOf(def), 60, 8.5);
+        });
+        if (on) { ctx.globalCompositeOperation = 'lighter'; fquad(ctx, sub(f, 0.1, 0.44, 0.9, 0.92), 'rgba(255,255,255,0.05)'); ctx.globalCompositeOperation = 'source-over'; }
       });
-      if (on) { ctx.globalCompositeOperation = 'lighter'; fquad(ctx, sub(f, 0.1, 0.44, 0.9, 0.92), 'rgba(255,255,255,0.05)'); ctx.globalCompositeOperation = 'source-over'; }
       trimFace(ctx, f, lvl, v.t);
     }
     if (vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.06, 0.22, 17, shade(def.color, -0.3), ['#ff5252', '#ffd54f', '#69f0ae', '#ffffff'], on, v.t);
@@ -7900,7 +7980,7 @@ window.CT = window.CT || {};
       const ft = lface(fr, L + 0.04, R - 0.04, 0.3, 0.3, 37, 47 + (lvl >= 2 ? 3 : 0));
       const cols = ['#ff3b3b', '#ffd54f', '#2ecc71', '#3d8bff'];
       const act = on || v.flash ? Math.floor(v.t * 4) % 4 : -1;
-      cface(ctx, ft, key + 't', 100, 40, act + (v.flash ? 'f' : ''), (c) => {
+      S.dyn(ctx, (ctx) => cface(ctx, ft, key + 't', 100, 40, act + (v.flash ? 'f' : ''), (c) => {
         c.fillStyle = '#0c0d12'; c.fillRect(0, 0, 100, 40);
         cols.forEach((col, k) => {
           const x = 14 + k * 24;
@@ -7910,7 +7990,7 @@ window.CT = window.CT || {};
           c.shadowBlur = 0;
           c.fillStyle = 'rgba(255,255,255,0.35)'; rr(c, x - 6, 8, 5, 12, 2); c.fill();
         });
-      });
+      }));
     }
     const cp = fr.pt((L + R) / 2, 0.55);
     crownAt(ctx, P(cp[0], cp[1], 47 + (lvl >= 2 ? 3 : 0)), lvl, v.t);
@@ -7942,20 +8022,22 @@ window.CT = window.CT || {};
         c.fillStyle = def.accent; c.fillText('AURELIA', 50, 142);
       });
       reelFace(ctx, f, 100, 160, 12, 65, 76, 40, key, 5, 3, th, v, on, seed);
-      const la = on ? 0.6 + 0.4 * Math.sin(v.t * 6) : 0.35;
-      strip(ctx, f, 0.02, 0.04, 0.06, 0.97, def.accent, la);
-      strip(ctx, f, 0.94, 0.04, 0.98, 0.97, def.accent, la);
+      S.dyn(ctx, (ctx) => {
+        const la = on ? 0.6 + 0.4 * Math.sin(v.t * 6) : 0.35;
+        strip(ctx, f, 0.02, 0.04, 0.06, 0.97, def.accent, la);
+        strip(ctx, f, 0.94, 0.04, 0.98, 0.97, def.accent, la);
+      });
       trimFace(ctx, f, lvl, v.t);
       // ločni vrh (napis) nad ohišjem
       const fa = lface(fr, L, R, 0.22, 0.22, 6 + H, 6 + H + 18 + (lvl >= 2 ? 3 : 0));
-      cface(ctx, fa, key + 'a', 100, 40, (on ? 1 : 0) + ':' + lvl, (c) => {
+      S.dyn(ctx, (ctx) => cface(ctx, fa, key + 'a', 100, 40, (on ? 1 : 0) + ':' + lvl, (c) => {
         c.beginPath(); c.moveTo(0, 40); c.lineTo(0, 22); c.quadraticCurveTo(50, -14, 100, 22); c.lineTo(100, 40); c.closePath();
         c.fillStyle = lingrad(c, 0, 0, 0, 40, [shade(def.accent, -0.1), shade(def.color, -0.3)]);
         if (on || lvl >= 3) { c.shadowColor = def.accent; c.shadowBlur = 16; }
         c.fill(); c.shadowBlur = 0;
         c.strokeStyle = lvl >= 3 ? '#e8f4ff' : lvl >= 2 ? '#f5c84c' : shade(def.accent, 0.3); c.lineWidth = 2.5; c.stroke();
         titleText(c, titleOf(def), 50, 25, 84, 15, th);
-      });
+      }));
     }
     if (vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.06, 0.22, 17, '#1a1a22', ['#ffd54f', '#ff5252', '#40c4ff', '#69f0ae'], on, v.t);
     const cp = fr.pt((L + R) / 2, 0.3);
@@ -7996,9 +8078,11 @@ window.CT = window.CT || {};
         c.beginPath(); c.moveTo(12, 6); c.lineTo(52, 6); c.lineTo(22, 70); c.lineTo(12, 70); c.fill();
       });
       reelFace(ctx, f, 100, 180, 14, 76, 72, 54, key, 5, 3, th, v, on, seed);
-      const pa = on ? 0.55 + 0.45 * Math.sin(v.t * 4 + idx) : 0.3;
-      strip(ctx, f, 0.08, 0.03, 0.105, 0.97, def.accent, pa);
-      strip(ctx, f, 0.895, 0.03, 0.92, 0.97, def.accent, pa);
+      S.dyn(ctx, (ctx) => {
+        const pa = on ? 0.55 + 0.45 * Math.sin(v.t * 4 + idx) : 0.3;
+        strip(ctx, f, 0.08, 0.03, 0.105, 0.97, def.accent, pa);
+        strip(ctx, f, 0.895, 0.03, 0.92, 0.97, def.accent, pa);
+      });
       trimFace(ctx, f, lvl, v.t);
     }
     if (vis(fr)) deck(ctx, fr, L + 0.03, R - 0.03, 0.05, 0.22, 22, '#9aa3ad', ['#ffffff', '#ffd54f', '#ff5252', '#40c4ff', '#69f0ae', '#ffd54f'], on, v.t);
@@ -8020,10 +8104,12 @@ window.CT = window.CT || {};
     const f = lface(fr, L + 0.03, R - 0.03, 0.18, 0.4, 20, 74);
     if (vis(fr)) {
       const pulse = 0.55 + 0.45 * Math.sin(v.t * 2.5 + idx);
-      ctx.globalAlpha = on ? 0.25 + 0.2 * pulse : 0.15;
-      fquad(ctx, sub(f, -0.1, -0.06, 1.1, 1.06), def.accent);
-      ctx.globalAlpha = 1;
-      fquad(ctx, sub(f, -0.04, -0.03, 1.04, 1.03), on ? def.accent : shade(def.accent, -0.4));
+      S.dyn(ctx, (ctx) => {
+        ctx.globalAlpha = on ? 0.25 + 0.2 * pulse : 0.15;
+        fquad(ctx, sub(f, -0.1, -0.06, 1.1, 1.06), def.accent);
+        ctx.globalAlpha = 1;
+        fquad(ctx, sub(f, -0.04, -0.03, 1.04, 1.03), on ? def.accent : shade(def.accent, -0.4));
+      });
       cface(ctx, f, key + 'f', 100, 200, 1, (c) => {
         c.fillStyle = '#000'; c.fillRect(0, 0, 100, 200);
         c.drawImage(artFor(def._type), 2, 2, 96, 78);
@@ -8035,9 +8121,11 @@ window.CT = window.CT || {};
       });
       reelFace(ctx, f, 100, 200, 4, 86, 92, 96, key, 5, 4, th, v, on, seed);
       // odsev na ukrivljenem steklu
-      ctx.globalAlpha = 0.05 + 0.05 * pulse;
-      poly(ctx, [f(0.18, 1), f(0.34, 1), f(0.2, 0), f(0.08, 0)], '#ffffff');
-      ctx.globalAlpha = 1;
+      S.dyn(ctx, (ctx) => {
+        ctx.globalAlpha = 0.05 + 0.05 * pulse;
+        poly(ctx, [f(0.18, 1), f(0.34, 1), f(0.2, 0), f(0.08, 0)], '#ffffff');
+        ctx.globalAlpha = 1;
+      });
       trimFace(ctx, f, lvl, v.t);
     }
     if (vis(fr)) deck(ctx, fr, L, R, 0.03, 0.2, 18, '#2b3140', ['#e3f2fd', '#7fd8ff', '#ffd54f', '#7fd8ff', '#ffffff'], on, v.t);
@@ -8092,7 +8180,7 @@ window.CT = window.CT || {};
     if (!vis(fr)) return;
     const f = lface(fr, 0.02, W - 0.02, 0.45, 0.45, 88, 138);
     const pool = Math.floor(v.pool || def.jackpot.seed);
-    cface(ctx, f, 'marq' + fr.dir + Math.round(fr.pt(0, 0)[0] * 10) + ':' + fr.pt(0, 0)[1], 300, 100, Math.floor(v.t * 4), (c) => {
+    S.dyn(ctx, (ctx) => cface(ctx, f, 'marq' + fr.dir + Math.round(fr.pt(0, 0)[0] * 10) + ':' + fr.pt(0, 0)[1], 300, 100, Math.floor(v.t * 4), (c) => {
       c.beginPath(); c.moveTo(0, 100); c.lineTo(0, 46); c.quadraticCurveTo(150, -40, 300, 46); c.lineTo(300, 100); c.closePath();
       c.fillStyle = lingrad(c, 0, 0, 0, 100, ['#1565c0', '#0b2d6b', '#041533']);
       c.fill();
@@ -8116,7 +8204,7 @@ window.CT = window.CT || {};
       c.fillStyle = 'rgba(255,40,40,0.15)'; c.fillText('$88,888,888', 150, 72);
       c.fillStyle = 'rgba(255,40,40,0.35)'; c.fillText(txt, 151, 73); c.fillText(txt, 149, 71);
       c.fillStyle = '#ff3b3b'; c.fillText(txt, 150, 72);
-    });
+    }));
   }
 
   /** Skupni napis nad banko/parom (Danubia, Silverline). */
@@ -8128,7 +8216,7 @@ window.CT = window.CT || {};
     const th = THEMES[def.theme] || THEMES.dragon;
     const pool = def.jackpot ? Math.floor(v.pool || def.jackpot.seed) : 0;
     const bst = Math.floor(v.t * 4) + ':' + (def.jackpot ? Math.round((0.6 + 0.4 * Math.sin(v.t * 4)) * 4) : 0) + (v.flash ? 'F' + Math.floor(v.t * 8) : '');
-    cface(ctx, f, 'sign' + def._type + fr.dir + fr.pt(0, 0).join(','), 100 * W, 40, bst, (c) => {
+    S.dyn(ctx, (ctx) => cface(ctx, f, 'sign' + def._type + fr.dir + fr.pt(0, 0).join(','), 100 * W, 40, bst, (c) => {
       const w = 100 * W;
       c.fillStyle = lingrad(c, 0, 0, 0, 40, [shade(th.bg[0], 0.1), th.bg[1]]);
       c.fillRect(0, 0, w, 40);
@@ -8146,7 +8234,7 @@ window.CT = window.CT || {};
       }
       c.strokeStyle = style === 'silver' ? '#d4af37' : def.accent; c.lineWidth = 2; c.strokeRect(1, 1, w - 2, 38);
       if (v.flash) { c.fillStyle = 'hsla(' + ((v.t * 300) % 360) + ',100%,60%,0.35)'; c.fillRect(0, 0, w, 40); }
-    });
+    }));
   }
 
   function slotStyle(fn, opt) {
@@ -8157,9 +8245,10 @@ window.CT = window.CT || {};
         const seed = (it.uid * 7 + i * 13) % 97;
         const key = it.uid + ':' + i + ':' + it.type + ':' + (v.level || 1);
         els.push([S.dkr(r), () => fn(ctx, fr, i, def, v, i, seed, key)]);
-        if (v.occ && v.occ[i] && !v.icon) {
+        if (v.occ && !v.icon) {
+          // v5.2: stol (pri zasedenem avtomatu) je premični del; vnos je vedno na istem mestu (plasti peke)
           const sp = fr.pt(i + 0.5, -0.45);
-          els.push([S.dkp(sp[0], sp[1]) - 0.1, () => stool(ctx, fr, i + 0.5, -0.45, opt && opt.stool || '#7a1020')]);
+          els.push([S.dkp(sp[0], sp[1]) - 0.1, () => S.dyn(ctx, (ctx) => { if (v.occ[i]) stool(ctx, fr, i + 0.5, -0.45, opt && opt.stool || '#7a1020'); })]);
         }
       }
       if (opt && opt.sign) els.push([99, () => opt.sign(ctx, fr, def, v)]);
@@ -8170,11 +8259,13 @@ window.CT = window.CT || {};
 
   /** Mavrični LED trak, ki teče po robu (cenen: brez shadowBlur). */
   function ledChase(ctx, f, u0, u1, t, on, n) {
-    for (let k = 0; k < n; k++) {
-      const v0 = k / n, v1 = (k + 0.7) / n;
-      const hue = ((t * (on ? 160 : 50) + k * 28) % 360) | 0;
-      fquad(ctx, sub(f, u0, v0, u1, v1), 'hsl(' + hue + ',95%,' + (on ? 62 : 48) + '%)');
-    }
+    S.dyn(ctx, (ctx) => {
+      for (let k = 0; k < n; k++) {
+        const v0 = k / n, v1 = (k + 0.7) / n;
+        const hue = ((t * (on ? 160 : 50) + k * 28) % 360) | 0;
+        fquad(ctx, sub(f, u0, v0, u1, v1), 'hsl(' + hue + ',95%,' + (on ? 62 : 48) + '%)');
+      }
+    });
   }
   function megaScreen(c, def, th, W, y0, y1, label, t) {
     // pokončni zaslon: zgoraj grafika igre, spodaj valji (rišemo posebej), pas z dobitki
@@ -8238,21 +8329,21 @@ window.CT = window.CT || {};
       const fc = lface(fr, L, R, 0.22, 0.62, zt, zt + 30);
       lbox(ctx, fr, L, 0.62, R, 0.9, zt, 26, shade(body, -0.2), { top: shade(body, 0.1) });
       if (vis(fr)) {
-        cface(ctx, fc, key + 'c', 100, 70, (on ? 1 : 0) + ':' + lvl + ':' + Math.floor(v.t * 2), (c) => {
+        S.dyn(ctx, (ctx) => cface(ctx, fc, key + 'c', 100, 70, (on ? 1 : 0) + ':' + lvl + ':' + Math.floor(v.t * 2), (c) => {
           c.fillStyle = '#020205'; c.fillRect(0, 0, 100, 70);
           c.drawImage(artFor(def._type), 3, 3, 94, 64);
           c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(3, 44, 94, 22);
           const pool = 10000 + ((seed * 977) % 9000) + Math.floor(v.t * 3) % 100;
           c.font = '700 13px "Courier New", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
           c.fillStyle = th.t1; c.fillText('$' + pool.toLocaleString('en-US') + '.' + String((Math.floor(v.t * 30) % 100)).padStart(2, '0'), 50, 55);
-        });
+        }));
         ledChase(ctx, fc, 0, 0.04, v.t + 0.6, on, 5);
         ledChase(ctx, fc, 0.96, 1, v.t + 1.9, on, 5);
       }
     } else {
       lbox(ctx, fr, L + 0.04, 0.3, R - 0.04, 0.82, zt, 4, '#0c0d12');
       const ft = lface(fr, L + 0.02, R - 0.02, 0.3, 0.3, zt + 4, zt + 22);
-      if (vis(fr)) cface(ctx, ft, key + 't', 100, 40, (on ? 1 : 0) + ':' + Math.floor(v.t * 3), (c) => {
+      if (vis(fr)) S.dyn(ctx, (ctx) => cface(ctx, ft, key + 't', 100, 40, (on ? 1 : 0) + ':' + Math.floor(v.t * 3), (c) => {
         c.fillStyle = lingrad(c, 0, 0, 0, 40, [shade(trim, -0.2), shade(body, -0.4)]);
         rr(c, 0, 0, 100, 40, 10); c.fill();
         c.strokeStyle = trim; c.lineWidth = 2; c.stroke();
@@ -8261,7 +8352,7 @@ window.CT = window.CT || {};
           c.beginPath(); c.arc(8 + k * 10.5, 4, 1.8, 0, TAU); c.fill();
         }
         titleText(c, (def.brand || '').split(' ')[0].toUpperCase(), 50, 23, 86, 15, th);
-      });
+      }));
     }
     if (vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.04, 0.24, 22, '#14151c', ['#40c4ff', '#ffd54f', '#ff5252', '#69f0ae', '#ffd54f'], on, v.t);
     const cp = fr.pt((L + R) / 2, 0.4);
@@ -8283,7 +8374,7 @@ window.CT = window.CT || {};
     const th = THEMES[def.theme] || THEMES.vault;
     const pool = Math.floor(v.pool || (def.jackpot ? def.jackpot.seed : 50000));
     const k = 'mw' + fr.dir + Math.round(fr.pt(0, 0)[0] * 10) + ':' + fr.pt(0, 0)[1];
-    cface(ctx, f, k, 80 * W, 34 + W * 14, Math.floor(v.t * 5), (c) => {
+    S.dyn(ctx, (ctx) => cface(ctx, f, k, 80 * W, 34 + W * 14, Math.floor(v.t * 5), (c) => {
       const Wc = 80 * W, Hc = 34 + W * 14;
       c.fillStyle = '#020206'; c.fillRect(0, 0, Wc, Hc);
       // valovanje svetlobe po celotni steni
@@ -8301,7 +8392,7 @@ window.CT = window.CT || {};
       c.fillStyle = '#ff3b3b'; c.fillText('$' + pool.toLocaleString('en-US'), Wc / 2, Hc * 0.52 + 14);
       c.strokeStyle = 'rgba(255,255,255,0.15)'; c.lineWidth = 1;
       for (let x = 80; x < Wc; x += 80) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, Hc); c.stroke(); }
-    });
+    }));
     fquad(ctx, f, null, '#d4af37', 2);
   }
 
@@ -8409,7 +8500,6 @@ window.CT = window.CT || {};
       const bonus = on && (v.flash || Math.floor((v.t + seed * 1.7) / 9) % 4 === 0);
       const W = 100, H = 240;
       const stamp = (bonus ? 'B' + Math.floor(v.t * 8) : rstamp(v, on, seed, 5)) + ':' + lvl;
-      const cv = cached(key + 'cv', W, H, stamp, (c) => curveContent(c, def, th, W, H, v, on, seed, bonus));
       // okvir (rahlo večji) in zaslon
       const frameGeo = [geo[0] - 0.02, geo[1] + 0.03, geo[2] - 3, geo[3] + 6];
       for (let k = 0; k < 10; k++) {
@@ -8417,7 +8507,10 @@ window.CT = window.CT || {};
         const f = (u, vv) => { const g = curveAt(s0 + (s1 - s0) * vv, frameGeo[0], frameGeo[1], frameGeo[2], frameGeo[3]); const p = fr.pt(L - 0.03 + (R - L + 0.06) * u, g[0]); return P(p[0], p[1], g[1]); };
         fquad(ctx, f, lvl >= 3 ? '#dfe8f2' : lvl >= 2 ? '#c9a24a' : '#1a1b22');
       }
-      if (cv) drawCurved(ctx, fr, L, R, cv, W, H, geo, 10);
+      S.dyn(ctx, (ctx) => {
+        const cv = cached(key + 'cv', W, H, stamp, (c) => curveContent(c, def, th, W, H, v, on, seed, bonus));
+        if (cv) drawCurved(ctx, fr, L, R, cv, W, H, geo, 10);
+      });
       // steklen odsev po krivini
       ctx.globalAlpha = 0.12;
       for (let k = 6; k < 10; k++) {
@@ -8427,23 +8520,23 @@ window.CT = window.CT || {};
       }
       ctx.globalAlpha = 1;
       // LED robova, ki sledita krivini
-      [L - 0.03, R + 0.01].forEach((u0, side) => {
+      S.dyn(ctx, (ctx) => [L - 0.03, R + 0.01].forEach((u0, side) => {
         for (let k = 0; k < 10; k++) {
           const s0 = k / 10, s1 = (k + 0.8) / 10;
           const f = (u, vv) => { const g = curveAt(s0 + (s1 - s0) * vv, frameGeo[0], frameGeo[1], frameGeo[2], frameGeo[3]); const p = fr.pt(u0 + 0.02 * u, g[0]); return P(p[0], p[1], g[1]); };
           const hue = ((v.t * (on ? 150 : 40) + k * 30 + side * 90) % 360) | 0;
           fquad(ctx, f, bonus ? 'hsl(' + hue + ',100%,62%)' : on ? 'hsl(' + hue + ',90%,58%)' : trim);
         }
-      });
+      }));
       // napisni panel na vrhu
       const ft = lface(fr, L, R, 0.66, 0.66, zTop + 2, zTop + 22);
       lbox(ctx, fr, L, 0.66, R, 0.9, zTop, 2, '#0c0d12');
-      cface(ctx, ft, key + 'tp', 100, 30, (on ? 1 : 0) + ':' + lvl + ':' + Math.floor(v.t * 3) % 3, (c) => {
+      S.dyn(ctx, (ctx) => cface(ctx, ft, key + 'tp', 100, 30, (on ? 1 : 0) + ':' + lvl + ':' + Math.floor(v.t * 3) % 3, (c) => {
         c.fillStyle = lingrad(c, 0, 0, 0, 30, [shade(trim, -0.15), shade(body, -0.45)]);
         rr(c, 0, 0, 100, 30, 8); c.fill();
         c.strokeStyle = lvl >= 3 ? '#e8f4ff' : lvl >= 2 ? '#f5c84c' : trim; c.lineWidth = 2; c.stroke();
         titleText(c, (def.brand || '').split(' ')[0].toUpperCase(), 50, 16, 88, 15, th);
-      });
+      }));
     }
     const cp = fr.pt((L + R) / 2, 0.75);
     crownAt(ctx, P(cp[0], cp[1], zTop + 28), lvl, v.t);
@@ -8602,14 +8695,14 @@ window.CT = window.CT || {};
     if (!front || !vis(fr)) {
       // zadnja vrsta: vidimo hrbet in zgornji rob zaslona
       const a = Math.min(lv0, lv1), b = Math.max(lv0, lv1);
-      lbox(ctx, fr, L + 0.04, a + 0.04, R - 0.04, b - 0.04, z, 5, on ? shade(cfg.accent, -0.2) : '#1b1f28');
+      S.dyn(ctx, (ctx) => lbox(ctx, fr, L + 0.04, a + 0.04, R - 0.04, b - 0.04, z, 5, on ? shade(cfg.accent, -0.2) : '#1b1f28'));
       return;
     }
     // nagnjen zaslon s stavno mizo
     const f = lface(fr, L + 0.02, R - 0.02, lv0 + 0.02, lv0 + 0.3, z, z + 9);
     fquad(ctx, sub(f, -0.03, -0.06, 1.03, 1.06), cfg.bezel || '#0c0e13');
     const k = on ? Math.floor(v.t / 3 + i * 1.7) % 12 : -1;
-    cface(ctx, f, 'term' + cfg.wheel + ':' + k, 160, 80, 1, (c) => {
+    S.dyn(ctx, (ctx) => cface(ctx, f, 'term' + cfg.wheel + ':' + k, 160, 80, 1, (c) => {
       c.drawImage(layoutImg(cfg.wheel), 0, 0, 160, 80);
       if (!on) { c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(0, 0, 160, 80); return; }
       c.strokeStyle = cfg.accent; c.lineWidth = 3; c.strokeRect(1.5, 1.5, 157, 77);
@@ -8618,7 +8711,7 @@ window.CT = window.CT || {};
         c.beginPath(); c.arc(p[0], p[1], 4.5, 0, TAU); c.fill();
         c.strokeStyle = '#fff'; c.lineWidth = 1; c.setLineDash([2, 2]); c.stroke(); c.setLineDash([]);
       });
-    });
+    }));
     if (cfg.leather) {
       // usnjen naslon za roke z medeninastimi žeblički
       lbox(ctx, fr, L, lv0 - 0.06, R, lv0 + 0.04, z - 3, 4, cfg.leather, { top: shade(cfg.leather, 0.15) });
@@ -8652,7 +8745,8 @@ window.CT = window.CT || {};
           S.topQuad(ctx, base, cfg.baseH, 0.01, null, cfg.trim, 1.5);
           noGlow(ctx);
         }
-        if (cfg.underglow) {
+        // sij pod napravo je aditiven (lighter) na tla pod njo — ne sme se peči na prozorno plast
+        if (cfg.underglow) S.dyn(ctx, (ctx) => {
           ctx.globalCompositeOperation = 'lighter';
           const c = fr.pt(W / 2, Dd / 2);
           const p = P(c[0], c[1], 0);
@@ -8660,7 +8754,7 @@ window.CT = window.CT || {};
           g.addColorStop(0, cfg.underglow); g.addColorStop(1, 'rgba(0,0,0,0)');
           ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(p[0], p[1], 30 * W, 15 * W, 0, 0, TAU); ctx.fill();
           ctx.globalCompositeOperation = 'source-over';
-        }
+        });
       }]);
       for (let i = 0; i < W; i++) {
         const rf = fr.rect(i + 0.1, 0.06, i + 0.9, 0.44);
@@ -8688,7 +8782,7 @@ window.CT = window.CT || {};
           ctx.strokeStyle = 'rgba(30,10,0,0.35)'; ctx.lineWidth = 0.8;
           for (let k = 1; k < 4; k++) { const y = a[1] + (b[1] - a[1]) * k / 4; ctx.beginPath(); ctx.ellipse(a[0], y, rx, rx / 2, 0, 0.2, Math.PI - 0.2); ctx.stroke(); }
         }
-        if (cfg.ring) {
+        if (cfg.ring) S.dyn(ctx, (ctx) => {
           // animiran LED obroč
           for (let k = 0; k < 24; k++) {
             const ang = (k / 24) * Math.PI;
@@ -8697,9 +8791,9 @@ window.CT = window.CT || {};
             ctx.fillStyle = lit && v.active ? cfg.ring : shade(cfg.ring, -0.6);
             ctx.beginPath(); ctx.arc(x, y, lit && v.active ? 1.8 : 1.3, 0, TAU); ctx.fill();
           }
-        }
+        });
         if (cfg.trim) { ctx.strokeStyle = cfg.trim; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.ellipse(b[0], b[1], rx, rx / 2, 0, 0, TAU); ctx.stroke(); }
-        wheelHD(ctx, c[0], c[1], z0 + cfg.wheelZ + 0.5, rT, v.anim.a, v.anim.b, cfg.wheel);
+        S.dyn(ctx, (ctx) => wheelHD(ctx, c[0], c[1], z0 + cfg.wheelZ + 0.5, rT, v.anim.a, v.anim.b, cfg.wheel));
         dome(ctx, c[0], c[1], z0 + cfg.wheelZ, rT + 0.04, cfg.domeH, cfg.domeTint, cfg.domeRim);
         if (cfg.extra) cfg.extra(ctx, fr, def, v, c);
       }]);
@@ -8720,7 +8814,7 @@ window.CT = window.CT || {};
     const nums = [];
     const k = Math.floor(v.t / 4);
     for (let j = 0; j < 8; j++) nums.push(WHEEL_ORDER[hash(k - j, def.cost) % 37]);
-    cface(ctx, f, 'stb' + def.cost + fr.dir + fr.pt(0, 0).join(','), 200, 70, k, (cc) => {
+    S.dyn(ctx, (ctx) => cface(ctx, f, 'stb' + def.cost + fr.dir + fr.pt(0, 0).join(','), 200, 70, k, (cc) => {
       cc.fillStyle = '#04060a'; cc.fillRect(0, 0, 200, 70);
       cc.fillStyle = opt.titleBg; cc.fillRect(0, 0, 200, 18);
       cc.font = '800 12px Arial, sans-serif'; cc.textAlign = 'center'; cc.textBaseline = 'middle';
@@ -8735,7 +8829,7 @@ window.CT = window.CT || {};
       cc.font = '700 8px Arial, sans-serif';
       cc.fillStyle = '#ff6b6b'; cc.fillText('VROČE ' + nums.slice(0, 3).join(' · '), 55, 60);
       cc.fillStyle = '#6bb5ff'; cc.fillText('HLADNE ' + nums.slice(5, 8).join(' · '), 150, 60);
-    });
+    }));
   }
 
   D.rlGold = rouletteDevice({
@@ -9142,7 +9236,7 @@ window.CT = window.CT || {};
     const W = fr.W;
     // svetloba platna na tleh pred njim
     if (!v.icon && CT.Render && CT.Render.blob) {
-      els.push([-60, () => {
+      els.push([-60, () => S.dyn(ctx, (ctx) => {
         const c = fr.pt(W / 2, -1.6);
         const p = P(c[0], c[1], 0);
         const mi = matchInfo();
@@ -9152,7 +9246,7 @@ window.CT = window.CT || {};
         ctx.drawImage(CT.Render.blob(mi && mi.live ? '#4cff7a' : '#2f8cff'), p[0] - rad, p[1] - rad / 2, rad * 2, rad);
         ctx.globalAlpha = 1;
         ctx.globalCompositeOperation = 'source-over';
-      }]);
+      })]);
     }
     const r = fr.rect(0, 0, W, 1);
     els.push([S.dkr(r) + 0.5, () => {
@@ -9170,9 +9264,11 @@ window.CT = window.CT || {};
       const mi = matchInfo();
       const live = mi && mi.live && mi.min !== null;
       const st = (live ? 'L' + Math.floor(v.t * 6) : 'P' + Math.floor(v.t * 2)) + (mi ? mi.hs + ':' + mi.as + (mi.goal ? 'G' : '') + (mi.live ? 1 : 0) + mi.endedAgo : '') + nextText();
-      cface(ctx, fs, 'screen' + it.uid, 320, 170, st, (c) => screenContent(c, 320, 170, v.t));
-      // svetleč rob platna
-      fquad(ctx, f, null, live ? 'rgba(76,255,122,0.55)' : 'rgba(47,140,255,0.6)', 1.6);
+      S.dyn(ctx, (ctx) => {
+        cface(ctx, fs, 'screen' + it.uid, 320, 170, st, (c) => screenContent(c, 320, 170, v.t));
+        // svetleč rob platna
+        fquad(ctx, f, null, live ? 'rgba(76,255,122,0.55)' : 'rgba(47,140,255,0.6)', 1.6);
+      });
       // ime arene na vrhu
       const fl = lface(fr, W / 2 - 1.1, W / 2 + 1.1, 0.34, 0.34, 84, 92);
       cface(ctx, fl, 'arenaLogo', 140, 20, 1, (c) => {
@@ -9230,19 +9326,21 @@ window.CT = window.CT || {};
     if (vis(fr)) {
       const mi = matchInfo();
       const tk = Math.floor(v.t / 2.5) + (mi ? mi.hs * 7 + mi.as + (mi.live ? 100 : 0) : 0);
-      cface(ctx, sub(f, 0.08, 0.28, 0.92, 0.95), key + 'o', 100, 120, tk + (on ? 'a' : 'b'), (c) => {
+      S.dyn(ctx, (ctx) => cface(ctx, sub(f, 0.08, 0.28, 0.92, 0.95), key + 'o', 100, 120, tk + (on ? 'a' : 'b'), (c) => {
         oddsScreen(c, 100, 120, v.t, seed);
         if (!on) { c.fillStyle = 'rgba(0,0,0,0.35)'; c.fillRect(0, 0, 100, 120); }
-      });
+      }));
       cface(ctx, sub(f, 0.08, 0.04, 0.92, 0.24), 'betdoor', 100, 30, 1, (c) => {
         c.fillStyle = '#0a1426'; c.fillRect(0, 0, 100, 30);
         c.font = '800 10px Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
         c.fillStyle = '#39d353'; c.fillText('⚽ SPORTSBOOK', 50, 11);
         c.fillStyle = '#05070c'; c.fillRect(30, 20, 40, 5);
       });
-      const la = on ? 0.6 + 0.4 * Math.sin(v.t * 3 + idx) : 0.3;
-      strip(ctx, f, 0.02, 0.05, 0.05, 0.97, def.accent, la);
-      strip(ctx, f, 0.95, 0.05, 0.98, 0.97, def.accent, la);
+      S.dyn(ctx, (ctx) => {
+        const la = on ? 0.6 + 0.4 * Math.sin(v.t * 3 + idx) : 0.3;
+        strip(ctx, f, 0.02, 0.05, 0.05, 0.97, def.accent, la);
+        strip(ctx, f, 0.95, 0.05, 0.98, 0.97, def.accent, la);
+      });
       trimFace(ctx, f, lvl, v.t);
     }
     if (vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.06, 0.24, 17, '#13284a', ['#39d353', '#ffd54f', '#2f8cff', '#ff5252'], on, v.t);
@@ -9263,12 +9361,12 @@ window.CT = window.CT || {};
       const mi = matchInfo();
       const live = mi && mi.live && mi.min !== null;
       const st = live ? 'L' + Math.floor(v.t * 4) + mi.hs + mi.as + (mi.goal ? 'G' : '') : 'O' + Math.floor(v.t / 2.5) + (on ? 1 : 0);
-      cface(ctx, f, key + 'm', 128, 80, st, (c) => {
+      S.dyn(ctx, (ctx) => cface(ctx, f, key + 'm', 128, 80, st, (c) => {
         if (live) {
           c.save(); c.scale(128 / 320, 80 / 170); broadcast(c, 320, 170, v.t, mi); c.restore();
         } else oddsScreen(c, 128, 80, v.t, seed);
         if (!on) { c.fillStyle = 'rgba(0,0,0,0.4)'; c.fillRect(0, 0, 128, 80); }
-      });
+      }));
       trimFace(ctx, f, lvl, v.t);
     }
   }
@@ -9314,7 +9412,7 @@ window.CT = window.CT || {};
   S.hdReady = true;
 })(window.CT);
 
-/* ---- src/render/extra.js ---- */
+/* ---- src/sprites/extra.js ---- */
 /* =========================================================================
  * CASINO TYCOON v4.0 — grafika novih naprav: mehanski avtomati na ročko, kolo sreče,
  * video wall (kocka, stolp, plesišče), oder, varnostna pisarna, kamera in dekor.
@@ -9339,7 +9437,8 @@ window.CT = window.CT || {};
   const quad = (ctx, f, u0, v0, u1, v1, fill, stroke, lw) => poly(ctx, [f(u0, v0), f(u1, v0), f(u1, v1), f(u0, v1)], fill, stroke, lw);
 
   /** Animirana barvna mreža na ploskvi f (cols×rows). */
-  function neonGrid(ctx, f, cols, rows, t, hue0, seed) {
+  function neonGrid(ctx0, f, cols, rows, t, hue0, seed) {
+    S.dyn(ctx0, (ctx) => {
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const w = Math.sin(t * 2.2 + c * 0.7 + r * 0.9 + seed) * 0.5 + 0.5;
@@ -9347,6 +9446,7 @@ window.CT = window.CT || {};
         quad(ctx, f, c / cols, r / rows, (c + 1) / cols - 0.01, (r + 1) / rows - 0.01, 'hsla(' + h.toFixed(0) + ',90%,' + (38 + w * 24).toFixed(0) + '%,0.95)');
       }
     }
+    });
   }
 
   /* ------------------------- mehanski avtomat na ročko + kolo na vrhu ------------------------- */
@@ -9356,7 +9456,7 @@ window.CT = window.CT || {};
     for (let i = 0; i < fr.W; i++) {
       const r = fr.rect(i + 0.05, 0.08, i + 0.95, 0.9);
       const swing = v.occ && v.occ[i] && (v.active) ? Math.max(0, Math.sin(v.t * 3 + i)) : 0;
-      els.push([S.dkr(r) + 0.2, () => {
+      els.push([S.dkr(r) + 0.2, () => S.dyn(ctx, (ctx) => {
         const base = fr.pt(i + 0.97, 0.5);
         const a = P(base[0], base[1], 34);
         const b = P(base[0], base[1] + 0.0, 34 + 22 * (1 - swing * 1.4));
@@ -9367,13 +9467,14 @@ window.CT = window.CT || {};
         ctx.beginPath(); ctx.arc(o[0], o[1], 4.2, 0, TAU); ctx.fill();
         ctx.fillStyle = 'rgba(255,255,255,0.55)';
         ctx.beginPath(); ctx.arc(o[0] - 1.2, o[1] - 1.4, 1.4, 0, TAU); ctx.fill();
-      }]);
+        ctx.lineCap = 'butt';
+      })]);
     }
   };
 
   D.cabWheel = (ctx, it, def, fr, v, els) => {
     D.cabSilverBank(ctx, it, def, fr, v, els);
-    els.push([120, () => {
+    els.push([120, () => S.dyn(ctx, (ctx) => {
       const c = fr.pt(fr.W / 2, 0.5);
       const p = P(c[0], c[1], 150);
       const R = 27;
@@ -9395,7 +9496,7 @@ window.CT = window.CT || {};
         ctx.fillStyle = Math.floor(v.t * 4 + k) % 2 ? '#fff6c8' : '#ff8c1a';
         ctx.beginPath(); ctx.arc(p[0] + Math.cos(a) * (R + 3), p[1] + Math.sin(a) * (R + 3), 1.4, 0, TAU); ctx.fill();
       }
-    }]);
+    })]);
   };
 
   /* ------------------------- Pulse video wall ------------------------- */
@@ -9427,8 +9528,10 @@ window.CT = window.CT || {};
       }
       const c = fr.pt(0.5, 0.5);
       const p = P(c[0], c[1], 96);
-      ctx.fillStyle = 'hsla(' + ((v.t * 60) % 360).toFixed(0) + ',100%,65%,0.9)';
-      ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, TAU); ctx.fill();
+      S.dyn(ctx, (ctx) => {
+        ctx.fillStyle = 'hsla(' + ((v.t * 60) % 360).toFixed(0) + ',100%,65%,0.9)';
+        ctx.beginPath(); ctx.arc(p[0], p[1], 3, 0, TAU); ctx.fill();
+      });
     }]);
   };
 
@@ -9437,13 +9540,15 @@ window.CT = window.CT || {};
       const f = lflat(fr, 0.05, fr.W - 0.05, 0.05, fr.D - 0.05, 1.2);
       quad(ctx, f, 0, 0, 1, 1, '#0b0f1a', def.accent, 1.5);
       const n = Math.max(4, Math.round(fr.W * 2));
-      for (let r = 0; r < n; r++) {
-        for (let c = 0; c < n; c++) {
-          const w = (Math.sin(v.t * 3 + (c + r) * 0.8 + it.uid) + Math.sin(v.t * 2 - c * 0.6 + r * 0.5)) * 0.25 + 0.5;
-          const h = (130 + w * 150 + c * 8) % 360;
-          quad(ctx, f, (c + 0.08) / n, (r + 0.08) / n, (c + 0.92) / n, (r + 0.92) / n, 'hsla(' + h.toFixed(0) + ',85%,' + (22 + w * 34).toFixed(0) + '%,0.95)');
+      S.dyn(ctx, (ctx) => {
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            const w = (Math.sin(v.t * 3 + (c + r) * 0.8 + it.uid) + Math.sin(v.t * 2 - c * 0.6 + r * 0.5)) * 0.25 + 0.5;
+            const h = (130 + w * 150 + c * 8) % 360;
+            quad(ctx, f, (c + 0.08) / n, (r + 0.08) / n, (c + 0.92) / n, (r + 0.92) / n, 'hsla(' + h.toFixed(0) + ',85%,' + (22 + w * 34).toFixed(0) + '%,0.95)');
+          }
         }
-      }
+      });
     }]);
   };
 
@@ -9456,7 +9561,7 @@ window.CT = window.CT || {};
       const live = g && CT.Venue && CT.Venue.live(g);
       lbox(ctx, fr, 0.05, 0.05, W - 0.05, Dd - 0.05, 0, 9, '#3a2a22', { top: '#6a4a36' });
       const top = lflat(fr, 0.2, W - 0.2, 0.2, Dd - 0.5, 9.2);
-      quad(ctx, top, 0, 0, 1, 1, live ? 'rgba(120,70,200,0.35)' : 'rgba(60,40,30,0.5)');
+      S.dyn(ctx, (ctx) => quad(ctx, top, 0, 0, 1, 1, live ? 'rgba(120,70,200,0.35)' : 'rgba(60,40,30,0.5)'));
       // zvočniki
       [[0.1], [W - 0.5]].forEach((q) => {
         lbox(ctx, fr, q[0], Dd - 0.9, q[0] + 0.4, Dd - 0.5, 9, 34, '#15151c', { top: '#242432' });
@@ -9468,10 +9573,11 @@ window.CT = window.CT || {};
       if (vis(fr)) {
         const f = lface(fr, 0.7, W - 0.7, Dd - 0.45, Dd - 0.45, 9, 79);
         if (live) neonGrid(ctx, f, 12, 6, v.t, 250, it.uid);
-        else { quad(ctx, f, 0.02, 0.04, 0.98, 0.96, '#10162b'); quad(ctx, f, 0.1, 0.4, 0.9, 0.6, 'rgba(122,92,255,0.35)'); }
+        else S.dyn(ctx, (ctx) => { quad(ctx, f, 0.02, 0.04, 0.98, 0.96, '#10162b'); quad(ctx, f, 0.1, 0.4, 0.9, 0.6, 'rgba(122,92,255,0.35)'); });
         poly(ctx, [f(0, 0), f(1, 0), f(1, 1), f(0, 1)], null, def.accent, 1.5);
       }
       // izvajalci (silhouette) in žarometi med prireditvijo
+      S.dyn(ctx, (ctx) => {
       if (live) {
         const kind = g.stats.event.kind;
         const n = kind === 'gala' ? 4 : 3;
@@ -9498,6 +9604,7 @@ window.CT = window.CT || {};
       const p = P(cc[0], cc[1], 90);
       const nt = g && CT.Venue ? CT.Venue.next(g) : null;
       S.billboard(ctx, p[0], p[1], live ? g.stats.event.emoji + ' ' + g.stats.event.name.toUpperCase() : (nt ? (nt.act ? nt.act.name.toUpperCase() : 'IZBERI PROGRAM') + ' · ' + CT.Venue.wdName(nt.day) : 'ODER'), { size: 9, bg: '#150f2e', color: '#d9ccff', border: def.accent });
+      });
     }]);
   };
 
@@ -9511,11 +9618,13 @@ window.CT = window.CT || {};
         const f = lface(fr, 0.05, W - 0.05, 0.05, 0.05, 0, 46);
         quad(ctx, f, 0.04, 0.5, 0.96, 0.9, 'rgba(150,210,255,0.28)', 'rgba(180,230,255,0.6)', 1);
         // monitorji
-        for (let k = 0; k < 5; k++) {
-          const u0 = 0.08 + k * 0.18;
-          const w = (Math.sin(v.t * 1.5 + k * 1.3) + 1) / 2;
-          quad(ctx, f, u0, 0.58, u0 + 0.15, 0.82, 'rgba(' + (60 + w * 60).toFixed(0) + ',' + (170 + w * 60).toFixed(0) + ',255,0.75)', '#0a1220', 0.6);
-        }
+        S.dyn(ctx, (ctx) => {
+          for (let k = 0; k < 5; k++) {
+            const u0 = 0.08 + k * 0.18;
+            const w = (Math.sin(v.t * 1.5 + k * 1.3) + 1) / 2;
+            quad(ctx, f, u0, 0.58, u0 + 0.15, 0.82, 'rgba(' + (60 + w * 60).toFixed(0) + ',' + (170 + w * 60).toFixed(0) + ',255,0.75)', '#0a1220', 0.6);
+          }
+        });
         quad(ctx, f, 0.1, 0.08, 0.9, 0.26, '#0e1520', def.accent, 1);
       }
       const t = lflat(fr, 0.05, W - 0.05, 0.05, Dd - 0.05, 46);
@@ -9534,8 +9643,10 @@ window.CT = window.CT || {};
       ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(a[0], a[1], 8, 4, 0, 0, TAU); ctx.fill();
       ctx.fillStyle = '#dfe5ec'; ctx.beginPath(); ctx.ellipse(b[0], b[1], 8, 5, 0, 0, TAU); ctx.fill();
       ctx.fillStyle = '#1a1e26'; ctx.beginPath(); ctx.arc(b[0] + 3, b[1] + 1, 3.2, 0, TAU); ctx.fill();
-      ctx.fillStyle = Math.floor(v.t * 2) % 2 ? '#ff3b3b' : '#6b1010';
-      ctx.beginPath(); ctx.arc(b[0] - 4, b[1] - 1, 1.5, 0, TAU); ctx.fill();
+      S.dyn(ctx, (ctx) => {
+        ctx.fillStyle = Math.floor(v.t * 2) % 2 ? '#ff3b3b' : '#6b1010';
+        ctx.beginPath(); ctx.arc(b[0] - 4, b[1] - 1, 1.5, 0, TAU); ctx.fill();
+      });
     }]);
   };
 
@@ -9546,6 +9657,7 @@ window.CT = window.CT || {};
       lbox(ctx, fr, 0.1, 0.2, fr.W - 0.1, fr.D - 0.2, 0, 10, '#d8d2c4', { top: '#efe9dd' });
       lbox(ctx, fr, 0.2, 0.3, fr.W - 0.2, fr.D - 0.3, 10, 2, '#4a3220');
       const n = Math.round(fr.W * 6);
+      S.dyn(ctx, (ctx) => {
       for (let k = 0; k < n; k++) {
         const c = fr.pt(0.25 + (k / n) * (fr.W - 0.5) + (k % 2) * 0.03, 0.35 + (k % 3) * 0.1);
         const p = P(c[0], c[1], 12);
@@ -9554,6 +9666,7 @@ window.CT = window.CT || {};
         ctx.fillStyle = [def.color, def.accent, '#ffffff', '#ff6b6b'][k % 4];
         ctx.beginPath(); ctx.arc(p[0] + sway, p[1] - 11, 3.2, 0, TAU); ctx.fill();
       }
+      });
     }]);
   };
 
@@ -9588,6 +9701,7 @@ window.CT = window.CT || {};
       if (vis(fr)) {
         const f = lface(fr, 0.15, W - 0.15, 0.25, 0.25, 16, 56);
         quad(ctx, f, 0.02, 0.04, 0.98, 0.96, 'rgba(60,170,230,0.45)', 'rgba(200,240,255,0.7)', 1);
+        S.dyn(ctx, (ctx) => {
         for (let k = 0; k < 7; k++) {
           const u = (v.t * 0.07 * (1 + k * 0.2) + k * 0.31) % 1;
           const vv = 0.2 + 0.6 * ((Math.sin(k * 2.3) + 1) / 2);
@@ -9596,6 +9710,7 @@ window.CT = window.CT || {};
           ctx.beginPath(); ctx.ellipse(a[0], a[1], 4.2, 2.2, 0, 0, TAU); ctx.fill();
           ctx.beginPath(); ctx.moveTo(a[0] - 3, a[1]); ctx.lineTo(a[0] - 7, a[1] - 2.5); ctx.lineTo(a[0] - 7, a[1] + 2.5); ctx.closePath(); ctx.fill();
         }
+        });
       }
     }]);
   };
@@ -9639,7 +9754,8 @@ window.CT = window.CT || {};
 
   /* ------------------------- v4.5: okrogel bar, kadilnica, cigar lounge ------------------------- */
 
-  const rxOf = (cx, cy, r) => P(cx + r / Math.SQRT2, cy - r / Math.SQRT2)[0] - P(cx, cy)[0];
+  // v5.0.1: polmer kroga na zaslonu neodvisno od smeri kamere (prej negativen pri eni smeri)
+  const rxOf = (cx, cy, r) => { const o = P(cx, cy)[0], k = r / Math.SQRT2; return Math.abs(P(cx + k, cy)[0] - o) + Math.abs(P(cx, cy - k)[0] - o); };
   function barStool(ctx, x, y, col) {
     const a = P(x, y, 0), b = P(x, y, 13);
     ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(a[0], a[1], 5, 2.5, 0, 0, TAU); ctx.fill();
@@ -9666,11 +9782,14 @@ window.CT = window.CT || {};
       S.isoEllipse(ctx, c[0], c[1], H, R + 0.07, '#f1e9dc', '#c9a24a', 1.6);
       S.isoEllipse(ctx, c[0], c[1], H, Ri, '#160d0a');
       const pc = P(c[0], c[1], H), rxi = rxOf(c[0], c[1], Ri);
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(pc[0], pc[1], rxi, rxi / 2, 0, 0, TAU);
-      ctx.rect(pc[0] - 400, pc[1] - 600, 800, 600);
-      ctx.clip();
+      // barmana sta premična (krožita): risba z rezom notranjosti je v S.dyn, steber s policami je pečen
+      const clipIn = (ctx) => {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(pc[0], pc[1], rxi, rxi / 2, 0, 0, TAU);
+        ctx.rect(pc[0] - 400, pc[1] - 600, 800, 600);
+        ctx.clip();
+      };
       // dva barmana, ki krožita okoli stebra
       const tend = [0, Math.PI].map((o) => {
         const a = v.t * 0.35 + o;
@@ -9678,9 +9797,10 @@ window.CT = window.CT || {};
         return { x, y, d: S.dkp(x, y) };
       });
       const cd = S.dkp(c[0], c[1]);
-      const person = (b) => { const p = P(b.x, b.y, 0); S.person(ctx, p[0], p[1], { style: 'staff', skin: '#c68642', hair: '#111', phase: v.t + b.x }); };
-      tend.filter((b) => b.d < cd).forEach(person);
-      // osrednji steber s policami steklenic
+      const person = (ctx, b) => { const p = P(b.x, b.y, 0); S.person(ctx, p[0], p[1], { style: 'staff', skin: '#c68642', hair: '#111', phase: v.t + b.x }); };
+      S.dyn(ctx, (ctx) => { clipIn(ctx); tend.filter((b) => b.d < cd).forEach((b) => person(ctx, b)); ctx.restore(); });
+      // osrednji steber s policami steklenic (z istim rezom: spodnji del je skrit za pultom)
+      clipIn(ctx);
       S.cylinder(ctx, c[0], c[1], 0, 54, 0.4, '#2a1a10', '#3b2414');
       const cols = ['#2ecc71', '#e67e22', '#9b59b6', '#f1c40f', '#3498db', '#e74c3c'];
       for (let row = 0; row < 3; row++) {
@@ -9694,10 +9814,10 @@ window.CT = window.CT || {};
           void q;
         }
       }
-      tend.filter((b) => b.d >= cd).forEach(person);
       ctx.restore();
+      S.dyn(ctx, (ctx) => { clipIn(ctx); tend.filter((b) => b.d >= cd).forEach((b) => person(ctx, b)); ctx.restore(); });
       // kozarci na pultu pri zasedenih sedežih
-      if (!v.icon) CT.Grid.seats(it).forEach((st, i) => {
+      if (!v.icon) S.dyn(ctx, (ctx) => CT.Grid.seats(it).forEach((st, i) => {
         if (!v.occ[i]) return;
         const dx = st.ax - c[0], dy = st.ay - c[1], L = Math.hypot(dx, dy) || 1;
         const g = P(c[0] + (dx / L) * 1.12, c[1] + (dy / L) * 1.12, H);
@@ -9705,7 +9825,7 @@ window.CT = window.CT || {};
         ctx.beginPath(); ctx.moveTo(g[0] - 3, g[1] - 7); ctx.lineTo(g[0] + 3, g[1] - 7); ctx.lineTo(g[0], g[1] - 3); ctx.fill();
         ctx.fillRect(g[0] - 0.5, g[1] - 3, 1, 3);
         ctx.fillStyle = def.accent; ctx.beginPath(); ctx.arc(g[0], g[1] - 6.5, 1.2, 0, TAU); ctx.fill();
-      });
+      }));
       // viseč obroč s kozarci in neonom
       const top = P(c[0], c[1], 100), ringZ = 70;
       const rr = rxOf(c[0], c[1], 1.0), pr = P(c[0], c[1], ringZ);
@@ -9769,7 +9889,7 @@ window.CT = window.CT || {};
       ctx.font = '10px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('🚬', sp[0], sp[1] + 0.5);
     }]);
     els.push([S.dkr(r0) + 1.2, () => {
-      if (busy) puffs(ctx, fr, v, H, 6);
+      S.dyn(ctx, (ctx) => { if (busy) puffs(ctx, fr, v, H, 6); });
       cf.front.forEach((w) => wall(ctx, w[0], w[1], 2, H, 'rgba(140,200,240,0.13)', 'rgba(190,230,255,0.7)'));
       // kovinsko ogrodje in strop
       cf.pts.forEach((p) => { const a = P(p[0], p[1], 2), b = P(p[0], p[1], H); ctx.strokeStyle = '#8c96a3'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); });
@@ -9777,11 +9897,13 @@ window.CT = window.CT || {};
       // odsesovalni ventilator na strehi
       const c = fr.pt(fr.W / 2, fr.D / 2), fc = P(c[0], c[1], H + 1);
       S.isoEllipse(ctx, c[0], c[1], H + 1, 0.42, '#1d232c', def.accent, 1.2);
-      ctx.strokeStyle = '#c9d1da'; ctx.lineWidth = 2;
-      for (let k = 0; k < 3; k++) {
-        const a = v.t * (busy ? 9 : 2) + (k * TAU) / 3;
-        ctx.beginPath(); ctx.moveTo(fc[0], fc[1]); ctx.lineTo(fc[0] + Math.cos(a) * 11, fc[1] + Math.sin(a) * 5.5); ctx.stroke();
-      }
+      S.dyn(ctx, (ctx) => {
+        ctx.strokeStyle = '#c9d1da'; ctx.lineWidth = 2;
+        for (let k = 0; k < 3; k++) {
+          const a = v.t * (busy ? 9 : 2) + (k * TAU) / 3;
+          ctx.beginPath(); ctx.moveTo(fc[0], fc[1]); ctx.lineTo(fc[0] + Math.cos(a) * 11, fc[1] + Math.sin(a) * 5.5); ctx.stroke();
+        }
+      });
       // napis
       S.billboard(ctx, fc[0], fc[1] - 14, 'SMOKING', { size: 8, bg: 'rgba(12,18,28,0.9)', color: def.accent, border: def.accent, radius: 5, pad: 6 });
     }]);
@@ -9831,7 +9953,7 @@ window.CT = window.CT || {};
       ctx.fillStyle = '#3a1a0c'; ctx.beginPath(); ctx.ellipse(q[0], q[1] - 6, 6, 5, 0, 0, TAU); ctx.fill();
     }]));
     els.push([S.dkr(r0) + 1.2, () => {
-      if (busy) puffs(ctx, fr, v, H, 5);
+      S.dyn(ctx, (ctx) => { if (busy) puffs(ctx, fr, v, H, 5); });
       cf.front.forEach((w) => {
         wall(ctx, w[0], w[1], 2, 14, '#4a2818', '#2a160c');
         wall(ctx, w[0], w[1], 14, H, 'rgba(255,220,170,0.08)', 'rgba(226,178,74,0.8)');
@@ -9850,7 +9972,7 @@ window.CT = window.CT || {};
   });
 })(window.CT);
 
-/* ---- src/render/upgrades.js ---- */
+/* ---- src/sprites/upgrades.js ---- */
 /* =========================================================================
  * CASINO TYCOON v4.6 — grafične nadgradnje za VSE postavljene produkte.
  * Mirna različica: nič ne utripa, nič se ne premika (v4.3 je bilo preveč luči).
@@ -9888,6 +10010,7 @@ window.CT = window.CT || {};
   }
   const inset = (c, x0, y0, x1, y1, d) => [c[0] + (c[0] <= x0 ? d : -d), c[1] + (c[1] <= y0 ? d : -d)];
   const lowDetail = () => S.upBusy || (CT.Render && CT.Render.cam && CT.Render.cam.zoom < 0.62);
+  S.lowDetail = lowDetail;
 
   /* ------------------------- 1) tla ------------------------- */
 
@@ -10018,6 +10141,409 @@ window.CT = window.CT || {};
   };
 })(window.CT);
 
+/* ---- src/sprites/bake.js ---- */
+/* =========================================================================
+ * CASINO TYCOON v5.2 — peka naprav in oseb
+ * Vsak videz naprave (vrsta × stopnja × smer kamere × obrat × stanje × stopnja
+ * povečave) se ob prvi uporabi nariše enkrat v sliko; med igro se le kopira na
+ * zaslon, premični deli (zasloni, lučke, sedeči gostje …) pa se narišejo čez
+ * (S.drawMode = 'dynamic'). Ker je projekcija linearna, ena slika velja za vse
+ * naprave iste vrste ne glede na položaj.
+ * ========================================================================= */
+(function (CT) {
+  'use strict';
+  const CFG = CT.CFG;
+  const S = CT.Sprites;
+  const Grid = CT.Grid;
+  const P = S.P;
+
+  const B = {
+    on: true,
+    cache: new Map(), // ključ → { cv, ox, oy, ww, wh, bytes }
+    bytes: 0,
+    bad: new Set(), // ključi, pri katerih peka ni uspela → riše se po starem
+    left: Infinity, // peke naprav na tej sličici (renderer nastavi 4)
+    // msLeft: čas za peko na tej sličici (B.startEntities)
+    pLeft: Infinity, // peke oseb na tej sličici
+    made: 0,
+  };
+  S.Bake = B;
+
+  const TOUCH = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  /** Skupna meja za pečene slike in predpomnilnik zaslonov (hd.js). */
+  S.memLimit = function () {
+    const q = CT.Render && CT.Render.quality;
+    return q === 'std' ? 40e6 : TOUCH ? 48e6 : 128e6;
+  };
+  S.bakeBytes = () => B.bytes;
+
+  /* Stopnje povečave: 0,5 / 1 / 2 × osnova, pomnoženo z ločljivostjo, največ 2,5 ×; izbere se najbližja višja. */
+  const TIERS = [0.5, 1, 2];
+  const dprOf = () => (CT.Render && CT.Render.dpr) || 1;
+  const tierScale = (i) => Math.min(2.5, TIERS[i] * dprOf());
+  function tierFor(sc) {
+    for (let i = 0; i < 2; i++) if (tierScale(i) >= sc * 0.98) return i;
+    return 2;
+  }
+  const FROZEN_T = 0.8; // čas, pri katerem se speče zamrznjen videz (majhna povečava, pokvarjene)
+  const BROKEN_FILTER = 'grayscale(0.75) brightness(0.62)';
+
+  function store(key, e) {
+    B.cache.set(key, e);
+    B.bytes += e.bytes;
+    const lim = S.memLimit();
+    for (const [k, old] of B.cache) {
+      const face = S.faceBytes ? S.faceBytes() : 0;
+      if (B.bytes + face <= lim || B.bytes <= lim * 0.25) break;
+      if (old === e) break;
+      B.cache.delete(k);
+      free(old);
+    }
+  }
+  function free(e) {
+    B.bytes -= e.bytes;
+    [e].concat(e.parts || []).forEach((q) => {
+      if (!q || !q.cv) return;
+      if (q.cv.close) q.cv.close(); else { q.cv.width = 0; q.cv.height = 0; }
+    });
+  }
+  B.clear = function () {
+    for (const e of B.cache.values()) free(e);
+    B.cache.clear();
+    B.bytes = 0;
+  };
+  B.stats = () => ({ images: B.cache.size, MB: +(B.bytes / 1e6).toFixed(1), faceMB: +((S.faceBytes ? S.faceBytes() : 0) / 1e6).toFixed(1), made: B.made, bad: B.bad.size, surface: B.surface });
+
+  /** Pogled za nepremični del: vse premično v izhodiščnem stanju (static ga tako ali tako izpusti).
+   *  Delivec (ok/odmor/brez), zasedena kuhinja in spanje v sobi se spreminjajo redko in so del ključa,
+   *  ker se ti deli rišejo za napravo ali vanjo (premični sloj bi jih narisal čez). */
+  function staticView(v, def) {
+    const n = (def.seats || 0) || (v.occ ? v.occ.length : 0);
+    return {
+      t: 0, active: v.active, occ: new Array(n).fill(false), dealer: v.dealer, ok: v.ok, busy: v.busy, sleeping: v.sleeping,
+      level: v.level, last: null, pool: 0, anim: { a: 0, b: 0 }, flash: 0,
+    };
+  }
+
+  /* Plasti: vsak klic S.dyn je meja. Statična vsebina med dvema premičnima elementoma je svoja plast
+   * (S._seg), v premičnem sloju pa se plasti izmenjujejo s premičnimi deli v enakem vrstnem redu kot
+   * v izvirniku — tako statično, kar se riše čez zaslon ali kolo (žetoni, krožniki, delivec), ostane zgoraj.
+   *
+   * Peka je v dveh prehodih: (1) poizvedba brez risanja izmeri okvir vsake plasti (sledi transformacijam,
+   * potem, besedilu in slikam — brez branja pikslov), (2) en sam izris na platna vseh plasti hkrati:
+   * stanje in poti gredo na vsa platna, risalni ukazi samo na platno trenutne plasti. */
+  const scratch = document.createElement('canvas').getContext('2d');
+  /* Pečena slika je nespremenljiva: OffscreenCanvas → ImageBitmap (na grafični del se naloži enkrat;
+   * kopiranje iz navadnega platna brskalnik ob vsaki uporabi znova pripravi). Brez podpore: navadno platno. */
+  const OFF = typeof OffscreenCanvas === 'function' && typeof OffscreenCanvas.prototype.transferToImageBitmap === 'function';
+  function newSurface(W, H) {
+    if (OFF) return new OffscreenCanvas(W, H);
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    return cv;
+  }
+  function freeze2(cv) {
+    if (OFF && cv.transferToImageBitmap) { try { return cv.transferToImageBitmap(); } catch (e) { /* ostane platno */ } }
+    return cv;
+  }
+  B.surface = OFF ? 'ImageBitmap' : 'canvas';
+
+  /** Poizvedba: prazen kontekst, ki za vsako plast zbira okvir (v enotah sveta). */
+  function makeProbe(padPx) {
+    const P0 = { segs: [] };
+    let m = [1, 0, 0, 1, 0, 0];
+    const stack = [];
+    let pb = null; // okvir trenutne poti
+    const add = (x, y) => {
+      const X = m[0] * x + m[2] * y + m[4], Y = m[1] * x + m[3] * y + m[5];
+      if (!pb) pb = [X, Y, X, Y];
+      else { if (X < pb[0]) pb[0] = X; if (Y < pb[1]) pb[1] = Y; if (X > pb[2]) pb[2] = X; if (Y > pb[3]) pb[3] = Y; }
+    };
+    const box = (x, y, w, h) => { add(x, y); add(x + w, y); add(x + w, y + h); add(x, y + h); };
+    const scl = () => Math.max(Math.hypot(m[0], m[1]), Math.hypot(m[2], m[3]));
+    const commit = (b, extra) => {
+      if (!b) return;
+      const sh = P0.shadowBlur > 0 && P0.shadowColor && P0.shadowColor !== 'transparent' ? P0.shadowBlur * 1.7 + Math.max(Math.abs(P0.shadowOffsetX || 0), Math.abs(P0.shadowOffsetY || 0)) : 0;
+      const pad = extra + (sh + padPx) / P0._sc;
+      const k = S._seg;
+      const r = P0.segs[k];
+      const q = [b[0] - pad, b[1] - pad, b[2] + pad, b[3] + pad];
+      if (!r) P0.segs[k] = q;
+      else { r[0] = Math.min(r[0], q[0]); r[1] = Math.min(r[1], q[1]); r[2] = Math.max(r[2], q[2]); r[3] = Math.max(r[3], q[3]); }
+    };
+    Object.assign(P0, {
+      lineWidth: 1, shadowBlur: 0, shadowOffsetX: 0, shadowOffsetY: 0, shadowColor: 'rgba(0,0,0,0)', font: '10px sans-serif', textAlign: 'start', textBaseline: 'alphabetic',
+      save() { stack.push([m.slice(), P0.lineWidth, P0.shadowBlur, P0.shadowOffsetX, P0.shadowOffsetY, P0.shadowColor, P0.font, P0.textAlign, P0.textBaseline]); },
+      restore() { const st = stack.pop(); if (st) [m, P0.lineWidth, P0.shadowBlur, P0.shadowOffsetX, P0.shadowOffsetY, P0.shadowColor, P0.font, P0.textAlign, P0.textBaseline] = st; },
+      setTransform(a, b, c, d, e, f) { if (typeof a === 'object' && a) m = [a.a, a.b, a.c, a.d, a.e, a.f]; else m = [a, b, c, d, e, f]; },
+      resetTransform() { m = [1, 0, 0, 1, 0, 0]; },
+      transform(a, b, c, d, e, f) { m = [m[0] * a + m[2] * b, m[1] * a + m[3] * b, m[0] * c + m[2] * d, m[1] * c + m[3] * d, m[0] * e + m[2] * f + m[4], m[1] * e + m[3] * f + m[5]]; },
+      translate(x, y) { P0.transform(1, 0, 0, 1, x, y); },
+      scale(x, y) { P0.transform(x, 0, 0, y, 0, 0); },
+      rotate(a) { const c = Math.cos(a), s2 = Math.sin(a); P0.transform(c, s2, -s2, c, 0, 0); },
+      getTransform() { return new DOMMatrix(m); },
+      beginPath() { pb = null; },
+      closePath() {},
+      moveTo(x, y) { add(x, y); },
+      lineTo(x, y) { add(x, y); },
+      quadraticCurveTo(a, b, x, y) { add(a, b); add(x, y); },
+      bezierCurveTo(a, b, c, d, x, y) { add(a, b); add(c, d); add(x, y); },
+      arcTo(x1, y1, x2, y2, r) { box(x1 - r, y1 - r, 2 * r, 2 * r); box(x2 - r, y2 - r, 2 * r, 2 * r); },
+      arc(x, y, r) { box(x - r, y - r, 2 * r, 2 * r); },
+      ellipse(x, y, rx, ry) { const r = Math.max(Math.abs(rx), Math.abs(ry)); box(x - r, y - r, 2 * r, 2 * r); },
+      rect(x, y, w, h) { box(x, y, w, h); },
+      roundRect(x, y, w, h) { box(x, y, w, h); },
+      clip() {},
+      fill() { commit(pb, 0); },
+      stroke() { commit(pb, (P0.lineWidth || 1) * scl() * 1.5); },
+      fillRect(x, y, w, h) { const o = pb; pb = null; box(x, y, w, h); commit(pb, 0); pb = o; },
+      strokeRect(x, y, w, h) { const o = pb; pb = null; box(x, y, w, h); commit(pb, (P0.lineWidth || 1) * scl() * 1.5); pb = o; },
+      clearRect() {},
+      fillText(t, x, y, maxW) {
+        scratch.font = P0.font;
+        let w = scratch.measureText(String(t)).width;
+        if (maxW != null && w > maxW) w = maxW;
+        const fs = parseFloat((/(\d+(?:\.\d+)?)px/.exec(P0.font) || [0, 10])[1]);
+        const al = P0.textAlign, bl = P0.textBaseline;
+        const x0 = al === 'center' ? x - w / 2 : al === 'right' || al === 'end' ? x - w : x;
+        const y0 = bl === 'top' || bl === 'hanging' ? y : bl === 'middle' ? y - fs * 0.7 : y - fs * 1.1;
+        const o = pb; pb = null; box(x0 - 2, y0 - 2, w + 4, fs * 1.5 + 4); commit(pb, 0); pb = o;
+      },
+      drawImage(img, a, b, c, d, e, f, g, h) {
+        let x, y, w, hh;
+        if (e !== undefined) { x = e; y = f; w = g; hh = h; } else if (c !== undefined) { x = a; y = b; w = c; hh = d; } else { x = a; y = b; w = img.width; hh = img.height; }
+        const o = pb; pb = null; box(x, y, w, hh); commit(pb, 0); pb = o;
+      },
+      putImageData() {},
+      setLineDash() {}, getLineDash() { return []; },
+      createLinearGradient() { return scratch.createLinearGradient(0, 0, 1, 1); },
+      createRadialGradient() { return scratch.createRadialGradient(0, 0, 0, 0, 0, 1); },
+      createConicGradient() { return scratch.createConicGradient ? scratch.createConicGradient(0, 0, 0) : scratch.createLinearGradient(0, 0, 1, 1); },
+      createPattern() { return null; },
+      measureText(t) { scratch.font = P0.font; return scratch.measureText(String(t)); },
+      isPointInPath() { return false; },
+    });
+    P0.strokeText = P0.fillText;
+    return P0;
+  }
+
+  /* Izris na več platen hkrati: stanje in poti na vsa, risanje samo na platno trenutne plasti (S._seg). */
+  const DRAW_OPS = new Set(['fill', 'stroke', 'fillRect', 'strokeRect', 'clearRect', 'fillText', 'strokeText', 'drawImage', 'putImageData']);
+  const ONE_OPS = new Set(['createLinearGradient', 'createRadialGradient', 'createConicGradient', 'createPattern', 'measureText', 'getLineDash', 'isPointInPath', 'isPointInStroke', 'getImageData', 'createImageData', 'getContextAttributes']);
+  function makeFan(ctxs, bySeg, bases) {
+    const list = ctxs.filter(Boolean);
+    const PROTO = Object.getPrototypeOf(list[0]);
+    const g = {};
+    for (const k of Object.getOwnPropertyNames(PROTO)) {
+      if (k === 'constructor') continue;
+      const d = Object.getOwnPropertyDescriptor(PROTO, k);
+      if (typeof d.value === 'function') {
+        const f = d.value;
+        if (DRAW_OPS.has(k)) g[k] = function () { const c = bySeg[S._seg]; if (c) f.apply(c, arguments); };
+        else if (ONE_OPS.has(k)) g[k] = function () { return f.apply(list[0], arguments); };
+        else g[k] = function () { for (let i = 0; i < list.length; i++) f.apply(list[i], arguments); };
+      } else if (d.get) {
+        Object.defineProperty(g, k, { get: () => list[0][k], set: (val) => { for (let i = 0; i < list.length; i++) list[i][k] = val; } });
+      }
+    }
+    // absolutne transformacije relativno na izhodišče vsake plasti
+    g.setTransform = function (a, b, c, d, e, f) {
+      const M = typeof a === 'object' && a ? DOMMatrix.fromMatrix(a) : new DOMMatrix([a, b, c, d, e, f]);
+      for (let i = 0; i < list.length; i++) list[i].setTransform(bases[i].multiply(M));
+    };
+    g.resetTransform = function () { for (let i = 0; i < list.length; i++) list[i].setTransform(bases[i]); };
+    g.getTransform = function () { return bases[0].inverse().multiply(list[0].getTransform()); };
+    return g;
+  }
+
+  /** Speče videz: zamrznjen (ena plast, vse) ali nepremični del v plasteh med premičnimi elementi. */
+  function make(it, v, ti, freeze, broken, exact) {
+    const sc0 = exact || tierScale(ti);
+    const vv = freeze ? Object.assign({}, v, { t: FROZEN_T, anim: { a: 1.2, b: 0 }, flash: 0 }) : staticView(v, CFG.ITEMS[it.type]);
+    const mode = freeze ? 'all' : 'static';
+    const prev = S.drawMode;
+    S.drawMode = mode;
+    S._baking = true;
+    try {
+      // 1) poizvedba: okvirji plasti
+      const probe = makeProbe(2);
+      probe._sc = sc0;
+      S.drawItemRaw(probe, it, vv);
+      const D = freeze ? 0 : S._seg;
+      const segs = probe.segs;
+      // 2) platna plasti (poravnana na mrežo pikslov: pri enakem merilu kopija pade točno na piksle)
+      const A = P(it.x, it.y, 0);
+      const parts = new Array(D + 1).fill(null), ctxs = [], bases = [], bySeg = [];
+      let bytes = 0;
+      for (let k = 0; k <= D; k++) {
+        const r = segs[k];
+        if (!r) continue;
+        let sc = Math.min(sc0, 2048 / Math.max(1, r[2] - r[0]), 2048 / Math.max(1, r[3] - r[1]));
+        const x0 = Math.floor(r[0] * sc) / sc, y0 = Math.floor(r[1] * sc) / sc;
+        const W = Math.max(1, Math.ceil((r[2] - x0) * sc)), H = Math.max(1, Math.ceil((r[3] - y0) * sc));
+        const cv = newSurface(W, H);
+        const c = cv.getContext('2d');
+        const base = new DOMMatrix([sc, 0, 0, sc, -x0 * sc, -y0 * sc]);
+        c.setTransform(base);
+        if (broken) c.filter = BROKEN_FILTER;
+        ctxs.push(c); bases.push(base); bySeg[k] = c;
+        parts[k] = { cv, sc, ox: x0 - A[0], oy: y0 - A[1], ww: W / sc, wh: H / sc, bytes: W * H * 4 };
+        bytes += W * H * 4;
+      }
+      if (ctxs.length) S.drawItemRaw(ctxs.length === 1 && D === 0 ? ctxs[0] : makeFan(ctxs, bySeg, bases), it, vv);
+      parts.forEach((q) => { if (q) q.cv = freeze2(q.cv); });
+      B.made++;
+      return { parts, D, sc: sc0, bytes };
+    } catch (err) {
+      try { console.error('bake', it.type, err); } catch (e2) { /* */ }
+      return null;
+    } finally {
+      S.drawMode = prev;
+      S._baking = false;
+    }
+  }
+
+  function occMask(v) {
+    let s = '';
+    if (v.occ) for (let i = 0; i < v.occ.length; i++) s += v.occ[i] ? '1' : '0';
+    return s;
+  }
+
+  /** Nariše pečeno sliko na položaj (poravnano na piksle zaslona, kadar se merilo ujema). */
+  function blit(ctx, e, X, Y) {
+    const vm = ctx === S.viewCtx ? S.viewMat : null;
+    if (vm && Math.abs(vm.a - e.sc) < e.sc * 0.005) {
+      // merilo se ujema: piksel na piksel, brez glajenja (ostro in najceneje)
+      X = (Math.round(vm.a * X + vm.e) - vm.e) / vm.a;
+      Y = (Math.round(vm.a * Y + vm.f) - vm.f) / vm.a;
+      const sm = ctx.imageSmoothingEnabled;
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(e.cv, X, Y, e.ww, e.wh);
+      ctx.imageSmoothingEnabled = sm;
+      return;
+    }
+    ctx.drawImage(e.cv, X, Y, e.ww, e.wh);
+  }
+
+  /* Sprotno izboljševanje: ko povečava 0,4 s miruje, se vidne naprave postopoma prepečejo točno na merilo
+   * zaslona (piksel na piksel); med spreminjanjem povečave se uporabljajo stopnje 0,5 / 1 / 2 ×. */
+  B.exact = null;
+  B._sc = 0;
+  B._t = 0;
+  B._prev = 0;
+  B.slow = false;
+  /** Na začetku sličice (renderer): ustalitev merila in proračun peke. Največ 4 nove slike in ~6 ms;
+   *  ko je sličica zaradi nepečenih naprav že dolga (> 50 ms), do 12 slik in ~30 ms, da se slika hitreje ustali. */
+  B.frame = function (sc, now) {
+    B.slow = B._prev > 0 && now - B._prev > 50;
+    B._prev = now;
+    B.left = B.slow ? 12 : 4;
+    B.pLeft = 8;
+    if (Math.abs(sc - B._sc) > 1e-4) { B._sc = sc; B._t = now; B.exact = null; }
+    else if (!B.exact && now - B._t > 400) B.exact = Math.min(2.5, sc);
+  };
+  // čas se šteje samo za peko (ne za risanje naprav pred njo), sicer naprave na koncu vrstnega reda stradajo
+  B.startEntities = function () { B.msLeft = B.slow ? 30 : 6; };
+  B.msLeft = Infinity;
+  function get(key) {
+    const e = B.cache.get(key);
+    if (e) { B.cache.delete(key); B.cache.set(key, e); }
+    return e;
+  }
+
+  /** Vrne true, če je naprava narisana (pečeno ali, pri pokvarjeni, po starem s sivino). */
+  S.bakeDraw = function (ctx, it, v) {
+    const broken = !!it.broken;
+    const main = ctx === S.viewCtx;
+    if (!B.on) {
+      if (!broken) return false;
+      ctx.save(); ctx.filter = BROKEN_FILTER; S.drawItemRaw(ctx, it, v); ctx.restore();
+      return true;
+    }
+    let sc;
+    if (main && S.viewScale) sc = S.viewScale;
+    else { const mt = ctx.getTransform(); sc = Math.hypot(mt.a, mt.b); }
+    const ti = tierFor(sc);
+    const exact = main ? B.exact : Math.min(2.5, sc); // drugi konteksti (ikone, galerija): točno merilo takoj
+    const lvl = it.level || 1;
+    const state = broken ? 'b' : v.active ? 'a' : 'o';
+    const freeze = broken || ti === 0; // majhna povečava: drobne animacije se ustavijo
+    let base = it.type + '|' + lvl + '|' + S.rot + '|' + it.rot + '|' + state + '|' +
+      (lvl >= 2 && S.lowDetail && S.lowDetail() ? 1 : 0) + '|' + ((CT.Render && CT.Render.quality) || '') +
+      '|' + v.dealer + (v.busy ? 'B' : '') + (v.sleeping ? 'Z' : '') + '|' + (freeze ? 'F' : 'S');
+    if (freeze && !broken) base += occMask(v);
+    const keyX = exact ? base + '|x' + exact.toFixed(4) : null;
+    const keyT = base + '|t' + ti;
+    const canBake = (k) => !B.bad.has(k) && (!main || (B.left > 0 && B.msLeft > 0));
+    const bake = (k, ex) => {
+      const t0 = performance.now();
+      const r = make(it, v, ti, freeze, broken, ex);
+      if (main) { B.left--; B.msLeft -= performance.now() - t0; }
+      if (r) store(k, r); else B.bad.add(k);
+      return r;
+    };
+    let e = keyX ? get(keyX) : null;
+    if (!e && keyX && canBake(keyX)) e = bake(keyX, exact);
+    if (!e) e = get(keyT);
+    if (!e && canBake(keyT)) e = bake(keyT, 0);
+    if (!e) {
+      if (!broken) return false;
+      ctx.save(); ctx.filter = BROKEN_FILTER; S.drawItemRaw(ctx, it, v); ctx.restore();
+      return true;
+    }
+    const A = P(it.x, it.y, 0);
+    const parts = e.parts;
+    const put = (k) => { const q = parts[k]; if (q) blit(ctx, q, A[0] + q.ox, A[1] + q.oy); };
+    put(0);
+    if (!freeze) {
+      let k = 0;
+      S._onSeg = () => { if (S._seg <= e.D) { k = S._seg; put(k); } };
+      S.drawMode = 'dynamic';
+      try { S.drawItemRaw(ctx, it, v); } finally { S.drawMode = 'all'; S._real = null; S._onSeg = null; }
+      for (let j = k + 1; j <= e.D; j++) put(j); // varovalka: manj klicev kot ob peki
+    }
+    return true;
+  };
+
+  /* ------------------------- osebe ------------------------- */
+  // Figura nima smeri pogleda (je simetrična), zato se peče po obleki, koži, laseh (videz iz hd.js), drži in 4 fazah hoje.
+  const personVector = S.person;
+  S.personVector = personVector;
+  const PX0 = -10, PY0 = -44, PW = 20, PH = 50; // okvir figure v enotah sveta (pred o.scale)
+  S.person = function (ctx, x, y, o) {
+    if (!B.on || S._baking || ctx !== S.viewCtx || !S.viewScale) return personVector(ctx, x, y, o);
+    const ti = tierFor(S.viewScale);
+    const exact = B.exact;
+    const k = o.scale || 1;
+    const ph = o.walking ? (((Math.round((o.phase || 0) * 2 / (Math.PI / 2)) % 4) + 4) % 4) : -1;
+    // videz (lasje, hlače, obleka, očala …) izbere hd.js iz seed ali položaja → del ključa
+    const lk = S.lookFor ? S.lookFor(o.seed || (x * 7 + y * 13) | 0, o.type) : null;
+    const look = lk ? (lk.female ? 'f' : 'm') + lk.hair + lk.style + lk.pants + lk.shoes + (lk.dress ? 'd' : '') + (lk.glasses ? 'g' : '') + (lk.bag ? 'b' : '') : '';
+    const key = 'p|' + (o.style || '') + '|' + (o.type || '') + '|' + (o.color || '') + '|' + (o.skin || '') + '|' + (o.hair || '') + '|' + (o.legs || '') +
+      '|' + (o.vip || '') + '|' + (o.seated ? 1 : 0) + '|' + ph + '|' + k + '|' + look;
+    const keyX = exact ? key + '|x' + exact.toFixed(4) : null, keyT = key + '|t' + ti;
+    let e = keyX ? get(keyX) : null;
+    const can = B.pLeft > 0 && B.msLeft > 0;
+    if (!e && !(keyX && can)) e = get(keyT);
+    if (!e) {
+      if (!can) return personVector(ctx, x, y, o);
+      B.pLeft--;
+      const t0 = performance.now();
+      const sc = keyX ? exact : tierScale(ti);
+      const keyNew = keyX || keyT;
+      const W = Math.ceil(PW * k * sc), H = Math.ceil(PH * k * sc);
+      const cv = newSurface(W, H);
+      const c = cv.getContext('2d');
+      c.setTransform(sc, 0, 0, sc, -PX0 * k * sc, -PY0 * k * sc);
+      S._baking = true;
+      try { personVector(c, 0, 0, Object.assign({}, o, { phase: ph < 0 ? 0 : ph * Math.PI / 4, seed: o.seed || (x * 7 + y * 13) | 0 })); } finally { S._baking = false; }
+      e = { cv: freeze2(cv), sc, ox: PX0 * k, oy: PY0 * k, ww: W / sc, wh: H / sc, bytes: W * H * 4 };
+      store(keyNew, e);
+      B.msLeft -= performance.now() - t0;
+    }
+    blit(ctx, e, x + e.ox, y + e.oy);
+  };
+})(window.CT);
 /* ---- src/render/renderer.js ---- */
 /* =========================================================================
  * CASINO TYCOON — izometrični Canvas renderer: kamera, tla, entitete,
@@ -10280,6 +10806,7 @@ window.CT = window.CT || {};
     freeFloor(R.floorCache);
     R.floorCache = {};
     if (S.clearFaceCache) S.clearFaceCache();
+    if (S.Bake) S.Bake.clear();
   };
   function makeChunk(fc, i, j) {
     const ex = fc.ex;
@@ -10553,6 +11080,11 @@ window.CT = window.CT || {};
     }
     const z = R.cam.zoom;
     ctx.setTransform(dpr * z, 0, 0, dpr * z, dpr * (R.cam.x + sx), dpr * (R.cam.y + sy));
+    // v5.2: peka — merilo pogleda (izbira stopnje povečave) in proračun novih pek na sličico
+    S.viewCtx = ctx;
+    S.viewScale = dpr * z;
+    S.viewMat = { a: dpr * z, e: dpr * (R.cam.x + sx), f: dpr * (R.cam.y + sy) };
+    if (S.Bake) S.Bake.frame(S.viewScale, performance.now());
 
     // tla izbranega nadstropja
     const VF = game.viewFloor || 0;
@@ -10689,19 +11221,24 @@ window.CT = window.CT || {};
     for (const t of s.techs || []) if ((t.floor || 0) === VF && ptVis(t.x, t.y)) ents.push({ d: S.dkp(t.x, t.y), tech: t });
     for (const st of s.staff) if (st.npc && (st.npc.floor || 0) === VF && !st.npc.hidden && ptVis(st.npc.x, st.npc.y)) ents.push({ d: S.dkp(st.npc.x, st.npc.y), npc: st });
     ents.sort((a, b) => a.d - b.d);
+    if (S.Bake) S.Bake.startEntities(); // peka: časovni proračun za to sličico
     R.guestScreen.length = 0;
     for (const e of ents) {
       try {
       if (e.tech) drawTech(ctx, e.tech, e.working, e.it);
       else if (e.npc) drawNpc(ctx, e.npc);
       else if (e.it) {
-        if (e.it.broken) {
+        if (e.it.broken && !S.bakeDraw) {
           ctx.save();
           ctx.filter = 'grayscale(0.75) brightness(0.62)';
           S.drawItem(ctx, e.it, viewFor(s, e.it, gmap, dt));
           ctx.restore();
           brokenFx(ctx, e.it, dt);
-        } else S.drawItem(ctx, e.it, viewFor(s, e.it, gmap, dt));
+        } else {
+          // v5.2: pokvarjena naprava = pečena sivinska različica (S.bakeDraw), brez počasnega ctx.filter
+          S.drawItem(ctx, e.it, viewFor(s, e.it, gmap, dt));
+          if (e.it.broken) brokenFx(ctx, e.it, dt);
+        }
       } else drawGuest(ctx, e.g, game);
       } catch (err) {
         // ena napaka v risbi ne podre celotne slike
@@ -10862,6 +11399,8 @@ window.CT = window.CT || {};
         ctx.restore();
       }
     }
+    S.viewScale = 0;
+    if (S.Bake) { S.Bake.left = Infinity; S.Bake.pLeft = Infinity; S.Bake.msLeft = Infinity; }
   };
 
   /** Zavrti pogled za ±90°; točka na sredini zaslona ostane na sredini. */
@@ -12433,7 +12972,7 @@ window.CT = window.CT || {};
   CT.Music = M;
 })(window.CT);
 
-/* ---- src/game/save.js ---- */
+/* ---- src/save/save.js ---- */
 /* =========================================================================
  * CASINO TYCOON — shranjevanje
  *  • samodejno v localStorage tega brskalnika,
@@ -15661,7 +16200,7 @@ window.CT = window.CT || {};
     el.innerHTML =
       bgSvg() + '<div class="lx-shade"></div>' +
       '<main class="lx-main">' +
-      '<div class="lx-top"><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v5.0</b></span><span class="lx-chip lx-beta">BETA</span>' +
+      '<div class="lx-top"><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v5.2</b></span><span class="lx-chip lx-beta">BETA</span>' +
       '<span class="lx-lang" data-notr><button data-ld-lang="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">SL</button><button data-ld-lang="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">EN</button></span></span>' +
       (canContinue ? '<span class="lx-chip">🏆 Najvišja raven: <b>' + lvName + '</b></span>' : '<span class="lx-chip">🎰 <b>' + itemsN + '+</b> naprav in miz</span>') + '</div>' +
       '<section class="lx-left">' +

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0b16" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Casino Tycoon" />
+  <meta name="description" content="Casino Tycoon – build your casino empire from a small gaming room to a Las Vegas resort. Free browser game (beta)." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <title>CASINO TYCOON</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" />
+  <style>
+<!-- @css src/ui/css/main.css -->
+</style>
+<style>
+<!-- @css src/ui/css/v50.css -->
+</style>
+</head>
+<body>
+  <div id="app">
+    <canvas id="world" aria-label="Tloris kazinoja"></canvas>
+    <div id="betaTag" aria-hidden="true">BETA v5.2<small>testna verzija</small></div>
+
+    <header id="hud"></header>
+
+    <nav id="dock" aria-label="Gradbeni meni">
+      <button class="dock-btn" data-action="drawer" data-panel="build" title="Nakup naprav (B)"><span>🎰</span><small>Naprave</small></button>
+      <button class="dock-btn" data-action="drawer" data-panel="space" title="Zakup prostora"><span>🗺️</span><small>Prostor</small></button>
+      <button class="dock-btn" data-action="drawer" data-panel="staff" title="Zaposlovanje in delivci"><span>🤵</span><small>Osebje</small></button>
+      <button class="dock-btn" data-action="drawer" data-panel="facilities" title="Restavracija in hotel"><span>🍽️</span><small>Resort</small></button>
+      <button class="dock-btn" data-action="calendar" title="Koledar dobička in izgube (K)"><span>📅</span><small>Koledar</small></button>
+      <button class="dock-btn" data-action="stats" title="Statistika in tveganje (S)"><span>📊</span><small>Statistika</small></button>
+      <button class="dock-btn" id="dockHelper" data-action="helper" title="Pomočnik: namigi, kaj narediti naprej"><span>💡</span><small>Pomočnik</small><i class="dock-badge"></i></button>
+      <div class="dock-sep"></div>
+      <button class="dock-btn" data-action="mixer" title="Zvok, glasnost in mešalnik (M preklaplja glasnost)"><span>🔊</span><small>Zvok</small></button>
+      <button class="dock-btn" data-action="menu" title="Nastavitve, shranjevanje, nova igra"><span>⚙️</span><small>Nastavitve</small></button>
+    </nav>
+
+    <aside id="drawer" class="panel hidden">
+      <div class="sheet-grip" data-action="sheetToggle"></div>
+      <div class="panel-head">
+        <h2 id="drawerTitle"></h2>
+        <button class="icon-btn" data-action="closeDrawer" aria-label="Zapri">✕</button>
+      </div>
+      <div id="drawerBody" class="panel-body"></div>
+    </aside>
+
+    <aside id="inspector" class="panel hidden"></aside>
+
+    <div id="nav" class="panel" aria-label="Navigacija pogleda">
+      <div class="nav-pad">
+        <span></span><button data-hold="up" title="Gor (puščica gor / W)">▲</button><span></span>
+        <button data-hold="left" title="Levo (puščica levo / A)">◀</button>
+        <button data-action="navHome" class="nav-home" title="Vrni pogled na kazino (H)">⌂</button>
+        <button data-hold="right" title="Desno (puščica desno / D)">▶</button>
+        <span></span><button data-hold="down" title="Dol (puščica dol)">▼</button><span></span>
+      </div>
+      <div class="nav-zoom">
+        <button data-hold="zin" title="Povečaj (+)">＋</button>
+        <div id="navZoom" title="Povečava">100 %</div>
+        <button data-hold="zout" title="Pomanjšaj (−)">－</button>
+        <button data-action="navFit" class="nav-fit" title="Pokaži celoten tloris (F)">⤢</button>
+      </div>
+      <div class="nav-rot">
+        <button data-action="rotView" data-v="-1" title="Zavrti resort v levo (Q)">⟲</button>
+        <div id="navCompass" class="nav-compass" title="Smer pogleda">N</div>
+        <button data-action="rotView" data-v="1" title="Zavrti resort v desno (E)">⟳</button>
+      </div>
+      <div class="nav-floors" id="navFloors" title="Nadstropja (Page Up / Page Down)"></div>
+    </div>
+    <section id="log" class="panel"></section>
+    <div id="mticker"></div>
+    <div id="placebar" class="hidden"></div>
+    <nav id="mbar" aria-label="Glavni meni"></nav>
+    <div id="toasts"></div>
+    <div id="hint" class="hidden"></div>
+    <div id="tooltip" class="hidden"></div>
+    <div id="banner" class="hidden"></div>
+    <div id="modal" class="hidden"><div id="modalCard" class="modal-card"></div></div>
+  </div>
+<script>
+<!-- @js src/game/util.js -->
+</script>
+<script>
+<!-- @js src/i18n/i18n.js -->
+</script>
+<script>
+<!-- @js src/game/core.js -->
+<!-- @js src/cfg/config.js -->
+<!-- @js src/cfg/items2.js -->
+<!-- @js src/sim/probability.js -->
+<!-- @js src/sim/grid.js -->
+<!-- @js src/sim/state.js -->
+<!-- @js src/econ/economy.js -->
+<!-- @js src/sim/guests.js -->
+<!-- @js src/sim/sim.js -->
+<!-- @js src/sim/maintenance.js -->
+<!-- @js src/sim/staff.js -->
+<!-- @js src/sim/tiles.js -->
+<!-- @js src/sim/queue.js -->
+<!-- @js src/sim/arena.js -->
+<!-- @js src/sim/venue.js -->
+<!-- @js src/sim/sites.js -->
+<!-- @js src/sprites/sprites.js -->
+<!-- @js src/sprites/hd.js -->
+<!-- @js src/sprites/extra.js -->
+<!-- @js src/sprites/upgrades.js -->
+<!-- @js src/sprites/bake.js -->
+<!-- @js src/render/renderer.js -->
+<!-- @js src/audio/audio.js -->
+<!-- @js src/audio/music.js -->
+<!-- @js src/save/save.js -->
+<!-- @js src/ui/ui.js -->
+<!-- @js src/ui/panels.js -->
+<!-- @js src/ui/mobile.js -->
+<!-- @js src/ui/levels.js -->
+<!-- @js src/ui/sites.js -->
+<!-- @js src/ui/helper.js -->
+<!-- @js src/ui/program.js -->
+<!-- @js src/ui/panels2.js -->
+<!-- @js src/ui/stats.js -->
+<!-- @js src/ui/calendar.js -->
+<!-- @js src/ui/landing_img.js -->
+<!-- @js src/ui/landing.js -->
+<!-- @js src/game/main.js -->
+</script>
+<script>
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>
