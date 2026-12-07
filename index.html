@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Casino Tycoon" />
-  <meta name="description" content="Casino Tycoon – zgradi svoj igralniški imperij od male igralnice do Las Vegas resorta. Brezplačna igra v brskalniku." />
+  <meta name="description" content="Casino Tycoon – build your casino empire from a small gaming room to a Las Vegas resort. Free browser game (beta)." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
@@ -1124,10 +1124,115 @@ body.m-land .lx-cont-card { padding: 12px; align-self: center; } body.m-land .lx
 body.m .lx-cont-card { align-self: stretch; } @media (max-width: 700px) { .lx-cont-card { align-self: stretch; } }
 
 </style>
+<style>
+/* ===== v5.0: beta oznaka, denarnica, dnevnik na celi strani, sodobnejša okna ===== */
+#betaTag {
+  position: absolute; left: 50%; top: 92px; transform: translateX(-50%); z-index: 15; pointer-events: none;
+  padding: 4px 12px; border-radius: 999px; font: 800 10.5px/1.2 system-ui, sans-serif; letter-spacing: 1.4px;
+  color: #1c1305; background: linear-gradient(180deg, #ffe09a, #e39a3c); box-shadow: 0 6px 18px rgba(255, 160, 70, 0.35);
+  opacity: 0.92; white-space: nowrap;
+}
+#betaTag small { font-weight: 600; letter-spacing: 0.4px; opacity: 0.8; margin-left: 6px; }
+body.m #betaTag { top: calc(var(--hud-h) + 8px); left: auto; right: 8px; transform: none; font-size: 9.5px; padding: 3px 9px; }
+body.landing-open #betaTag, body.modal-open #betaTag { display: none; }
+#hud .brand { cursor: pointer; }
+#hud .brand:hover b { filter: brightness(1.15); }
+#hud .stat.cash { cursor: pointer; }
+#hud .stat.cash label::after { content: ' 👛'; }
+.mh-logo {
+  flex: none; width: 36px; height: 36px; margin-right: 4px; border-radius: 11px; border: 1px solid rgba(255, 201, 107, 0.45);
+  background: linear-gradient(180deg, #2b1a2c, #170d18); color: #ffd98a; font: 900 12px/1 Georgia, serif; letter-spacing: 0.5px;
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.mh-cash b::before { content: '👛 '; font-size: 0.85em; }
+
+/* --- okna --- */
+#modal { background: radial-gradient(900px 600px at 50% 40%, rgba(40, 18, 34, 0.55), rgba(3, 3, 8, 0.78)); backdrop-filter: blur(8px) saturate(1.1); }
+.modal-card {
+  background: linear-gradient(180deg, rgba(36, 20, 34, 0.98) 0%, rgba(16, 10, 20, 0.985) 100%);
+  border: 1px solid rgba(255, 201, 107, 0.24); border-radius: 22px; padding: 18px 26px 26px;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(255, 255, 255, 0.03) inset, 0 1px 0 rgba(255, 230, 200, 0.1) inset;
+  scrollbar-color: rgba(255, 201, 107, 0.35) transparent;
+}
+.modal-card::-webkit-scrollbar { width: 8px; }
+.modal-card::-webkit-scrollbar-thumb { background: rgba(255, 201, 107, 0.3); border-radius: 8px; }
+.modal-head {
+  position: sticky; top: -18px; z-index: 3; margin: -18px -26px 14px; padding: 18px 26px 14px;
+  background: linear-gradient(180deg, rgba(36, 20, 34, 0.99), rgba(30, 17, 29, 0.96));
+  border-bottom: 1px solid rgba(255, 201, 107, 0.14); backdrop-filter: blur(6px);
+}
+.modal-card h2 {
+  font-size: 26px; background: linear-gradient(180deg, #fff1cf, #ffc96b 70%, #e39a3c); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.modal-head .icon-btn { width: 38px; height: 38px; border-radius: 12px; font-size: 15px; }
+.box {
+  background: linear-gradient(180deg, rgba(255, 240, 225, 0.045), rgba(255, 240, 225, 0.015));
+  border: 1px solid rgba(255, 220, 190, 0.1); border-radius: 16px; padding: 14px 16px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+.box h4 { font-size: 11.5px; letter-spacing: 1.4px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+.box h4::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+table.t tbody tr:hover td { background: rgba(255, 201, 107, 0.05); }
+table.t td { padding: 6px 7px; }
+.kv { padding: 6px 0; }
+.row { border-radius: 12px; transition: border-color 0.15s, background 0.15s; }
+.row:hover { border-color: rgba(255, 201, 107, 0.25); }
+.section-title { display: flex; align-items: center; gap: 10px; }
+.section-title::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(255, 201, 107, 0.25), transparent); }
+.toast { border-radius: 14px !important; backdrop-filter: blur(10px); box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45) !important; }
+.panel { border-radius: 20px !important; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+/* --- denarnica --- */
+.modal-card.wallet, .modal-card.logfull { width: min(1120px, calc(100% - 32px)); height: calc(100% - 40px); max-height: none; }
+.wl-hero {
+  display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr); gap: 14px; margin-bottom: 14px; padding: 18px;
+  border-radius: 20px; border: 1px solid rgba(255, 201, 107, 0.28);
+  background: radial-gradient(500px 220px at 15% 0%, rgba(255, 201, 107, 0.16), transparent 70%), linear-gradient(145deg, rgba(70, 34, 60, 0.75), rgba(24, 14, 26, 0.9));
+}
+.wl-cash label, .wl-kpis label, .wl-card label { display: block; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.wl-cash b { display: block; font: 800 clamp(30px, 4.4vw, 44px)/1.05 var(--display, Georgia), serif; color: #ffd98a; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.wl-cash b.neg { color: #ff8f9a; }
+.wl-cash small { display: block; margin-top: 6px; font-size: 13px; color: var(--muted); }
+.wl-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-content: center; }
+.wl-kpis > div, .wl-card { padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 220, 190, 0.08); }
+.wl-kpis b, .wl-card b { font-size: 17px; font-variant-numeric: tabular-nums; }
+.wl-card small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.wl-sum { margin-bottom: 14px; }
+.wallet .grid2 { margin-bottom: 14px; }
+
+/* --- dnevnik na celi strani --- */
+.lf-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.lf-list { list-style: none; margin: 0; padding: 0; }
+.lf-list li { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 12px; padding: 9px 12px; border-radius: 12px; margin-bottom: 6px; background: rgba(255, 240, 225, 0.03); border: 1px solid rgba(255, 220, 190, 0.06); font-size: 13px; line-height: 1.45; }
+.lf-list li time { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.lf-list li.win { border-color: rgba(93, 255, 158, 0.18); color: #c9ffdc; }
+.lf-list li.loss, .lf-list li.error, .lf-list li.neg { border-color: rgba(255, 107, 122, 0.2); color: #ffd0d5; }
+.lf-list li.warn { border-color: rgba(255, 201, 107, 0.22); color: #ffe6b8; }
+#log .lh-full { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 13px; padding: 0 6px; }
+#log .lh-full:hover { color: var(--gold); }
+
+/* --- jezik --- */
+.lx-lang { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 220, 190, 0.18); }
+.lx-lang button { border: 0; border-radius: 999px; padding: 5px 11px; font: 700 11.5px system-ui, sans-serif; color: #e8d9c8; background: transparent; cursor: pointer; }
+.lx-lang button.on { background: linear-gradient(180deg, #ffe09a, #e39a3c); color: #1c1305; }
+.lx-beta { background: linear-gradient(180deg, #ffe09a, #e39a3c) !important; color: #1c1305 !important; font-weight: 800; }
+
+@media (max-width: 760px) {
+  .wl-hero { grid-template-columns: 1fr; }
+  .wl-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .grid3 { grid-template-columns: 1fr; }
+  .lf-list li { grid-template-columns: 1fr; gap: 2px; }
+}
+body.m .modal-card.wallet, body.m .modal-card.logfull { width: 100%; height: calc(100% - var(--hud-h)); border-radius: 20px 20px 0 0; }
+body.m .modal-head { margin: -14px -14px 12px; padding: 14px 14px 12px; top: -14px; }
+
+</style>
 </head>
 <body>
   <div id="app">
     <canvas id="world" aria-label="Tloris kazinoja"></canvas>
+    <div id="betaTag" aria-hidden="true">BETA v5.0<small>testna verzija</small></div>
 
     <header id="hud"></header>
 
@@ -1192,6 +1297,134 @@ body.m .lx-cont-card { align-self: stretch; } @media (max-width: 700px) { .lx-co
  * CASINO TYCOON — skupni imenski prostor, pomožne funkcije in vodilo dogodkov
  * ========================================================================= */
 window.CT = window.CT || {};
+</script>
+<script>
+/* ---- src/core/i18n.js (v5.0) ---- */
+/* =========================================================================
+ * CASINO TYCOON — jeziki (SL / EN). Slovenščina je izvorni jezik v kodi;
+ * angleščina se uporabi na izrisanem vmesniku (DOM in platno) prek slovarja.
+ * ========================================================================= */
+(function (CT) {
+  'use strict';
+  function detect() {
+    let l = null;
+    try { l = localStorage.getItem('ct_lang'); } catch (e) { /* brez shrambe */ }
+    if (l !== 'sl' && l !== 'en') l = /^sl\b/i.test(navigator.language || '') ? 'sl' : 'en';
+    return l;
+  }
+  const I = { lang: detect() };
+  CT.I18n = I;
+  CT.LANG = I.lang;
+  I.locale = I.lang === 'en' ? 'en-US' : 'sl-SI';
+  I.t = function (s) { return s; };
+  /** Zamenja jezik; trenutna igra se pred tem shrani. */
+  I.setLang = function (l, saveFirst) {
+    if (l !== 'sl' && l !== 'en') return;
+    try { if (saveFirst && CT.Game && CT.Game.state && CT.Game.state._ready) CT.Save.save(CT.Game.state); } catch (e) { /* nadaljuj */ }
+    try { localStorage.setItem('ct_lang', l); } catch (e) { /* brez shrambe */ }
+    location.reload();
+  };
+  try { document.documentElement.lang = I.lang; } catch (e) { /* */ }
+  if (I.lang === 'sl') return;
+
+  const D = {"Športna arena v 3. nadstropju (raven 4): veliko LED platno za prenose tekem, športni terminali in VIP fotelji. Postaviš lahko tudi vse avtomate in rulete — premakni stare iz pritličja (Premakni → zamenjaj nadstropje). Tekme: med tednom 18:30 in 20:45, ob vikendih tudi 15:00.": "Sports arena on the 3rd floor (level 4): a big LED screen for live matches, sports terminals and VIP armchairs. You can also place all slots and roulettes — move old ones from the ground floor (Move → change floor). Matches: weekdays 18:30 and 20:45, weekends also 15:00.", "Oder: vsak petek in soboto ob 21:00 ti upravnik izbere nastop (3 ponudbe z malim odrom, 5 z velikim). Gaža se plača ob začetku, vstopnice se zaračunavajo med prireditvijo. Razsvetljava (do 5 kosov) poveča prihodek, gala mize podvojijo promet obrokov med gala večerjo.": "Stage: every Friday and Saturday at 21:00 your manager picks a show (3 offers with a small stage, 5 with a big one). The fee is paid at the start, tickets are charged during the event. Lighting (up to 5 pieces) raises revenue, gala tables double meal sales during a gala dinner.", "Storitve zadržijo goste dlje: bar (baza za natakarje), bistro za lačne, lounge za utrujene, WC je nujen, bankomat in blagajna vrneta goste z novim denarjem k igram. Okrogel bar sprejme 12 gostov, kadilnica pa zadrži kadilce (~28 % gostov), ki bi sicer prej odšli.": "Services keep guests longer: bar (base for waiters), bistro for the hungry, lounge for the tired, a WC is a must, the ATM and cashier send guests back to the games with fresh money. A round bar seats 12 guests, a smoking room keeps smokers (~28 % of guests) who would otherwise leave early.", "Igra se samodejno shranjuje v ta brskalnik. S kodo spodaj pa jo lahko nadaljuješ kjerkoli — na drugem računalniku, telefonu ali brskalniku. Shrani jo na varno (npr. pošlji si jo po e-pošti). Neposredna povezava z Gmailom pride v eni od naslednjih verzij.": "The game saves automatically in this browser. With the code below you can continue anywhere — on another computer, phone or browser. Keep it safe (e.g. email it to yourself). A direct Gmail link is coming in a future version.", "Kino platno 6 polj za prenose tekem v živo. Med tekmo so športni terminali v areni veliko bolj obiskani, ob golu gostje ponorijo. Postavi ga ob zadnjo steno, terminale pa obrni proti njemu.": "A 6-tile cinema screen for live matches. During a match the sports terminals in the arena are much busier, and guests go wild at every goal. Place it on the back wall and turn the terminals towards it.", "Dejanski hold niha okoli teoretične hišne prednosti. Pri visoki volatilnosti se približa šele po velikem številu iger — zakon velikih števil dela za hišo, kratkoročno pa vse gre na kocke.": "Actual hold swings around the theoretical house edge. With high volatility it only gets close after a large number of games — the law of large numbers works for the house, but in the short run anything can happen.", "Mrežni progresivni avtomat, povezan s kazinoji po vsej Evropi. Jackpot od $10.000.000 navzgor izplača mreža; hiša plača 5 % provizije od vložkov. Zadetek v tvoji hiši je svetovna novica.": "A networked progressive slot linked to casinos across Europe. Jackpots from $10,000,000 up are paid by the network; the house pays a 5 % commission on bets. A hit in your house is world news.", "En prst premika pogled, dva prsta povečata ali pomanjšata. Tapni napravo za podrobnosti. Pri postavljanju tapni polje, nato potrdi z ✓. List menija pomanjšaš s tapom na ročko na vrhu.": "One finger moves the view, two fingers zoom in or out. Tap a machine for details. When placing, tap a tile, then confirm with ✓. Shrink the menu sheet by tapping the handle at the top.", "Vsak dan je obarvan po obratovalnem rezultatu hiše (brez nakupov opreme): zelena = dobiček, rdeča = izguba, močnejša barva = večji znesek. Petki in sobote prinesejo več obiska.": "Each day is coloured by the house's operating result (excluding equipment purchases): green = profit, red = loss, stronger colour = bigger amount. Fridays and Saturdays bring more visitors.", "Legenda Monte Carla: Skybox lože, wellness in spa, lesena ruleta Royal Oak — vse odklenjeno. Odpre se svet: nova 10× večja lokacija (Las Vegas, Macau, Dubaj).": "Monte Carlo Legend: Skybox boxes, wellness and spa, wooden Royal Oak roulette — all unlocked. The world opens up: a new location 10× bigger (Las Vegas, Macau, Dubai).", "Kadar zadeneš velik jackpot, se ne ustraši — mrežni jackpot Titan Millions je skupen in dolgoročno uravnotežen. Pomembno je, da imaš gotovinsko rezervo.": "When someone hits a big jackpot, don't panic — the Titan Millions network jackpot is shared and balanced in the long run. What matters is keeping a cash reserve.", "Avtomatske rulete od osnovne GoldSpin do lesene Royal Oak. Dražji razred = več terminalov, višji limiti, privlačnejša podoba in bistveno manj okvar.": "Automated roulettes from the basic GoldSpin to the wooden Royal Oak. A pricier class = more terminals, higher limits, a more attractive look and far fewer breakdowns.", "Gostje pridejo sami. Klikni napravo za podrobnosti, povleci za premik pogleda, kolešček za povečavo. Zvok in nastavitve najdeš levo spodaj (🔊 / ⚙️).": "Guests arrive on their own. Click a machine for details, drag to move the view, scroll to zoom. Sound and settings are at the bottom left (🔊 / ⚙️).", "Okrogel šank sredi dvorane: 12 barskih stolov naokoli, dva barmana, viseč obroč s kozarci in neonski sij. Baza za natakarje in magnet za goste.": "A round bar in the middle of the hall: 12 bar stools around it, two bartenders, a hanging glass rack and a neon glow. A base for waiters and a magnet for guests.", "Najnovejša evropska kabina: zaslon se v loku dviga od pulta do vrha. Ob bonusu igra prekrije cel zaslon — 6×5 valjev, 40 linij, free games.": "The newest European cabinet: the screen rises in an arc from the deck to the top. In the bonus the game fills the whole screen — 6×5 reels, 40 lines, free games.", "Zaprta steklena kabina z odsesovanjem dima. Kadilci si vzamejo pavzo in se vrnejo k igri — brez nje postanejo nejevoljni in prej odidejo.": "A closed glass booth with smoke extraction. Smokers take a break and return to play — without it they get grumpy and leave early.", "Usnjen fotelj z vgrajenim zaslonom na roki. Nizek, zato ne zakriva platna. Visoki limiti za High Rollerje in kite, ki stavijo med tekmo.": "A leather armchair with a built-in screen on the arm. Low, so it doesn't block the screen. High limits for High Rollers and whales who bet during the match.", " (56 × 48 polj, 10× več kot eno nadstropje resorta). Začneš z glavno dvorano in prvimi avtomati zastonj, ostale cone zakupiš postopoma.": " (56 × 48 tiles, 10× more than one resort floor). You start with the main hall and the first slots for free, and lease the other zones step by step.", "Lahko vodiš več kazinojev hkrati: aktivno tistega, v katerem si, ostali prinašajo pasivni dohodek. Gotovina, ugled in dolg so skupni.": "You can run several casinos at once: the one you are in actively, the others bring passive income. Cash, reputation and debt are shared.", "Usnjeni fotelji, humidor in kristalne pepelnike za VIP goste. Prodaja vrhunskih cigar — kadilci ostanejo dlje in so zelo zadovoljni.": "Leather armchairs, a humidor and crystal ashtrays for VIP guests. Sells premium cigars — smokers stay longer and are very happy.", "Vlajkonosilka: 65-palčni zaslon, ki se od pulta v loku dvigne nad igralca. V bonusu igra zavzame cel zaslon: 6×5 valjev in 40 linij.": "The flagship: a 65-inch screen that arcs up from the deck over the player. In the bonus the game takes the whole screen: 6×5 reels and 40 lines.", "Štirje ukrivljeni Alpenmatic avtomati pod skupnim video wallom z jackpotom od $100.000. Bonusi čez cel zaslon na vseh štirih hkrati.": "Four curved Alpenmatic slots under a shared video wall with a jackpot from $100,000. Full-screen bonuses on all four at once.", "Najboljša na svetu: ročno izdelano leseno kolo, medenina in usnje. Skoraj nikoli ne odpove, igralci jo obožujejo (+ razpoloženje).": "The best in the world: a handmade wooden wheel, brass and leather. Almost never fails, players love it (+ mood).", "Terminal za stave v živo (1 X 2, kvote, kombinacije). Igralec sedi in gleda tekmo na velikem platnu. Ob prenosu tekme ×2,2 obiska.": "A live betting terminal (1 X 2, odds, combos). The player sits and watches the match on the big screen. During a live match ×2.2 visits.", "Ko je gostov veliko, oblački zakrijejo pogled. »Samo težave« pokaže le, ko gost išče WC, hrano, kadilnico ali mu zmanjka denarja.": "With many guests, the bubbles block the view. »Problems only« shows them only when a guest looks for a WC, food, a smoking room or runs out of money.", "Štirje pokončni mega zasloni in nad njimi 4 metre širok video wall s progresivnim jackpotom od $250.000. Magnet za High Rollerje.": "Four upright mega screens topped by a 4-metre video wall with a progressive jackpot from $250,000. A magnet for High Rollers.", "Imaš pokvarjene naprave, hišnega serviserja pa ne. Zunanji serviser je drag in počasen; zaposli serviserja — hitro se povrne.": "You have broken machines but no in-house technician. An outside technician is expensive and slow; hire a technician — it pays off quickly.", "Trije ukrivljeni 65-palčni avtomati pod skupnim video wallom s hišnim progresivnim jackpotom. Središče vsake moderne dvorane.": "Three curved 65-inch slots under a shared video wall with an in-house progressive jackpot. The centrepiece of every modern hall.", "Imaš dovolj denarja za novo lokacijo! Las Vegas, Macau ali Dubaj — 10× več prostora. Matični resort ti medtem služi pasivno.": "You have enough money for a new location! Las Vegas, Macau or Dubai — 10× more space. Meanwhile your home resort earns passively.", "Če blagajna ob velikem dobitku pade pod nič, banka samodejno odobri posojilo v sili. Ko je limit izčrpan, osebje stavka; po ": "If the cash drops below zero after a big win, the bank automatically grants an emergency loan. When the limit runs out, staff go on strike; after ", "Live mize brez delivca ne delujejo. Delivci se utrujajo — rezervni delivec samodejno prevzame mizo, ko gre kolega na odmor.": "Live tables don't work without a dealer. Dealers get tired — a spare dealer takes over the table automatically when a colleague goes on a break.", "Avtomati so hitri in preprosti. Višji razred = višje stave in volatilnost: večji promet, a tudi boleči Big Win izplačili.": "Slots are fast and simple. A higher class = higher bets and volatility: more turnover, but also painful Big Win payouts.", "🌍 Odprl se je svet! Kupiš lahko novo, 10× večjo lokacijo (Las Vegas, Macau, Dubaj) — klikni »Lokacija« v zgornji vrstici.": "🌍 The world has opened! You can buy a new location 10× bigger (Las Vegas, Macau, Dubai) — click »Location« in the top bar.", "Nadzorni center z monitorji in sprejemno ploščo. Varnostniki so z njo učinkovitejši, ob incidentih hitreje posredujejo.": "A control centre with monitors and a reception desk. Guards are more effective with it and respond faster to incidents.", "Ogromen pokončni 49-palčni zaslon na dotik s 5×4 valji in tremi jackpoti (Mini, Major, Grand). Igralce posrka v igro.": "A huge upright 49-inch touchscreen with 5×4 reels and three jackpots (Mini, Major, Grand). It pulls players into the game.", "Dva 43-palčna zaslona drug nad drugim in mavrični LED robovi. Moderna kabina, ki jo gostje opazijo čez celo dvorano.": "Two stacked 43-inch screens and rainbow LED edges. A modern cabinet guests notice across the whole hall.", "Gotovine zmanjkuje. Vzemi manjše posojilo v Statistiki in ga vrni, ko se denar vrne — račune moraš plačevati sproti.": "Cash is running low. Take a small loan in Statistics and repay it when the money comes back — bills have to be paid as you go.", "Premikaš napravo. Lahko zamenjaš tudi nadstropje (gumbi P·1·2·3 levo spodaj ali PageUp/PageDown) in jo postaviš tam.": "You are moving a machine. You can also change the floor (P·1·2·3 buttons at the bottom left or PageUp/PageDown) and place it there.", "Banka treh avtomatov z velikim svetlečim kolesom na vrhu. Zadetek kolesa sproži bonus in hišni progresivni jackpot.": "A bank of three slots with a big glowing wheel on top. A wheel hit triggers a bonus and the in-house progressive jackpot.", "Veliki oder z LED ozadjem. Vsak petek in soboto izbereš med 5 nastopi, tudi svetovnimi zvezdami in gala večerjami.": "A big stage with an LED backdrop. Every Friday and Saturday you choose from 5 shows, including world stars and gala dinners.", "Restavracija zmanjšuje lakoto in podaljša obisk. Hotel privabi bogatejše goste, ki prespijo in igrajo več ciklov.": "A restaurant reduces hunger and lengthens visits. A hotel attracts richer guests who stay overnight and play more rounds.", "Elektronske igre (ETG) ne potrebujejo delivca: več mest na enoti, nizki stroški dela, višja začetna investicija.": "Electronic games (ETG) need no dealer: more seats per unit, low labour costs, a higher upfront investment.", "Gostje čakajo na prosta mesta. Dodaj nove naprave ali nadgradi obstoječe — to je najhitrejša pot do več denarja.": "Guests are waiting for free seats. Add new machines or upgrade existing ones — it's the fastest way to more money.", "Kadilci so nejevoljni — nimajo kje kaditi in zato prej odidejo. Postavi kadilnico (steklena kabina je poceni).": "Smokers are grumpy — they have nowhere to smoke, so they leave early. Place a smoking room (the glass booth is cheap).", " (Legenda Monte Carla), se odpre svet: Las Vegas, Macau in Dubaj — vsak z eno veliko etažo, 10× več prostora.": " (Monte Carlo Legend), the world opens up: Las Vegas, Macau and Dubai — each with one big floor, 10× more space.", "Lepša tla dvignejo razpoloženje in prestiž. V Napravah odpri zavihek »Tla« in jih položi pred popularne igre.": "Nicer floors raise mood and prestige. In Machines open the »Floors« tab and lay them in front of popular games.", "Raven se izračuna sproti iz prestiža. Ko jo enkrat dosežeš, ostane odklenjena, tudi če prestiž pozneje pade.": "Your level is calculated live from prestige. Once you reach it, it stays unlocked even if prestige drops later.", "Tla: izberi vzorec in klikni ali povleci po zakupljenih poljih. Lepša tla dvignejo razpoloženje in prestiž.": "Floors: pick a pattern and click or drag over leased tiles. Nicer floors raise mood and prestige.", " naprej. Meja raste z ravnjo: raven 2 → $10.000, raven 3 → $20.000, raven 4 → $50.000, raven 5 → $100.000.": " and up. The threshold grows with level: level 2 → $10,000, level 3 → $20,000, level 4 → $50,000, level 5 → $100,000.", "Preprost plastičen kabinet z enim zaslonom in sadnimi simboli. Poceni in povsod enak — a pogosteje odpove.": "A simple plastic cabinet with one screen and fruit symbols. Cheap and the same everywhere — but it fails more often.", "Ukrivljen 49\" portretni zaslon, LED halo in brušen aluminij. Najboljši avtomati na svetu — redko odpovejo.": "A curved 49\" portrait screen, LED halo and brushed aluminium. The best slots in the world — they rarely fail.", "Veliko navpično kolo z 54 polji (1, 2, 5, 10, 20, 40). Preprosto, glasno in zelo priljubljeno med turisti.": "A big vertical wheel with 54 segments (1, 2, 5, 10, 20, 40). Simple, loud and very popular with tourists.", "Elegantna črna kabineta z dvema 27\" zaslonoma in kromiranimi LED stranicami. Zanesljiv nemški inženiring.": "An elegant black cabinet with two 27\" screens and chrome LED sides. Reliable German engineering.", "Gostom zmanjka denarja sredi igre. Bankomat jih vrne k avtomatom z novimi žepi (ti pa dobiš provizijo).": "Guests run out of money mid-game. An ATM sends them back to the slots with full pockets (and you earn a fee).", "Slavna »knjiga« z razširitvenimi simboli in free spini. Ljubitelji avtomatov se pri njej radi zadržijo.": "The famous »book« with expanding symbols and free spins. Slot fans love to stay at it.", "Ameriški klasik: dva ukrivljena zaslona, rdeče ohišje in diamanti. Stalnica v vsakem velikem kazinoju.": "An American classic: two curved screens, a red cabinet and diamonds. A staple in every big casino.", "Bar je baza za natakarje in zadrži goste pri igrah. S štirimi igrami si že dovolj velik, da se splača.": "A bar is the base for waiters and keeps guests at the games. With four games you are already big enough for it to pay off.", "Luksuzna bela-zlata naprava z 8 ukrivljenimi terminali, visoko kupolo in dvojnim zaslonom nad kolesom.": "A luxury white-and-gold machine with 8 curved terminals, a tall dome and a double screen above the wheel.", "Namig: z dvema prstoma povečaš ali pomanjšaš pogled, z enim ga premikaš. Tapni napravo za podrobnosti.": "Tip: zoom in or out with two fingers, move with one. Tap a machine for details.", "Izklop napisov se odklene na ravni 2 (Mestni kazino). Do takrat so prikazani vsi dobitki in izgube.": "Turning off win labels unlocks at level 2 (City casino). Until then all wins and losses are shown.", "Nadgradnja naprave (zvezdice ★) dvigne privlačnost za 35 % — pogosto ceneje od nakupa nove naprave.": "Upgrading a machine (stars ★) raises its appeal by 35 % — often cheaper than buying a new one.", "Pravi enoroki bandit s ročko, kot v starih Vegas kazinojih. Turisti ga obožujejo zaradi nostalgije.": "A real one-armed bandit with a lever, like in old Vegas casinos. Tourists love it for the nostalgia.", "temna steklena ploščad s srebrnim robom, kromiran podstavek, kristalna stebra in kristalni lestenec": "dark glass platform with a silver edge, chrome base, crystal pillars and a crystal chandelier", " Gaža se plača ob začetku, vstopnice se zaračunavajo med nastopom. Brez izbire oder ostane prazen.": " The fee is paid at the start, tickets are charged during the show. Without a choice the stage stays empty.", "Live mize prinašajo prestiž in bogatejše goste, a delujejo le z dodeljenim delivcem (meni Osebje).": "Live tables bring prestige and richer guests, but work only with an assigned dealer (Staff menu).", "Zadovoljni gostje: ugled nad 50 % prinaša prestiž. Pomagajo WC, bar, natakarji in hitra popravila.": "Happy guests: reputation above 50 % brings prestige. WCs, the bar, waiters and quick repairs help.", "Dva zaslona, ukrivljen ločni vrh in svetleči stranski trakovi. Ljubitelji avtomatov ga obožujejo.": "Two screens, a curved arched top and glowing side strips. Slot fans love it.", "Prostor lahko pogledaš tudi iz drugega kota: zavrti pogled s tipkama Q/E ali z gumbi levo spodaj.": "You can also view the space from another angle: rotate the view with Q/E or the buttons at the bottom left.", "Visoka kocka z zasloni na vseh stranicah, ki visi nad areno. Ples barv in prenosi iz vseh kotov.": "A tall cube with screens on every side hanging above the arena. A dance of colours and broadcasts from every angle.", "patruljira, zmanjšuje incidente (prepiri, žeparije, goljufije); en varnostnik pokriva ~45 gostov": "patrols and reduces incidents (fights, pickpocketing, cheating); one guard covers ~45 guests", "High Rollerji in kiti tu menjajo večje zneske in odprejo kreditno linijo. Potrebuje blagajnika.": "High Rollers and whales exchange bigger sums here and open a credit line. Needs a cashier.", "Najprej postavi oder (meni Gradi → Oder). Z malim odrom izbiraš med 3 nastopi, z velikim med 5.": "First place a stage (Build menu → Stage). With a small stage you choose from 3 shows, with a big one from 5.", "Oder za živo glasbo in nastope. Vsak petek in soboto ob 21:00 izbereš med 3 ponujenimi nastopi.": "A stage for live music and shows. Every Friday and Saturday at 21:00 you choose from 3 offered shows.", "Gostje nimajo sanitarij! To hitro pokvari razpoloženje in ugled. Postavi WC v katerokoli cono.": "Guests have no toilets! That quickly ruins mood and reputation. Place a WC in any zone.", "Mehanski valji, udarci ob ustavitvi, 8-bitne melodije, štetje kreditov in kovanci iz hopperja.": "Mechanical reels, thuds as they stop, 8-bit tunes, credit counting and coins from the hopper.", "Bazen na strehi. Hotelski gostje in kiti se osvežijo in ostanejo dlje — močno dvigne prestiž.": "A rooftop pool. Hotel guests and whales refresh and stay longer — a big prestige boost.", "Hladen analitik. Gleda številke, stroške in donosnost, da ne zapraviš denarja po nepotrebnem.": "A cool analyst. Watches numbers, costs and returns so you don't waste money.", "Neonski bulevar, nepregledne množice turistov. Najcenejša selitev — primerna za prvo širitev.": "A neon boulevard, endless crowds of tourists. The cheapest move — good for a first expansion.", " stave na igro). Višji σ pomeni redkejše, a večje dobitke — in večja nihanja tvoje blagajne.": " of the bet per game). A higher σ means rarer but bigger wins — and bigger swings in your cash.", "Vroče sedmice in zvezde na modrem ohišju z lučmi jackpot kart na vrhu. Nekoliko višje stave.": "Hot sevens and stars on a blue cabinet with jackpot card lights on top. Slightly higher bets.", "Las Vegas razred: mrežni jackpot Titan Millions, strešna terasa z bazenom in športna arena.": "Las Vegas class: the Titan Millions network jackpot, a rooftop terrace with a pool and a sports arena.", "Odklenjeno ostane vse: vse naprave, ruleti, Titan Millions, arena. Mrežni jackpot Titan je ": "Everything stays unlocked: all machines, roulettes, Titan Millions, the arena. The Titan network jackpot is ", "Ogromen ravni video wall (10 polj) za prenose in svetlobne šove. Šteje kot platno za tekme.": "A huge flat video wall (10 tiles) for broadcasts and light shows. Counts as a match screen.", "Pijača za goste in baza za natakarje, ki strežejo goste pri avtomatih. Deluje brez kuhinje.": "Drinks for guests and a base for waiters who serve guests at the slots. Works without a kitchen.", "Dražje naprave imajo več prestiža, vsaka stopnja nadgradnje +25 %, igre v VIP salonu ×1,5.": "Pricier machines have more prestige, each upgrade step +25 %, games in the VIP lounge ×1.5.", "Mehke kalimbe, toplo valovanje in vetrna zvončkovja. Pomirja, a vsak dobitek lepo zazveni.": "Soft kalimbas, warm waves and wind chimes. Calming, yet every win rings out nicely.", "Oder čaka na program! Vsak petek in soboto izbereš nastop; brez izbire ostane oder prazen.": "The stage is waiting for a programme! Every Friday and Saturday you pick a show; without a choice the stage stays empty.", "Regionalni resort: VIP salon za High Rollerje, hotel v 1. nadstropju in vrhunski avtomati.": "Regional resort: a VIP lounge for High Rollers, a hotel on the 1st floor and top slots.", " %). Preveri sanitarije, bar, natakarje in hitra popravila. Zadovoljni gostje se vračajo.": " %). Check the toilets, the bar, waiters and quick repairs. Happy guests come back.", "Blagajna je bila predolgo v minusu, upniki so zaprli kazino. Največji izplačani dobitek: ": "The cash was in the red for too long and the creditors closed the casino. Biggest payout: ", "Mestni kazino: večja dvorana, restavracija, elektronske igre in prve žive mize z delivci.": "City casino: a bigger hall, a restaurant, electronic games and the first live tables with dealers.", "Najcenejša avtomatska ruleta: plastika, majhno kolo, 4 terminali. Pogosto se kaj zatakne.": "The cheapest automated roulette: plastic, a small wheel, 4 terminals. Something often jams.", "Prijazna in potrpežljiva. Pove, kaj gostje potrebujejo, in te lepo vodi korak za korakom.": "Friendly and patient. Tells you what guests need and guides you step by step.", "Črna lakirana ruleta z modrim LED obročem in zaslonom statistike (vroče/hladne številke).": "A black lacquered roulette with a blue LED ring and a statistics screen (hot/cold numbers).", " — vsaka igra ima hišno prednost, a dobitki gredo iz tvoje blagajne. Pazi na likvidnost!": " — every game has a house edge, but wins come out of your cash. Watch your liquidity!", "Kromirano-zlat mehanski avtomat z velikim 777 jackpotom. Ročka, zvonci in prava klasika.": "A chrome-and-gold mechanical slot with a big 777 jackpot. A lever, bells and a true classic.", "Prvi preprosti zvoki: čisti trikotni toni, kratek arpeggio, brez zvokov valjev v ozadju.": "The first simple sounds: clean triangle tones, a short arpeggio, no reel sounds in the background.", "Štirideset let za ruleto. Nasveti z izkušnjami, malo humorja in veliko občutka za goste.": "Forty years at the roulette table. Seasoned advice, a bit of humour and a great feel for guests.", "Neplačane plače! Delivci, kuharji in receptorji stavkajo, dokler blagajna ni pozitivna.": "Unpaid wages! Dealers, cooks and receptionists are on strike until the cash is positive.", "Ovalna VIP poker miza z usnjenimi sedeži. Kiti in High Rollerji stavijo kar do $30.000.": "An oval VIP poker table with leather seats. Whales and High Rollers bet up to $30,000.", " svojega običajnega dobička, nato donos počasi pada (do 40 %), če je dolgo ne obiščeš.": " of its usual profit, then the yield slowly drops (down to 40 %) if you don't visit for a long time.", "Mala restavracija za začetek: sendviči, testenine in kava. Lačni gostje ostanejo dlje.": "A small starter restaurant: sandwiches, pasta and coffee. Hungry guests stay longer.", "Zlato Egipta na dveh velikih zaslonih z razširitvenimi simboli. Privabi High Rollerje.": "Gold of Egypt on two big screens with expanding symbols. Attracts High Rollers.", "). V igri izberi Nastavitve → Shrani ali naloži igro → Naloži iz kode in prilepi:\n\n": "). In the game choose Settings → Save or load game → Load from code and paste:\n\n", "Gostje, ki jim zmanjka gotovine, dvignejo denar in igrajo naprej. Provizija gre hiši.": "Guests who run out of cash withdraw money and keep playing. The fee goes to the house.", "Banka treh ukrivljenih Silverline kabinetov s skupnim hišnim progresivnim jackpotom.": "A bank of three curved Silverline cabinets with a shared in-house progressive jackpot.", "Divja prerija ob sončnem zahodu, 5 valjev in free spini. Malo boljši RTP od sosedov.": "A wild prairie at sunset, 5 reels and free spins. A slightly better RTP than its neighbours.", "Pomočnik ti svetuje, kaj naj narediš naprej, kadar ne veš, kako naprej. Dobiš lahko ": "The assistant advises you what to do next when you don't know how to continue. You can get ", "Avtomatska evropska ruleta s 6 terminali pod stekleno kupolo. Malo boljša izdelava.": "An automated European roulette with 6 terminals under a glass dome. Slightly better build.", "Klasični avstrijski sadni avtomat z zelenim ohišjem. Zanesljiv, preprost in poceni.": "A classic Austrian fruit slot with a green cabinet. Reliable, simple and cheap.", "Majhna igralnica s sadnimi avtomati. Zgradi zvesto stalno publiko in prve prihodke.": "A small gaming room with fruit slots. Builds a loyal regular crowd and the first revenue.", "Okrogla miza za 6 gostov z belim prtom. Ob gala večerji prinaša dvakratni prihodek.": "A round table for 6 guests with a white tablecloth. Brings double revenue during a gala dinner.", "Udobne zofe: utrujeni gostje si odpočijejo in igrajo dalje, namesto da gredo domov.": "Comfy sofas: tired guests rest and keep playing instead of going home.", "Cha-ching ob dobičku, izplačila visokih dobitkov, računi serviserjev, plače osebja": "Cha-ching on profit, big win payouts, technician bills, staff wages", "Dvojna kabina z nagnjenima zaslonoma in LED trakovi. Alpenmatic v najboljši formi.": "A double cabinet with tilted screens and LED strips. Alpenmatic at its best.", "Najbogatejši gostje na svetu. Manj obiskovalcev, a ogromne stave in veliko kitov.": "The richest guests in the world. Fewer visitors, but huge bets and lots of whales.", "zlat podstavek, rdeča preproga z zlato obrobo, medeninaste svetilke in viseča luč": "gold base, a red carpet with gold trim, brass lamps and a hanging light", " delivcev). Brez delivca miza ne zasluži nič. Zaposli delivca in ga dodeli mizi.": " dealers). Without a dealer the table earns nothing. Hire a dealer and assign them to the table.", "Plesišče z utripajočimi LED ploščicami v ritmu glasbe. Zabava za goste po tekmi.": "A dance floor with LED tiles pulsing to the music. Fun for guests after the match.", "Glavna glasnost je izklopljena — za poslušanje izberi Tiho, Srednje ali Glasno.": "Master volume is off — choose Quiet, Medium or Loud to listen.", "Namig: ko prideš do ravni 5, lahko kupiš resort v Las Vegasu, Macau ali Dubaju.": "Tip: at level 5 you can buy a resort in Las Vegas, Macau or Dubai.", "Poker proti hiši: ante, flop in raise. Nizka prednost, igralci se radi vračajo.": "Poker against the house: ante, flop and raise. A low edge, players love coming back.", "Še nimaš zaposlenih. Začni z delivcem za live mizo ali serviserjem za avtomate.": "You have no staff yet. Start with a dealer for a live table or a technician for the slots.", ") je izčrpan in gre na 45-min odmor — miza stoji. Rezervni delivec bi pomagal.": ") is exhausted and goes on a 45-min break — the table stands still. A spare dealer would help.", "Koda je dolga, zato se ob kliku samodejno kopira — v e-pošti jo samo prilepi. ": "The code is long, so it copies automatically on click — just paste it into the email. ", "Svetovna prestolnica bakarata. Več High Rollerjev in kitov, višji žepi gostov.": "The world capital of baccarat. More High Rollers and whales, deeper guest pockets.", "Uglašeni zvončki, combo stopnjevanje, dvig napetosti, fanfare in dež kovancev.": "Tuned chimes, combo build-ups, rising tension, fanfares and a rain of coins.", ", tri sadne avtomate in 30 polj prostora. Cilj: zrasti v legendo Monte Carla.": ", three fruit slots and 30 tiles of space. Goal: grow into the Monte Carlo Legend.", "Brezčasne ploskve, kapljice vode in zvončki. Popolna sprostitev, brez bobnov.": "Timeless pads, water drops and chimes. Total relaxation, no drums.", "HD riše v višji ločljivosti (ostrejše, a zahtevnejše za starejše računalnike)": "HD draws at a higher resolution (sharper, but heavier for older computers)", "Savna, masaže in aromaterapija. Kiti se vračajo spočiti in z večjim apetitom.": "Sauna, massages and aromatherapy. Whales come back rested and hungrier to play.", "Topel lo-fi groove z Rhodes klavirjem in mehko flavto. Sproščeno in vabljivo.": "A warm lo-fi groove with Rhodes piano and a soft flute. Relaxed and inviting.", "🎤 Nocoj je na odru prosto: izberi program (meni Resort → Program prireditev).": "🎤 The stage is free tonight: pick a programme (Resort menu → Event programme).", "Brez toalet so gostje vse slabše volje in odidejo prej. Vsaj ena je obvezna.": "Without toilets guests get grumpier and leave early. At least one is a must.", "Elektronski blackjack brez delivca. Nizka hišna prednost, stabilen prihodek.": "Electronic blackjack with no dealer. Low house edge, steady revenue.", "Prava ruleta z delivcem. Prestiž in višji limiti — a brez delivca ne deluje.": "Real roulette with a dealer. Prestige and higher limits — but it doesn't work without a dealer.", "Restavracija, hotel, wellness in oder — gostje ostanejo dlje in pustijo več.": "Restaurant, hotel, wellness and stage — guests stay longer and leave more.", "Skrito okno ne zakriva mape; ostane le majhen gumb 📜 v desnem spodnjem kotu.": "A hidden window doesn't cover the map; only a small 📜 button remains in the bottom right corner.", "Če se e-poštni program ne odpre, kopiraj kodo in jo prilepi v e-pošto ročno.": "If the email app doesn't open, copy the code and paste it into an email manually.", "Klasika za High Rollerje. Majhna prednost, velike stave, dramatične serije.": "A classic for High Rollers. Small edge, big bets, dramatic streaks.", "Privabi High Rollerje z večjim bankrollom; gostje prespijo in igrajo dalje.": "Attracts High Rollers with bigger bankrolls; guests stay overnight and keep playing.", "Dvojni lounge sedež s skupnim zaslonom za stave in pogledom na video wall.": "A double lounge seat with a shared betting screen and a view of the video wall.", "Ljudje, ki držijo kazino pokonci — zaposli, razporedi, poskrbi za varnost.": "The people who keep the casino running — hire, assign, take care of security.", "Premični žarometi: vsak poveča prihodek od prireditev za 8 % (do 5 kosov).": "Moving spotlights: each raises event revenue by 8 % (up to 5 pieces).", "). Koda je kopirana v odložišče — prilepi jo pod to vrstico (Ctrl+V):\n\n": "). The code is copied to the clipboard — paste it below this line (Ctrl+V):\n\n", "Video poker z 5 kartami: nizka hišna prednost, mirni in vztrajni igralci.": "5-card video poker: low house edge, calm and patient players.", "Namig: vsako napravo lahko nadgradiš na 3 stopnje, vsaka je vidno lepša.": "Tip: every machine can be upgraded 3 steps, each one visibly nicer.", "To ni veljavna koda shranjene igre (začeti se mora s »CT1.« ali »CT0.«).": "This is not a valid save code (it must start with »CT1.« or »CT0.«).", " dni brez obiska) — donos pada. Obišči jo ali pošlji vzdrževalno ekipo.": " days without a visit) — the yield is dropping. Visit it or send a maintenance crew.", "Avtomati so tihi; ostali zvoki (stackerji, žetoni, prihodki) ostanejo.": "Slots are muted; other sounds (stackers, chips, income) stay on.", "Kupola s kamero pokriva okolico. Več kamer = manj žeparij in goljufij.": "A dome camera covers the area. More cameras = less pickpocketing and cheating.", "Namig: ne ostani brez gotovine. Plače in najem se plačujejo vsako uro.": "Tip: don't run out of cash. Wages and rent are paid every hour.", "Namig: varnostniki in kamere zmanjšajo prepire, žeparije in goljufije.": "Tip: guards and cameras reduce fights, pickpocketing and cheating.", "Kopiranje ni dovoljeno — koda je označena, kopiraj jo ročno (Ctrl+C).": "Copying isn't allowed — the code is selected, copy it manually (Ctrl+C).", "Razkošen apartma z masažnim bazenom. Bistveno poveča obisk VIP kitov.": "A luxurious suite with a hot tub. Greatly increases VIP whale visits.", "Žetoni na živih mizah ob vsakem krogu, nakup žetonov, kroglica rulete": "Chips at live tables every round, chip purchases, the roulette ball", "Razkošen zlati spomenik z vodnimi curki. Znamenje uspešnega resorta.": "A lavish golden monument with water jets. A sign of a successful resort.", "Srce hotela. Brez recepcije in receptorja sobe ne sprejemajo gostov.": "The heart of the hotel. Without reception and a receptionist the rooms take no guests.", "Marmorni steber z zlatimi okraski. Razkošje, ki se vidi že z vhoda.": "A marble pillar with gold ornaments. Luxury you can see from the entrance.", "Prvotna nežna lounge glasba (v1.2): akordi, bas, ščetke in zvončki.": "The original gentle lounge music (v1.2): chords, bass, brushes and chimes.", "Velik akvarij s tropskimi ribami. Pomirja goste in jih zadrži dlje.": "A big aquarium with tropical fish. Calms guests and keeps them longer.", "Vsako krilo mora mejiti na tvoj tloris; najem se plačuje vsako uro.": "Every wing must border your floor plan; rent is paid every hour.", " — izplača mreža. Tvoj kazino je na naslovnicah: 3 dni več obiska.": " — paid by the network. Your casino is on the front pages: 3 days of extra visitors.", "Mehki večerni jazz: Rhodes, sprehajajoči bas, metlice in saksofon.": "Soft evening jazz: Rhodes, walking bass, brushes and saxophone.", "Najprestižnejša miza v hiši. Stave do $25.000 — kiti jo obožujejo.": "The most prestigious table in the house. Bets up to $25,000 — whales love it.", "Postavi oder (Gradi → Oder) in vsak petek in soboto izberi nastop.": "Place a stage (Build → Stage) and pick a show every Friday and Saturday.", "Tanek LED stolp s tekočimi barvami. Postavi jih več ob robu arene.": "A slim LED tower with flowing colours. Place several along the edge of the arena.", "Igralne naprave tu dajo ×1,5 prestiža in privabijo High Rollerje.": "Gaming machines here give ×1.5 prestige and attract High Rollers.", "Namig: brez WC gostje hitro odidejo. Vsaj ena toaleta je obvezna.": "Tip: without a WC guests leave quickly. At least one toilet is a must.", "Obrok zniža lakoto, dvigne razpoloženje in podaljša obisk gostov.": "A meal lowers hunger, lifts mood and lengthens the guests' visit.", "🕵️ Žeparija: gostom je izginil denar, hiša je plačala odškodnino.": "🕵️ Pickpocketing: guests lost money, the house paid compensation.", "Brez kuhinje in kuharja restavracijske mize ne strežejo obrokov.": "Without a kitchen and a cook the restaurant tables serve no meals.", "Lepša tla (marmor, Vegas tepih …) dodajo prestiž na vsako polje.": "Nicer floors (marble, Vegas carpet …) add prestige to every tile.", "Opozorilo: recepcija nima receptorja — hotel ne sprejema gostov.": "Warning: reception has no receptionist — the hotel takes no guests.", "Obvezen za blagajno — gostje dvignejo nov denar in igrajo dlje.": "Required for the cashier — guests withdraw new money and play longer.", "Patruljira in preprečuje prepire, žeparje in goljufe. Pokrije ~": "Patrols and prevents fights, pickpockets and cheats. Covers ~", "Tri kocke pod stekleno kupolo, 6 terminalov. Vse gre na kocke!": "Three dice under a glass dome, 6 terminals. It all comes down to the dice!", "popravlja okvare za ceno delov; več serviserjev = krajša vrsta": "repairs breakdowns for the cost of parts; more technicians = shorter queue", "Popravi okvare za ceno delov. Več serviserjev = krajša vrsta.": "Repairs breakdowns for the cost of parts. More technicians = shorter queue.", "Mali oder: 3 ponudbe. Veliki oder odpre 5 ponudb z zvezdami.": "Small stage: 3 offers. A big stage opens 5 offers with stars.", "Namig: vsak petek in soboto ob 21:00 izbereš nastop na odru.": "Tip: every Friday and Saturday at 21:00 you pick a show for the stage.", "Opozorilo: kuhinja nima kuharja — mize ne strežejo obrokov.": "Warning: the kitchen has no cook — tables serve no meals.", "Pozdravljen, direktor! Kliči me, kadar ne veš, kako naprej.": "Hello, director! Call me whenever you don't know what to do next.", "Streže goste pri avtomatih. Potrebuje Koktajl bar kot bazo.": "Serves guests at the slots. Needs a Cocktail bar as a base.", "Topla luč zlatih odtenkov, ki ustvari pravo kazino vzdušje.": "Warm golden light that creates a real casino atmosphere.", " je pravočasno pomiril incident. Gostje se počutijo varne.": " calmed the incident in time. Guests feel safe.", "Največja gala večerja v mestu. Frak in kristalni lestenci.": "The biggest gala dinner in town. Tailcoats and crystal chandeliers.", "🎚️ Zvočni mešalnik — paketi avtomatov in kategorije zvokov": "🎚️ Sound mixer — slot packs and sound categories", "Bralnik bankovcev, ko gost vplača denar v avtomat ali ETG": "Bill reader when a guest pays money into a slot or ETG", "Dekor dviguje prestiž in razpoloženje gostov v isti coni.": "Decor raises prestige and guests' mood in the same zone.", "Igra se samodejno shranjuje v brskalnik vsakih 15 sekund.": "The game saves automatically in the browser every 15 seconds.", "Marmorna fontana. Prestiž in občutno boljše razpoloženje.": "A marble fountain. Prestige and a noticeably better mood.", "Matični resort lahko obdržiš, nadgrajuješ občasno ali ga ": "You can keep your home resort, upgrade it occasionally or ", "Namig: dražji avtomati se redkeje kvarijo, a stanejo več.": "Tip: pricier slots break down less often, but cost more.", "Pri izklopljenih napisih so zdaj prikazani le dobitki od ": "With win labels off, only wins from ", "Vrtenje valjev, dobitki, Big Win, jackpot (izbrani paket)": "Reel spins, wins, Big Win, jackpot (selected pack)", "Vsaka zakupljena cona +4 in več prostora za nove naprave.": "Every leased zone +4 and more room for new machines.", "🎤 Nocoj je oder prost: izberi program (Resort → Program).": "🎤 The stage is free tonight: pick a programme (Resort → Programme).", ". Medtem poglej zadnje nasvete spodaj ali igraj hitreje.": ". Meanwhile check the latest tips below or play faster.", "Serviserji so zasedeni — razmisli o dodatnem serviserju.": "Technicians are busy — consider an extra technician.", "Vsak petek in soboto ob 21:00 izbereš nocojšnji nastop. ": "Every Friday and Saturday at 21:00 you pick tonight's show. ", " nima dodeljenega delivca — zaposli ga v meniju Osebje.": " has no assigned dealer — hire one in the Staff menu.", "Brez kuharja kuhinja ne kuha — restavracija ne zasluži.": "Without a cook the kitchen doesn't cook — the restaurant earns nothing.", "Shranjevanje datoteke ni uspelo — uporabi Kopiraj kodo.": "Saving the file failed — use Copy code.", "Črn koncertni klavir. Elegantno vzdušje za večerne ure.": "A black concert grand piano. An elegant mood for the evening.", ". Še malo zbiraj — igraj hitreje (2×, 3×) in počakaj.": ". Keep collecting a bit longer — play faster (2×, 3×) and wait.", "vsi hišni serviserji so zasedeni, okvara čaka v vrsti": "all in-house technicians are busy, the breakdown waits in the queue", " — postavi avtomate, ETG in live mize. Klik izbere, ": " — place slots, ETG and live tables. Click selects, ", "Ime, ki ga pozna ves svet. Draga, a zgodovinska noč.": "A name the whole world knows. Expensive, but a historic night.", "Moderna slika v zlatem okvirju. Dvigne prestiž hiše.": "A modern painting in a gold frame. Raises the house's prestige.", "🍺 Vinjen gost je povzročil škodo in vznemiril druge.": "🍺 A drunk guest caused damage and upset others.", "Imaš vse lokacije na svetu. Impresivno, direktor! 🏆": "You own every location in the world. Impressive, director! 🏆", "Vsi zvoki so uglašeni v C-dur pentatoniko · tipka M": "All sounds are tuned to the C major pentatonic · key M", "🎤 Oder nocoj ostane prazen — program ni bil izbran.": "🎤 The stage stays empty tonight — no programme was chosen.", "Elegantna večerja z operno diva. Visoke vstopnice.": "An elegant dinner with an opera diva. High ticket prices.", "Igra naložena iz kode. Dobrodošel nazaj, direktor!": "Game loaded from code. Welcome back, director!", "Malo zelenja za boljše razpoloženje gostov v coni.": "A bit of greenery for a better mood in the zone.", "Odklenjeno: izklop napisov dobitkov (Nastavitve). ": "Unlocked: turning off win labels (Settings). ", "Plesni ritmi do jutra. Veliko pijače, malo spanja.": "Dance beats till morning. Lots of drinks, little sleep.", "Večerja pri svečah z jazzom. Potrebuješ gala mize.": "Candlelit dinner with jazz. You need gala tables.", "streže goste pri avtomatih (potrebuje Koktajl bar)": "serves guests at the slots (needs a Cocktail bar)", "🃏 Goljufija pri mizi: prevarant je odnesel žetone.": "🃏 Cheating at a table: a cheat walked off with chips.", ". Za ta denar prinese največ prestiža in prometa.": ". For this money it brings the most prestige and turnover.", "Simbol uspeha. Visok prestiž na majhnem prostoru.": "A symbol of success. High prestige in a small space.", "Sobe prinesejo nočitve in privabijo bogate goste.": "Rooms bring overnight stays and attract rich guests.", "Svetleča ledena skulptura za najelitnejše večere.": "A glowing ice sculpture for the most elite evenings.", "»Samo največji« pokaže le dobitke in jackpote od ": "»Biggest only« shows only wins and jackpots from ", "Živa legenda na tvojem odru. Stadionska energija.": "A living legend on your stage. Stadium energy.", " / smerni gumbi spodaj obrnejo · klik postavi · ": " / arrow buttons below rotate · click places · ", " vsake stave mreži, ki izplača jackpot (začetni ": " of every bet to the network that pays the jackpot (starting ", "Glasno in domače. Mladi gostje pridejo v trumah.": "Loud and local. Young guests come in droves.", "Kliki, postavitev, nova raven, okvare, konec dne": "Clicks, placing, new level, breakdowns, end of day", "Bogatejši gostje prespijo in igrajo več ciklov.": "Richer guests stay overnight and play more rounds.", "Smeh pritegne goste, ki sicer ne igrajo veliko.": "Laughter draws guests who otherwise don't play much.", "Čaka v vrsti — vsi hišni serviserji so zasedeni": "Waiting in the queue — all in-house technicians are busy", "Tveganje likvidnosti: največji možni dobitek (": "Liquidity risk: the biggest possible win (", "Vsak petek in soboto izbereš nocojšnji nastop.": "Every Friday and Saturday you pick tonight's show.", " prodaj izbrano · puščice/WASD premik pogleda": " sells the selected · arrows/WASD move the view", " — zakupi sosednja krila, ko ti zmanjka polj.": " — lease the neighbouring wings when you run out of tiles.", ". Vsaka odločitev je tvoja — vsak dolar tudi.": ". Every decision is yours — every dollar too.", "Bogati gostje, velike donacije in ugled hiše.": "Rich guests, big donations and the house's reputation.", "Najvišja raven dosežena — vse je odklenjeno 🏆": "Highest level reached — everything is unlocked 🏆", "Plače so poravnane — osebje se vrača na delo.": "Wages are paid — staff are going back to work.", "Poklon legendam: zanesljiv magnet za publiko.": "A tribute to legends: a reliable crowd magnet.", "Pokvarjeno — čaka prostega hišnega serviserja": "Broken — waiting for a free in-house technician", "Prenos tu ni dovoljen — uporabi Kopiraj kodo.": "Downloads aren't allowed here — use Copy code.", "Sveže rože v marmornem koritu. Barva in vonj.": "Fresh flowers in a marble planter. Colour and scent.", "Ta brskalnik ne zna razširiti stisnjene kode.": "This browser can't decompress the compressed code.", "Vrne privzeta tla cone (brez vračila denarja)": "Restores the zone's default floor (no refund)", "Avtomati, ruleti in ETG — hrbtenica prometa.": "Slots, roulettes and ETG — the backbone of turnover.", "Prestiž vseh tvojih lokacij se šteje skupaj.": "Prestige from all your locations counts together.", "Veliki oder: 5 ponudb, tudi svetovne zvezde.": "Big stage: 5 offers, including world stars.", "resorta s hotelom, strešnim bazenom in areno": "resort with a hotel, rooftop pool and arena", "Blokiral bi dostop do sedežev druge naprave": "It would block access to another machine's seats", "Brez avtomatov: stackerji, žetoni, prihodki": "No slots: stackers, chips, income", "Intimna glasba ob kozarcu. Poceni in varno.": "Intimate music with a drink. Cheap and safe.", "Restavracija in bistro zadržita goste dlje.": "The restaurant and bistro keep guests longer.", "Igra naložena. Dobrodošel nazaj, direktor!": "Game loaded. Welcome back, director!", "Kazino je odprt! Prvi gostje že prihajajo.": "The casino is open! The first guests are already arriving.", "Shranjevanje ni na voljo v tem brskalniku.": "Saving isn't available in this browser.", "Spa in bazen: prestiž in sproščeni gostje.": "Spa and pool: prestige and relaxed guests.", "Tega menija trenutno ni mogoče prikazati (": "This menu can't be shown right now (", "Znane uspešnice, ki jih poje cela dvorana.": "Famous hits the whole hall sings along to.", "Brez receptorja hotel ne sprejema gostov.": "Without a receptionist the hotel takes no guests.", "Ni prostih delivcev ali miz brez delivca.": "No free dealers or tables without a dealer.", "Počitek ob bazenu. Poceni in priljubljen.": "Relaxing by the pool. Cheap and popular.", "Prikazani bodo le dobitki in jackpoti od ": "Only wins and jackpots from ", " na delivca — brez njega ne zasluži nič.": " for a dealer — without one it earns nothing.", "1 · X · 2  —  kvote v živo na terminalih": "1 · X · 2  —  live odds on the terminals", "Si novi direktor majhne igralnice. Imaš ": "You are the new director of a small gaming room. You have ", "Siti gostje ostanejo dlje in igrajo več.": "Well-fed guests stay longer and play more.", "🥊 Prepir med gosti je poškodoval opremo.": "🥊 A fight between guests damaged equipment.", ". Dobrodošel, direktor! Začetni paket: ": ". Welcome, director! Starter pack: ", "Dostop mora biti v zakupljenem prostoru": "Access must be in leased space", "Dostop ne sme biti na vhodu ali dvigalu": "Access can't be at the entrance or elevator", "Lokacijo lahko vzdržuješ le na daljavo.": "You can only maintain the location remotely.", "Moja shranjena igra CASINO TYCOON (dan ": "My CASINO TYCOON saved game (day ", "Visoka kentia palma v glazirani posodi.": "A tall kentia palm in a glazed pot.", "Znan obraz z lestvic. Dvorana je polna.": "A famous face from the charts. The hall is full.", " na polje · boljše razpoloženje v coni": " per tile · better mood in the zone", " na vrtljaj. Gostom osnovna igra vrne ": " per spin. The base game returns to guests ", ": opremi in gostom manjka pozornosti (": ": equipment and guests are short of attention (", "Hotel ne deluje (recepcija + receptor)": "Hotel not working (reception + receptionist)", "Od treh avtomatov v najeti dvorani do ": "From three slots in a rented hall to ", "Pokritost (gotovina / izpostavljenost)": "Coverage (cash / exposure)", "Prikazani so vsi zneski nad napravami.": "All amounts above machines are shown.", "Stave na naslednjo tekmo že sprejemamo": "Bets on the next match are open", "🎤 Nocoj je oder prost: izberi program.": "🎤 The stage is free tonight: pick a programme.", " · patruljira in preprečuje incidente": " · patrols and prevents incidents", " — še zaprto (zakupi cone z dvigalom)": " — still closed (lease zones with an elevator)", ". Pomočnika lahko kadarkoli zamenjaš.": ". You can change your assistant at any time.", "Bazen, ležalniki in spa za VIP goste.": "Pool, sun loungers and spa for VIP guests.", "Izklop napisov se odklene na ravni 2.": "Turning off win labels unlocks at level 2.", "Ni kaj odplačati ali premalo gotovine": "Nothing to repay or not enough cash", "Opozorilo: hotel potrebuje recepcijo.": "Warning: the hotel needs a reception.", "Resort: restavracija, hotel, wellness": "Resort: restaurant, hotel, wellness", "Za zdaj sem ti dal že vse tri namige.": "For now I've given you all three tips.", "Zvok je izklopljen — izberi glasnost.": "Sound is off — choose a volume.", "🏊 Wellness na strešni terasi · danes ": "🏊 Wellness on the rooftop terrace · today ", " %). Odpre nove naprave in prostore.": " %). Unlocks new machines and spaces.", " (oprema + del zemljišča + dobiček).": " (equipment + part of the land + profit).", "CASINO TYCOON — shranjena igra (dan ": "CASINO TYCOON — saved game (day ", "Mehak večer za odrasle goste in VIP.": "A soft evening for adult guests and VIPs.", "Po izbiri klikni ali povleci po tleh": "Once chosen, click or drag over the floor", "✈️ Vodeno na daljavo · zadnji obisk ": "✈️ Run remotely · last visit ", ") zaključen · obratovalni rezultat ": ") closed · operating result ", "Kuhinja ne deluje (kuhinja + kuhar)": "Kitchen not working (kitchen + cook)", "Pokvarjeno — hišni serviser prihaja": "Broken — the in-house technician is coming", " je nadgrajen — poglej ga na mapi!": " has been upgraded — see it on the map!", " na vrtljaj. Osnovna igra ima RTP ": " per spin. The base game has an RTP of ", " vsake stave gre v sklad (začetni ": " of every bet goes to the pool (starting ", ". Mrežni sklad se začne znova pri ": ". The network pool restarts at ", "BANKROT — upniki so zaprli kazino.": "BANKRUPT — the creditors closed the casino.", "Koda je poškodovana ali nepopolna.": "The code is damaged or incomplete.", "Lasersko šov in tisoč rok v zraku.": "A laser show and a thousand hands in the air.", "Lokacija, ki je ne vodiš, prinaša ": "A location you don't run brings ", "Nadstropje ni dosegljivo (dvigalo)": "Floor not reachable (elevator)", "Neplačane plače — delivci stavkajo": "Unpaid wages — dealers are on strike", "Strešna terasa · bazen in wellness": "Rooftop terrace · pool and wellness", "+35 % privlačnosti, +25 % prestiža, daljša igra, vrsta čakajočih gostov, vidno nadgrajen videz": "+35 % appeal, +25 % prestige, longer play, a queue of waiting guests, a visibly upgraded look", "⬆ Nadgradi na ★": "⬆ Upgrade to ★", "Dan obratovalnih stroškov; donos se vrne na 100 %": "One day of operating costs; the yield returns to 100 %", "🛠️ Ekipa ": "🛠️ Crew ", "Ponastavi obrabo in zmanjša tveganje okvare": "Resets wear and lowers the risk of a breakdown", "✉ Odpri e-pošto": "✉ Open email", "/uro; donos ostane nad 80 %": "/h; the yield stays above 80 %", "🤵 Upravnik: ": "🤵 Manager: ", "⚡ Pokliči zunanjega (ekspres) → ": "⚡ Call an outside one (express) → ", "Začneš z majhno dvorano in $30.000": "You start with a small hall and $30,000", "🌍 Na voljo: nove lokacije po svetu": "🌍 Available: new locations around the world", "📤 Shrani s kodo / e-pošta / naloži": "📤 Save with code / email / load", " na daljavo vrne donos na 100 %. ": " remotely restores the yield to 100 %. ", "). Hišni serviser bi bil cenejši.": "). An in-house technician would be cheaper.", "). Ogledaš si lahko, kaj te čaka:": "). You can see what's ahead:", "Casino Hold'em (poker proti hiši)": "Casino Hold'em (poker against the house)", "Največje možno enkratno izplačilo": "Biggest possible single payout", "Oblački nad gosti so izklopljeni.": "Bubbles above guests are off.", "Plesalci, ritem in vroči kokteli.": "Dancers, rhythm and hot cocktails.", "Zadnje lokacije ne moreš prodati.": "You can't sell your last location.", "🛠️ Vzdrževalna ekipa je obnovila ": "🛠️ The maintenance crew restored ", " · klikni ali povleci po tleh · ": " · click or drag over the floor · ", " — najprej zakupi sosednje krilo": " — first lease the neighbouring wing", ") — sklad ponovno nastavljen na ": ") — pool reset to ", "Nalaganje zamenja trenutno igro.": "Loading replaces the current game.", "Počitek, pijača in razpoloženje.": "Rest, drinks and mood.", "Prikazane bodo le težave gostov.": "Only guests' problems will be shown.", "Prikazani so vsi oblački gostov.": "All guest bubbles are shown.", "delivci za live mize in blagajna": "dealers for live tables and the cashier", "obratovalni rezultat hiše · dan ": "house operating result · day ", "Športne stave na velikem platnu.": "Sports betting on the big screen.", "📰 Titan Millions je bil zadet v ": "📰 Titan Millions was hit in ", " je samodejno dodeljen(a) mizi ": " was automatically assigned to table ", " polj · več prostora za naprave": " tiles · more room for machines", "! Zunanji serviser je na poti.": "! An outside technician is on the way.", "1. nadstropje · hotel in privé": "1st floor · hotel and privé", "CASINO TYCOON · PRENOSI V ŽIVO": "CASINO TYCOON · LIVE BROADCASTS", "Ekspresni servis je že naročen": "Express service is already ordered", "Koda ne vsebuje veljavne igre.": "The code doesn't contain a valid game.", "Mislim, da je zdaj pravi čas. ": "I think now is the right time. ", "Mrežni jackpot (izplača mreža)": "Network jackpot (paid by the network)", "Obratovalni rezultat po dnevih": "Operating result by day", "Premalo gotovine za nadgradnjo": "Not enough cash for the upgrade", "Premalo gotovine za zaposlitev": "Not enough cash to hire", "Trenutni napredek bo izbrisan.": "Current progress will be deleted.", "Zvočna nastavitev uporabljena.": "Sound setting applied.", "namigi, kaj naj narediš naprej": "tips on what to do next", "potreben za blagajno (cashier)": "needed for the cashier", " je na vroči seriji pri mizi ": " is on a hot streak at table ", " je odpovedal: v blagajni ni ": " cancelled: the cash register doesn't have ", " sadnih avtomatov in rastlin.": " fruit slots and plants.", " urah v minusu sledi bankrot.": " hours in the red, bankruptcy follows.", ". Športni terminali so polni.": ". The sports terminals are full.", "/uro). Donos ostane nad 80 %.": "/h). The yield stays above 80 %.", "3. nadstropje · Športna arena": "3rd floor · Sports arena", "Koda je kopirana v odložišče.": "The code is copied to the clipboard.", "Pozorno sem opazovala goste. ": "I've been watching the guests closely. ", "Premalo gotovine (potrebuješ ": "Not enough cash (you need ", "jo obožujejo (+ razpoloženje)": "love it (+ mood)", "mirni gostje, manj incidentov": "calm guests, fewer incidents", "natakarji in hišni serviserji": "waiters and in-house technicians", "📺 V areni se začenja prenos: ": "📺 A broadcast is starting in the arena: ", "Naročen ekspresni servis za ": "Express service ordered for ", "Stave za 2. polčas so odprte": "Bets for the 2nd half are open", "Ukrivljeni zasloni, jackpoti": "Curved screens, jackpots", "pokrije ~70 gostov, hitrejši": "covers ~70 guests, faster", "📺 Prenos tekme se je začel: ": "📺 The match broadcast has started: ", " Naslednji bo na voljo čez ": " The next one is available in ", " se je vrnil(a) z odmora — ": " is back from the break — ", "Hišni serviser že popravlja": "The in-house technician is already repairing", "Hotel, poker, varnost, oder": "Hotel, poker, security, stage", "Izven zakupljenega prostora": "Outside the leased space", "Kumulativni rezultat meseca": "Cumulative result of the month", "Mrežni jackpot: hiša plača ": "Network jackpot: the house pays ", "Najboljši naslednji korak: ": "Best next step: ", "Največja stopnja nadgradnje": "Highest upgrade level", "Nekaj miz čaka na delivca (": "Some tables are waiting for a dealer (", "Nova igra. Kazino je odprt!": "New game. The casino is open!", "Postavitev bi zaprla prehod": "Placing it would block a passage", "Premakni nad zakupljena tla": "Move it over leased floor", "Rezerva (prevzame izčrpane)": "Spare (takes over from tired dealers)", "🗺️ Najprej zakupi prostor: ": "🗺️ First lease the space: ", " je na poti — prispe čez ~": " is on the way — arrives in ~", " nima dodeljenega delivca.": " has no assigned dealer.", "), verjetnost zadetka 1 : ": "), hit probability 1 : ", "). Verjetnost zadetka 1 : ": "). Hit probability 1 : ", "Gostiteljica in svetovalka": "Hostess and advisor", "Hišni serviser je na poti.": "The in-house technician is on the way.", "Igra naložena iz datoteke.": "Game loaded from file.", "Klikni ali povleci po tleh": "Click or drag over the floor", "Največji izplačani dobitek": "Biggest payout", "Ni bara — kupi Koktajl bar": "No bar — buy a Cocktail bar", "Premalo gotovine za servis": "Not enough cash for the service", "Skupaj plačano serviserjem": "Total paid to technicians", "Vse ravni in kaj odklenejo": "All levels and what they unlock", "Wellness na strešni terasi": "Wellness on the rooftop terrace", "🌍 Kupljena nova lokacija: ": "🌍 New location bought: ", " (dvigalo še ni povezano)": " (elevator not connected yet)", " najprej zakupi prostor: ": " first lease the space: ", " obiskovalcev, vstopnice ": " visitors, tickets ", ") — obraba ponastavljena.": ") — wear reset.", "Dvigalo do strešne terase": "Elevator to the rooftop terrace", "Kolo se ustavi na polju ×": "The wheel stops on segment ×", "Kreditni limit je izčrpan": "Credit limit reached", "Mize, restavracija in bar": "Tables, restaurant and bar", "Naprava je že servisirana": "The machine has already been serviced", "Naslednji dober korak je ": "The next good step is ", "Neto po urah (zadnjih 24)": "Net by hour (last 24)", "Ni prihajajočih terminov.": "No upcoming dates.", "Posamezna številka (35:1)": "Single number (35:1)", "Arena, video wall, bazen": "Arena, video wall, pool", "Blagajna je v minusu že ": "The cash has been in the red for ", "Koncerti in gala večerje": "Concerts and gala dinners", "Mirno: glasba + prihodki": "Calm: music + income", "Napisi dobitkov in izgub": "Win and loss labels", "Ni podatkov za ta mesec.": "No data for this month.", "Ni prostih mest — odhaja": "No free seats — leaving", "Ni zaposlenih delivcev. ": "No dealers employed. ", "Povleci s prstom po tleh": "Drag your finger over the floor", "Premalo gotovine za tla.": "Not enough cash for floors.", "Ruleta, poker, blackjack": "Roulette, poker, blackjack", "Smeški in počutje gostov": "Smileys and guests' wellbeing", "Spa in lokacije po svetu": "Spa and locations worldwide", "Stavka (neplačane plače)": "Strike (unpaid wages)", "Vodi live mizo. Hitrost ": "Runs a live table. Speed ", "Vzdrževanje in elektrika": "Maintenance and electricity", "hišni serviser gre takoj": "the in-house technician goes right away", "🍹 Natakarji potrebujejo ": "🍹 Waiters need ", "🍽️ Restavracija · danes ": "🍽️ Restaurant · today ", "🏆 TITAN MILLIONS! Gost (": "🏆 TITAN MILLIONS! A guest (", "💾 Shrani ali naloži igro": "💾 Save or load game", "). Donos je spet 100 %.": "). The yield is back to 100 %.", "/uro) ga drži nad 80 %.": "/h) keeps it above 80 %.", "Avtomati in prvi gostje": "Slots and the first guests", "High Stakes Poker salon": "High Stakes Poker lounge", "Hotelska avla z dvigali": "Hotel lobby with elevators", "Mega zaslon · ukrivljen": "Mega screen · curved", "Ne meji na tvoj prostor": "Doesn't border your space", "Ni takšnega zaposlenega": "No such employee", "Odstrani (privzeta tla)": "Remove (default floor)", "Okno z dnevnimi dogodki": "Daily events window", "Pasivni dohodek lokacij": "Passive income from locations", "Podatki se še zbirajo …": "Data is still being collected …", "Pripravljen v delavnici": "Ready in the workshop", "Provizija jackpot mreže": "Jackpot network commission", "Začetni kapital $30.000": "Starting capital $30,000", "izberi nocojšnji nastop": "pick tonight's show", " (nadstropje zamenjaš ": " (change the floor ", " / desni klik prekliči": " / right click cancels", " · brezplačno za goste": " · free for guests", " · razpoloženje v coni": " · mood in the zone", "Avtomat se je pokvaril": "A machine broke down", "Big Wheel (Kolo sreče)": "Big Wheel (wheel of fortune)", "Big Wheel — Kolo sreče": "Big Wheel — wheel of fortune", "Hotel, spa in wellness": "Hotel, spa and wellness", "Igra naložena iz kode.": "Game loaded from code.", "Klasični sadni avtomat": "Classic fruit slot", "Mega zaslon · pokončni": "Mega screen · upright", "Mrežni jackpot 10 mio+": "Network jackpot 10 mil+", "Najhitrejša pot naprej": "The fastest way forward", "Naprava je v popravilu": "The machine is being repaired", "Odpri vrata kazinoja ▸": "Open the casino doors ▸", "Par ali boljše + bonus": "Pair or better + bonus", "Pokvarjeno — serviser ": "Broken — technician ", "Povprečno razpoloženje": "Average mood", "Prireditve (vstopnice)": "Events (tickets)", "Statistika in tveganje": "Statistics and risk", "Tveganje in likvidnost": "Risk and liquidity", "Veteran iz Monte Carla": "Monte Carlo veteran", "Za ta dan ni podatkov.": "No data for this day.", "prepiše shranjeno igro": "overwrites the saved game", "Športne stave · lounge": "Sports betting · lounge", "🎤 Naslednja prireditev": "🎤 Next event", "🔒 Zneski nad napravami": "🔒 Amounts above machines", "🔔 Vmesnik in obvestila": "🔔 Interface and notifications", " Zaposli varnostnike!": " Hire guards!", " · hišni serviserji: ": " · in-house technicians: ", "Brez zvokov avtomatov": "No slot sounds", "Eh, to sem že videl. ": "Eh, I've seen this before. ", "Full house ali boljše": "Full house or better", "Gotovina ob koncu dne": "Cash at the end of the day", "Imperial · kolo sreče": "Imperial · wheel of fortune", "Klikni za podrobnosti": "Click for details", "Live miza · VIP poker": "Live table · VIP poker", "Naprava ni pokvarjena": "The machine isn't broken", "Naprave in nadgradnje": "Machines and upgrades", "Nezadovoljen — odhaja": "Unhappy — leaving", "Nežna glasba v ozadju": "Gentle background music", "Ni dovoljeno v coni: ": "Not allowed in zone: ", "Palača High Rollerjev": "High Roller palace", "Popravilo v teku (še ": "Repair in progress (still ", "Program prireditev · ": "Event programme · ", "Progresivni jackpot: ": "Progressive jackpot: ", "Upravljanje z dotikom": "Touch controls", "veliki oder, 5 ponudb": "big stage, 5 offers", "⤴ Naloži igro iz kode": "⤴ Load game from code", "💰 Prihodki in odhodki": "💰 Income and expenses", "💵 Vplačila stackerjev": "💵 Stacker deposits", " je najet upravnik (": " hired a manager (", " je tik pred vrati (": " is right at the door (", " urah sledi bankrot!": " hours, bankruptcy follows!", " — zunanji serviser ": " — outside technician ", "Direktor, poslušaj: ": "Director, listen: ", "Gre počivat v lounge": "Going to rest in the lounge", "Kratko in jedrnato: ": "Short and sweet: ", "Mega zaslon · dvojni": "Mega screen · double", "Na pavzi za cigareto": "On a cigarette break", "Od kod pride prestiž": "Where prestige comes from", "Odplačano posojilo: ": "Loan repaid: ", "Preventivni servis: ": "Preventive service: ", "Progresivni avtomati": "Progressive slots", "Točna trojka (150:1)": "Exact triple (150:1)", "Zaklenjeno do ravni ": "Locked until level ", "Zneski nad napravami": "Amounts above machines", "mali oder, 3 ponudbe": "small stage, 3 offers", "Črni marmor z zlatom": "Black marble with gold", "Še nimaš zaposlenih.": "You have no staff yet.", "🎤 Program prireditev": "🎤 Event programme", "🏷️ Prodana lokacija ": "🏷️ Location sold ", "🤵 Upravnik lokacije ": "🤵 Location manager ", " / desni klik konča": " / right click ends", " potrebuje osebje (": " needs staff (", " · okvare v vrsti: ": " · breakdowns in queue: ", " · prestiž od tal +": " · floor prestige +", "(kupi Koktajl bar!)": "(buy a Cocktail bar!)", "Datoteka shranjena.": "File saved.", "Domača rock skupina": "Local rock band", "Gre v hotelsko sobo": "Going to a hotel room", "High-limit avtomati": "High-limit slots", "Ljubitelj avtomatov": "Slot lover", "Mehanski · na ročko": "Mechanical · lever", "Moj izračun pravi: ": "My calculation says: ", "Nastop ni v ponudbi": "Show not on offer", "Ni igralnih naprav.": "No gaming machines.", "Odrska razsvetljava": "Stage lighting", "Okrogel koktajl bar": "Round cocktail bar", "Operna gala večerja": "Opera gala dinner", "Popravila in servis": "Repairs and service", "RTP / prednost hiše": "RTP / house edge", "Restavracijska miza": "Restaurant table", "Simfonični orkester": "Symphony orchestra", "Skybox Lounge sedež": "Skybox Lounge seat", "Svetovna pop zvezda": "World pop star", "Tapni polje na tleh": "Tap a tile on the floor", "Terasa pri dvigalih": "Terrace by the elevators", "Umetnina na stojalu": "Artwork on a stand", "Utrujen — gre domov": "Tired — going home", "Video wall in stave": "Video wall and betting", "nastop še ni izbran": "show not chosen yet", "odpre se na ravni 5": "opens at level 5", "potreben za kuhinjo": "needed for the kitchen", "tveganje in naprave": "risk and machines", "Športne stave · VIP": "Sports betting · VIP", "🎡 Avtomatske rulete": "🎡 Automated roulettes", " (5 zmag zapored).": " (5 wins in a row).", "(premalo gala miz)": "(not enough gala tables)", "). Gostov skupaj: ": "). Total guests: ", "+35 % privlačnosti": "+35 % appeal", "Bar · okrogel šank": "Bar · round counter", "Dobičkonosni dnevi": "Profitable days", "Dostop je blokiran": "Access is blocked", "Igrajo / prihajajo": "Playing / arriving", "Incidenti in škoda": "Incidents and damage", "Izplačila dobitkov": "Win payouts", "NASLEDNJI PRENOS: ": "NEXT BROADCAST: ", "Naložbe in prodaje": "Investments and sales", "Naprava ne obstaja": "The machine doesn't exist", "Odpre se na ravni ": "Opens at level ", "Premalo gotovine (": "Not enough cash (", "Pripravljam kodo …": "Preparing the code …", "Prostor je zaseden": "The space is taken", "Pulse LED plesišče": "Pulse LED dance floor", "Račun serviserja: ": "Technician's bill: ", "Rdeča / črna (1:1)": "Red / black (1:1)", "Strežba in tehnika": "Service and technology", "Strežba natakarjev": "Waiter service", "Termin ni na voljo": "Date not available", "Veliki jackpot kip": "Big jackpot statue", "Zamenjaj pomočnika": "Change assistant", "casino-tycoon-dan-": "casino-tycoon-day-", "glasba in mešalnik": "music and mixer", "grafika, nova igra": "graphics, new game", "kupi novo lokacijo": "buy a new location", "pokrije ~45 gostov": "covers ~45 guests", "stopnje nadgradenj": "upgrade levels", "⬆ Najvišja stopnja": "⬆ Highest level", "⬇ Prenesi datoteko": "⬇ Download file", "🏆 Najvišja raven: ": "🏆 Highest level: ", "💡 Izberi pomočnika": "💡 Choose an assistant", "🪙 Žetoni in ruleta": "🪙 Chips and roulette", " (mrežni jackpot)": " (network jackpot)", " (preostali dolg ": " (remaining debt ", " lokacije · potuj": " locations · travel", " popravlja — še ~": " is repairing — about ~", "Delivec na odmoru": "Dealer on a break", "Dnevnik dogodkov ": "Event log ", "Dvigalo do terase": "Elevator to the terrace", "Elektronske kocke": "Electronic dice", "Finančni direktor": "Finance director", "Išče prosto mesto": "Looking for a free seat", "Jackpot izplačila": "Jackpot payouts", "Jazz gala večerja": "Jazz gala dinner", "Kategorije zvokov": "Sound categories", "Live miza · poker": "Live table · poker", "Lokalna igralnica": "Local gaming room", "Neodločeno (push)": "Tie (push)", "Nese pijačo gostu": "Bringing a drink to a guest", "Nova lokacija je ": "The new location is ", "Oblački nad gosti": "Bubbles above guests", "Odhaja z dobitkom": "Leaving with a win", "Odstranjena tla: ": "Floor removed: ", "Pop cover skupina": "Pop cover band", "Posojilo v sili: ": "Emergency loan: ", "Pošlji na e-pošto": "Send by email", "Rdeč kazino tepih": "Red casino carpet", "Regionalni resort": "Regional resort", "Sedeži za goste (": "Guest seats (", "Toaletni prostori": "Toilets", "Tvoja koda · dan ": "Your code · day ", "Vzdrževalna ekipa": "Maintenance crew", "Wellness in bazen": "Wellness and pool", "Zakupljen prostor": "Leased space", "Zmanjkalo denarja": "Out of money", "dobiček po dnevih": "profit by day", "lokacije po svetu": "locations worldwide", "potreben za hotel": "needed for the hotel", "potrebuje delivca": "needs a dealer", "program ni izbran": "no programme chosen", "🌍 Kupi in odpotuj": "🌍 Buy and travel", "🔧 Hišni serviser ": "🔧 In-house technician ", "🛗 Novo nadstropje": "🛗 New floor", " (še zaklenjeno)": " (still locked)", "⚡ Ekspres (pol časa) → ": "⚡ Express (half the time) → ", "Potrdi prodajo ": "Confirm sale ", "Odplačaj $10.000": "Repay $10,000", "Poslušaj": "Listen", " hodi do naprave": " walking to the machine", " polj prostora: ": " tiles of space: ", " prestiža (zdaj ": " prestige (now ", " vsem lokacijam.": " to all locations.", " · hotelski gost": " · hotel guest", " · izplača mreža": " · paid by the network", " · klikni na tla": " · click the floor", " · plače skupaj ": " · total wages ", " · pričakovanih ": " · expected ", " · zanesljivost ": " · reliability ", "Arena · plesišče": "Arena · dance floor", "Cvetlično korito": "Flower planter", "Dnevnik dogodkov": "Event log", "Elektronske igre": "Electronic games", "Gre na stranišče": "Going to the toilet", "Hitre nastavitve": "Quick settings", "Izenačeno (push)": "Tie (push)", "Live miza · kolo": "Live table · wheel", "Najprej zakupi: ": "First lease: ", "Največji dobitek": "Biggest win", "Naložbe (nakupi)": "Investments (purchases)", "Neznana lokacija": "Unknown location", "Obresti posojila": "Loan interest", "Odpri statistiko": "Open statistics", "Odšli z dobitkom": "Left with a win", "POTRDI NOVO IGRO": "CONFIRM NEW GAME", "PRENOSI VSAK DAN": "BROADCASTS EVERY DAY", "Položenih polj: ": "Tiles laid: ", "Povprečje na dan": "Average per day", "Počiva v loungeu": "Resting in the lounge", "Premalo gotovine": "Not enough cash", "Prihaja v kazino": "Arriving at the casino", "Razlogi za odhod": "Reasons for leaving", "Račun serviserja": "Technician's bill", "Resort in zabava": "Resort and entertainment", "Sic Bo (3 kocke)": "Sic Bo (3 dice)", "Srednji avtomati": "Medium slots", "Stanje in donos ": "Status and yield ", "Ugled je nizek (": "Reputation is low (", "VIP igralna cona": "VIP gaming zone", "Višji varnostnik": "Senior guard", "ena velika etaža": "one big floor", "kuhinja in hotel": "kitchen and hotel", "ravni do legende": "levels to legend", "— brez delivca —": "— no dealer —", "🏨 Hotel · danes ": "🏨 Hotel · today ", " gre na odmor, ": " goes on a break, ", " prevzame mizo ": " takes over table ", " · velika etaža": " · big floor", "/uro · hitrost ": "/h · speed ", "3 namige na uro": "3 tips per hour", "Bazenska terasa": "Pool terrace", "Dobrodelna gala": "Charity gala", "Finance · danes": "Finance · today", "Gaži izvajalcev": "Performer fees", "Glasba v ozadju": "Background music", "Gre na bankomat": "Going to the ATM", "Gre na blagajno": "Going to the cashier", "Gre na ležalnik": "Going to a sun lounger", "Hotel (nočitve)": "Hotel (overnight stays)", "Igra shranjena.": "Game saved.", "Igralne naprave": "Gaming machines", "Igralni avtomat": "Slot machine", "Izenačeno (Tie)": "Tie", "KONČNI REZULTAT": "FINAL RESULT", "Kakovost izrisa": "Render quality", "Klasični lounge": "Classic lounge", "Klikni za zakup": "Click to lease", "Manjka osebje: ": "Missing staff: ", "Miza ne obstaja": "The table doesn't exist", "Mozaik ploščice": "Mosaic tiles", "Nadaljuj igro ▸": "Continue game ▸", "Nadzorna kamera": "Security camera", "Ni prostih mest": "No free seats", "Pokaži storitve": "Show services", "Pokvaril se je ": "Broke down: ", "Premalo denarja": "Not enough money", "Prihodek skupaj": "Total revenue", "Prispevek k RTP": "Contribution to RTP", "Rezultat meseca": "Result of the month", "Ruleta · boljša": "Roulette · better", "Stalni stroški ": "Fixed costs ", "Tveganje okvare": "Breakdown risk", "Wellness in spa": "Wellness and spa", "Zadnji rezultat": "Last result", "Začetni kapital": "Starting capital", "Zvočni mešalnik": "Sound mixer", "con zakupljenih": "zones leased", "nova lokacija ▸": "new location ▸", "povprečno / uro": "average / hour", "🌍 Moje lokacije": "🌍 My locations", "🎷 Lounge glasba": "🎷 Lounge music", "🏁 Konec tekme: ": "🏁 Full time: ", "💰 Samo največji": "💰 Biggest only", " deli za mizo ": " deals at table ", " gre popravit ": " goes to repair ", " izplačilo na ": " payout on ", " naprav in miz": " machines and tables", " polj · najem ": " tiles · rent ", " prihaja čez ~": " arrives in ~", " · incidentov ": " · incidents ", " · preprečeno ": " · prevented ", " — dobrodošel!": " — welcome!", ", hiši ostane ": ", the house keeps ", "Druge lokacije": "Other locations", "Dviga gotovino": "Withdrawing cash", "Gostinska cona": "Dining zone", "Gre popravit: ": "Going to repair: ", "Hišni serviser": "In-house technician", "Hotelski stolp": "Hotel tower", "IZBERI PROGRAM": "CHOOSE PROGRAMME", "Izberi program": "Choose programme", "Išče kadilnico": "Looking for a smoking room", "Išče stranišče": "Looking for a toilet", "Kupi kadilnico": "Buy a smoking room", "Lahko postaviš": "You can place", "Lounge kotiček": "Lounge corner", "MREŽNI JACKPOT": "NETWORK JACKPOT", "Matični resort": "Home resort", "Najem prostora": "Space rent", "Naloži iz kode": "Load from code", "Ni te lokacije": "No such location", "Ocena donosa: ": "Yield estimate: ", "Odigranih iger": "Games played", "Odpri storitve": "Open services", "Plava v bazenu": "Swimming in the pool", "Po številkah: ": "By the numbers: ", "Pokaži napravo": "Show machine", "Položena tla: ": "Floor laid: ", "Postavljaš v: ": "Placing in: ", "Prihodek danes": "Revenue today", "Prodaja opreme": "Equipment sales", "Stand-up večer": "Stand-up night", "Ugled kazinoja": "Casino reputation", "Vzdrž. + plača": "Maint. + wage", "Zadnji nasveti": "Latest tips", "Zahteva raven ": "Requires level ", "Zakup prostora": "Lease space", "Zvok avtomatov": "Slot sounds", "koda / e-pošta": "code / email", "lahko postaviš": "you can place", "polj zasedenih": "tiles in use", "Še ni prometa.": "No turnover yet.", "⚠️ Samo težave": "⚠️ Problems only", "💰 žepi gostov ": "💰 guests' pockets ", "📋 Kopiraj kodo": "📋 Copy code", " (koledar: K)": " (calendar: K)", " (novi račun ": " (new bill ", " (ob prihodu ": " (on arrival ", " (odpravnina ": " (severance ", " (zadnja ura)": " (last hour)", " Odklenjeno: ": " Unlocked: ", " bo nastopil ": " will perform ", " brez delivca": " without a dealer", " h od servisa": " h since service", " je odpuščen.": " was fired.", " na kazino · ": " on the casino · ", " · postregel ": " · served ", "Akustični duo": "Acoustic duo", "Brez prometa.": "No turnover.", "Epski dobitek": "Epic win", "Gostinski trg": "Food court", "Gotovina zdaj": "Cash now", "Gre na pijačo": "Going for a drink", "Hotelska cona": "Hotel zone", "Hotelska soba": "Hotel room", "Hotelske sobe": "Hotel rooms", "Igralec zmaga": "Player wins", "Igralna mesta": "Gaming seats", "Jackpot sklad": "Jackpot pool", "Lounge in bar": "Lounge and bar", "Mali avtomati": "Small slots", "Mega avtomati": "Mega slots", "Moje lokacije": "My locations", "NOVA LOKACIJA": "NEW LOCATION", "Na odmoru še ": "On a break for ", "Najboljši dan": "Best day", "Najslabši dan": "Worst day", "Nove lokacije": "New locations", "Odpri naprave": "Open machines", "Odpri prostor": "Open space", "Okvare naprav": "Machine breakdowns", "Opazuje goste": "Watching guests", "Osebje stavka": "Staff on strike", "Pripravlja se": "Getting ready", "Razpoloženje ": "Mood ", "Severno krilo": "North wing", "Sončna terasa": "Sun terrace", "Spa in masaže": "Spa and massages", "Strešni bazen": "Rooftop pool", "Tla in tepihi": "Floors and carpets", "Vložki gostov": "Guests' bets", "Zahodno krilo": "West wing", "izberi nastop": "pick a show", "naprav in miz": "machines and tables", "osebje stavka": "staff on strike", "pasivno / uro": "passive / hour", "pot do vrha ▸": "road to the top ▸", "ŠPORTNA ARENA": "SPORTS ARENA", "Športna arena": "Sports arena", "Športne stave": "Sports betting", "⚙️ Nastavitve": "⚙️ Settings", "⭐ Nova raven ": "⭐ New level ", "⭐ Pot do vrha": "⭐ Road to the top", "🎟️ vstopnica ": "🎟️ ticket ", "💾 Shrani zdaj": "💾 Save now", "📂 Iz datoteke": "📂 From file", " je končan: ": " has ended: ", " min (ocena ": " min (estimate ", " potrebuješ ": " you need ", " povečava · ": " zoom · ", " prekliči · ": " cancel · ", " zaključen: ": " closed: ", " · popravil ": " · repaired ", " · zasedene ": " · occupied ", "Brez dobitka": "No win", "Danes promet": "Turnover today", "Gala večerja": "Gala dinner", "Hitrost igre": "Game speed", "Igralna cona": "Gaming zone", "Koledar hiše": "House calendar", "Konec obiska": "End of visit", "Latino večer": "Latin night", "Mali dobitek": "Small win", "Na stranišču": "In the toilet", "Nadgradnja: ": "Upgrade: ", "Nagrajevalni": "Rewarding", "Nakup naprav": "Machine purchases", "Odpri osebje": "Open staff", "Plače osebja": "Staff wages", "Postavljaš …": "Placing …", "Priporočam: ": "I recommend: ", "Resort ekipa": "Resort crew", "Spi v hotelu": "Sleeping in the hotel", "Točna trojka": "Exact triple", "Trenutni niz": "Current streak", "Ugled gostov": "Guest reputation", "Ure v minusu": "Hours in the red", "Zakup novih ": "Leasing new ", "Zanesljivost": "Reliability", "Zaposlovanje": "Hiring", "najem na uro": "rent per hour", "zadovoljstvo": "satisfaction", "○ Čaka goste": "○ Waiting for guests", "🔒 Zaklenjeno": "🔒 Locked", " koledar · ": " calendar · ", " naprave · ": " machines · ", " ob koncu: ": " at the end: ", " popravlja ": " is repairing ", " · naložbe ": " · investments ", " · privabi ": " · attracts ", ") je zadel ": ") hit ", "Gre igrat: ": "Going to play: ", "Gre v bazen": "Going to the pool", "Izklopljeno": "Off", "Ko dosežeš ": "When you reach ", "Koktajl bar": "Cocktail bar", "Live mize: ": "Live tables: ", "Na blagajni": "At the cashier", "Natakarji: ": "Waiters: ", "Ni terminov": "No dates", "Novi Gorici": "Nova Gorica", "Pot do vrha": "Road to the top", "Potrebuje: ": "Needs: ", "Potrebuješ ": "You need ", "Privé salon": "Privé lounge", "Skybox lože": "Skybox boxes", "V vrsti za ": "In the queue for ", "Veliki oder": "Big stage", "Vzdrževanje": "Maintenance", "Zaposleni (": "Employees (", "Začni znova": "Start over", "ni terminov": "no dates", "odprto 24/7": "open 24/7", "vse pokrite": "all covered", "vsi dogodki": "all events", "Še en namig": "One more tip", "Športni bar": "Sports bar", "↺ Nova igra": "↺ New game", "🃏 Live mize": "🃏 Live tables", "🔧 Serviser ": "🔧 Technician ", " Na odru: ": " On stage: ", " do ravni ": " to level ", "$ Prodaj (": "$ Sell (", "Danes neto": "Net today", "Gradi oder": "Build a stage", "Hiša zmaga": "House wins", "NOVA RAVEN": "NEW LEVEL", "Na vrsti: ": "Up next: ", "Nadstropje": "Floor", "Nastavitve": "Settings", "Neto / uro": "Net / hour", "Ni delivca": "No dealer", "Odpuščen: ": "Fired: ", "Popravlja ": "Repairing ", "Posojilo: ": "Loan: ", "Teoretični": "Theoretical", "Zakupljeno": "Leased", "Zaposlen: ": "Hired: ", "Zaposli · ": "Hire · ", "Zasedenost": "Occupancy", "na poti (~": "on the way (~", "ni izbrano": "not chosen", "od ravni 3": "from level 3", "sproščujoč": "relaxing", "zadnja ura": "last hour", "zasedenost": "occupancy", "Že v lasti": "Already owned", "⚠ Okvara: ": "⚠ Breakdown: ", "❔ Navodila": "❔ Instructions", "🌍 Lokacije": "🌍 Locations", "🎰 Avtomati": "🎰 Slots", "💡 Pomočnik": "💡 Assistant", "🗺️ Prostor": "🗺️ Space", " % gostov": " % of guests", " lokacije": " locations", " prestiža": " prestige", " v minusu": " in the red", " za gažo.": " for the fee.", " zasedeno": " occupied", " · najem ": " · rent ", ", najem +": ", rent +", "Bližnjice": "Shortcuts", "Gala miza": "Gala table", "✈️ Odpotuj tja": "✈️ Travel there", "Zakupi prostor": "Lease space", "Zvok: ": "Sound: ", "Odplačaj vse": "Repay all", "🏷️ Prodaj ": "🏷️ Sell ", "Zakupi · ": "Lease · ", "👁 Poglej": "👁 View", "🛠 Servis ": "🛠 Service ", "Prikaži": "Show", "Zaposli": "Hire", "Gotovina ": "Cash ", "Igralnica": "Gaming room", "Izberi · ": "Choose · ", "Izbrano ✓": "Selected ✓", "Izplačila": "Payouts", "Kuhinja (": "Kitchen (", "Live miza": "Live table", "Live mize": "Live tables", "Mali oder": "Small stage", "NOVA IGRA": "NEW GAME", "Na pijači": "Having a drink", "Nadgradi ": "Upgrade ", "Odpri tla": "Open floors", "Portorožu": "Portorož", "Prestiž +": "Prestige +", "Pritličje": "Ground floor", "Serviser ": "Technician ", "TVOJA POT": "YOUR ROAD", "Zaposleni": "Employees", "Zlati kip": "Golden statue", "miza čaka": "table waiting", "✓ Izbrano": "✓ Selected", "➕ Zaposli": "➕ Hire", "⭐ ugled +": "⭐ reputation +", "🏷️ najem ": "🏷️ rent ", "🔒 Raven 3": "🔒 Level 3", " delivec": " dealer", " gostov.": " guests.", " na uro)": " per hour)", " namigov": " tips", " naprej.": " and up.", " nočitev": " overnight stays", " polj · ": " tiles · ", " ur. Po ": " h. After ", " zadetek": " hit", " zvok · ": " sound · ", " · gaža ": " · fee ", ", plača ": ", wage ", "Avtomati": "Slots", "DJ večer": "DJ night", "Delivec ": "Dealer ", "Gotovina": "Cash", "Gre jest": "Going to eat", "Jackpoti": "Jackpots", "Kuhinja ": "Kitchen ", "Ležalnik": "Sun lounger", "Lokacija": "Location", "Lokacije": "Locations", "NADALJUJ": "CONTINUE", "Na voljo": "Available", "Nadgradi": "Upgrade", "Nočitev ": "Overnight stay ", "Pomočnik": "Assistant", "Prekliči": "Cancel", "Prestiž ": "Prestige ", "Pri baru": "At the bar", "Serviser": "Technician", "Sonči se": "Sunbathing", "VIP kite": "VIP whales", "Zakupi: ": "Lease: ", "miz čaka": "tables waiting", "na voljo": "available", "Številka": "Number", "● V igri": "● Playing", "● V ŽIVO": "● LIVE", "⚠ OKVARA": "⚠ BROKEN", "✓ Končaj": "✓ Done", "🔒 Raven ": "🔒 Level ", "🔧 Okvara": "🔧 Breakdown", "🤵 Osebje": "🤵 Staff", " (gaža ": " (fee ", " naprav": " machines", " · dan ": " · day ", "/uro · ": "/h · ", "Delivec": "Dealer", "Dnevnik": "Log", "Dobitek": "Win", "Igralci": "Players", "Izbrana": "Selected", "KONCERT": "CONCERT", "Koledar": "Calendar", "Koncert": "Concert", "Kopanje": "Swimming", "Kuhinja": "Kitchen", "Kupi WC": "Buy a WC", "LOKACIJ": "LOCATIONS", "Manjka ": "Missing ", "Naprava": "Machine", "Naprave": "Machines", "Natakar": "Waiter", "Nočitev": "Overnight stay", "Oder · ": "Stage · ", "Odpusti": "Fire", "Polje ×": "Segment ×", "Postavi": "Place", "Potrdi ": "Confirm ", "Počitek": "Rest", "Prestiž": "Prestige", "Prostor": "Space", "Sedeži ": "Seats ", "Vračilo": "Refund", "Zakupi ": "Lease ", "naložba": "investment", "pokrite": "covered", "prihaja": "arriving", "začetek": "start", "🐋 kiti ": "🐋 whales ", "💵 gaža ": "💵 fee ", " / uro": " / h", " miz, ": " tables, ", " rdeča": " red", "/polje": "/tile", "Cilj: ": "Goal: ", "DANES ": "TODAY ", "Gostje": "Guests", "Gostov": "Guests", "Igra: ": "Game: ", "Izberi": "Choose", "Izbran": "Chosen", "Izguba": "Loss", "Izklop": "Off", "JUTRI ": "TOMORROW ", "Osebje": "Staff", "POLČAS": "HALF TIME", "Pijača": "Drink", "Plača ": "Wage ", "Potrdi": "Confirm", "Raven ": "Level ", "Shrani": "Save", "Sobe: ": "Rooms: ", "V igri": "Playing", "VROČE ": "HOT ", "Zakupi": "Lease", "izberi": "choose", "prodaš": "you sell", "raven ": "level ", "Čaka: ": "Waiting: ", " (od ": " (from ", " ali ": " or ", " brez": " without", " na ★": " to ★", " polj": " tiles", " črna": " black", "/uro)": "/h)", "Bazen": "Pool", "Danes": "Today", "Denar": "Money", "Dolg ": "Debt ", "Kupi ": "Buy ", "Lačen": "Hungry", "Nizka": "Low", "Odpri": "Open", "Plače": "Wages", "Poraz": "Loss", "RAVEN": "LEVEL", "Raven": "Level", "Sobe ": "Rooms ", "Ugled": "Reputation", "danes": "today", "odmor": "break", "🤵 Za ": "🤵 For ", " na ": " on ", " za ": " for ", "/uro": "/h", "Dan ": "Day ", "Dolg": "Debt", "Gost": "Guest", "Igre": "Games", "Kupi": "Buy", "ODER": "STAGE", "Oder": "Stage", "Zvok": "Sound", "polj": "tiles", "Več": "More", "Za ": "For ", "Še ": "Still ", "DA": "YES", "danes ": "today ", "Domača stran": "Home page", "Odpri denarnico": "Open wallet", "Dnevnik na celi strani": "Full-screen event log", "Vsi dogodki": "All events", "Dobitki in uspehi": "Wins and successes", "Opozorila": "Warnings", "Izgube in napake": "Losses and errors", "Obvestila": "Notices", "Prikazanih je zadnjih ": "Showing the last ", " dogodkov. Najnovejši so na vrhu.": " events. The newest are at the top.", "V tej skupini še ni dogodkov.": "No events in this group yet.", "📜 Dnevnik dogodkov": "📜 Event log", "Zapri": "Close", "👛 Denarnica": "👛 Wallet", "Denarnica": "Wallet", " v zadnji uri": " in the last hour", "Kreditni limit": "Credit limit", "Še na voljo": "Still available", "Prihodki danes": "Income today", "vložki, hotel, gostinstvo, prireditve": "bets, hotel, dining, events", "Stroški danes": "Costs today", "izplačila, plače, najem, servis": "payouts, wages, rent, service", "Zadnjih 30 dni": "Last 30 days", "obratovalni rezultat · ": "operating result · ", " dni": " days", "Včeraj": "Yesterday", "Še ni zaključenega dneva.": "No completed day yet.", "Posojila in likvidnost": "Loans and liquidity", "📊 Statistika": "📊 Statistics", "📅 Koledar": "📅 Calendar", "🔊 Vsi zvoki so vključeni.": "🔊 All sounds are on.", "🔇 Vsi zvoki so izključeni.": "🔇 All sounds are off.", "🎷 Samo glasba v ozadju.": "🎷 Background music only.", "🔊 Vključi vse zvoke": "🔊 Turn on all sounds", "🎷 Samo glasba": "🎷 Music only", "🔇 Izključi vse zvoke": "🔇 Turn off all sounds", "Jezik · Language": "Language · Jezik", "testna verzija": "test version", "⚠️ Prišlo je do napake — igra teče naprej. Če se ponavlja, shrani igro in osveži stran.": "⚠️ An error occurred — the game keeps running. If it repeats, save the game and reload the page.", "👛 Denarnica ": "👛 Wallet ", "📜 Dnevnik dogodkov ": "📜 Event log ", "ned": "Sun", "pon": "Mon", "tor": "Tue", "sre": "Wed", "čet": "Thu", "pet": "Fri", "sob": "Sat", " ob ": " at ", "LINIJ": "LINES", "Statistika": "Statistics", "Tloris kazinoja": "Casino floor plan", "Gradbeni meni": "Build menu", "Navigacija pogleda": "View navigation", "Nakup naprav (B)": "Buy machines (B)", "Zaposlovanje in delivci": "Hiring and dealers", "Restavracija in hotel": "Restaurant and hotel", "Koledar dobička in izgube (K)": "Profit and loss calendar (K)", "Statistika in tveganje (S)": "Statistics and risk (S)", "Pomočnik: namigi, kaj narediti naprej": "Assistant: tips on what to do next", "Zvok, glasnost in mešalnik (M preklaplja glasnost)": "Sound, volume and mixer (M toggles volume)", "Nastavitve, shranjevanje, nova igra": "Settings, saving, new game", " · shranjeno ": " · saved ", "Zgradi · Upravljaj · Osvoji svet": "Build · Manage · Conquer the world", "Vsaka odločitev je tvoja — vsak dolar tudi.": "Every decision is yours — every dollar too.", "🏛 Predstran": "🏛 Home page", "Naslednji bo na voljo čez": "The next one is available in", "Alpenmatic · osnovni": "Alpenmatic · basic", "Alpenmatic · srednji": "Alpenmatic · medium", "Arena z velikim platnom": "Arena with a big screen", "Aurelia · srednji": "Aurelia · medium", "Blagajna (cashier)": "Cashier", "Blagajna": "Cashier", "Blagajnik": "Cashier", "Dvoranska svetilka": "Hall lamp", "Glavna dvorana": "Main hall", "Hodnik z dvigali": "Elevator corridor", "Imperial · srednji": "Imperial · medium", "Kuhar": "Cook", "Lesena terasa": "Wooden terrace", "Receptor": "Receptionist", "Restavracijski atrij": "Restaurant atrium", "Ruleta · osnovna": "Roulette · basic", "Ruleta · srednja": "Roulette · medium", "Srednje": "Medium", "Starline · osnovni": "Starline · basic", "Turist": "Tourist", "VIP salon": "VIP lounge", "Varnostnik": "Security guard", "Velika dvorana": "Grand hall", "Vzhodno krilo": "East wing", "Desno (puščica desno / D)": "Right (right arrow / D)", "Dol (puščica dol)": "Down (down arrow)", "Gor (puščica gor / W)": "Up (up arrow / W)", "Levo (puščica levo / A)": "Left (left arrow / A)", "Lokacije: potuj, kupi novo, pasivni dohodek": "Locations: travel, buy new, passive income", "Obrni za 90° (R)": "Rotate 90° (R)", "Pokaži celoten tloris (F)": "Show the whole floor plan (F)", "Pokaži dnevnik dogodkov": "Show the event log", "Pomanjšaj (−)": "Zoom out (−)", "Povečaj (+)": "Zoom in (+)", "Pot do vrha: kako do višje ravni": "Road to the top: how to reach a higher level", "Povečava": "Zoom", "Prekliči (Esc)": "Cancel (Esc)", "Prilepi kodo, ki se začne s CT1.": "Paste the code starting with CT1.", "Skrij dnevnik (ponovno ga prikažeš z 📜 ali v Nastavitvah)": "Hide the log (show it again with 📜 or in Settings)", "Vrni pogled na kazino (H)": "Back to the casino view (H)", "Zavrti resort v desno (E)": "Rotate the resort right (E)", "Zavrti resort v levo (Q)": "Rotate the resort left (Q)", "Zvok in mešalnik": "Sound and mixer", "Nadstropja (Page Up / Page Down)": "Floors (Page Up / Page Down)", "stopnja": "level", "Stopnja": "Level", "osnovni": "basic", "srednji": "medium", "Volatilnost: ": "Volatility: ", "Srednja": "Medium", "Visoka": "High", "Tipka M preklaplja stopnje": "Key M cycles the levels", "iz": "from", "provizija": "fee", "Storitev": "Service", "privabi": "attracts", "Polje": "Tile", "Obratovalni rezultat": "Operating result", "↳ vir": "↳ source", "vir": "source", "Kreditni limit (60 % opreme + $25.000)": "Credit limit (60 % of equipment + $25,000)", "Obresti": "Interest", "Vzemi $10.000": "Borrow $10,000", "Vzemi $50.000": "Borrow $50,000", "Ravni": "Levels", "$30.000": "$30,000", "Tiho": "Quiet", "Glasno": "Loud", "Mestni kazino": "City casino", "Legenda Monte Carla": "Monte Carlo Legend", "VHOD": "ENTRANCE", "svet ▸": "world ▸", "obratovanje": "operations", "❚❚ Pavza": "❚❚ Pause", "Pavza": "Pause", "Grafika": "Graphics", "Vsi": "All", "Gradi": "Build"};
+  // za iskanje znotraj besedila: ključi brez robnih presledkov (presledki ostanejo v besedilu)
+  const DT = {};
+  Object.keys(D).forEach((k) => { if (k === k.trim() && k.length > 1) DT[k] = D[k]; });
+  Object.keys(D).forEach((k) => {
+    const c = k.trim();
+    if (c.length > 1 && DT[c] === undefined) DT[c] = D[k].trim();
+  });
+  const keys = Object.keys(DT).sort((a, b) => b.length - a.length);
+  const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const parts = keys.map((k) => {
+    let p = escRe(k);
+    if (/^\p{L}/u.test(k)) p = '(?<!\\p{L})' + p;
+    if (/\p{L}$/u.test(k)) p = p + '(?!\\p{L})';
+    return p;
+  });
+  const re = new RegExp(parts.join('|'), 'gu');
+  const has = /[A-Za-zČŠŽčšžĆĐćđ]/;
+  const cache = new Map();
+  I.t = function (s) {
+    if (typeof s !== 'string' || s.length < 2 || !has.test(s)) return s;
+    let r = cache.get(s);
+    if (r !== undefined) return r;
+    r = D[s] !== undefined ? D[s] : s.replace(re, (m) => (DT[m] !== undefined ? DT[m] : m));
+    if (cache.size > 6000) cache.clear();
+    cache.set(s, r);
+    return r;
+  };
+
+  // ---- DOM: besedila in opisi ----
+  const SKIP = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, CODE: 1, NOSCRIPT: 1 };
+  const done = new WeakMap();
+  const ATTRS = ['title', 'placeholder', 'aria-label'];
+  function trText(n) {
+    const p = n.parentNode;
+    if (!p || SKIP[p.nodeName] || (p.closest && p.closest('[data-notr]'))) return;
+    const v = n.data;
+    if (done.get(n) === v) return;
+    const t = I.t(v);
+    done.set(n, t);
+    if (t !== v) n.data = t;
+  }
+  function trAttrs(el) {
+    for (let i = 0; i < ATTRS.length; i++) {
+      const v = el.getAttribute(ATTRS[i]);
+      if (v) { const t = I.t(v); if (t !== v) el.setAttribute(ATTRS[i], t); }
+    }
+    if (el.nodeName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value) el.value = I.t(el.value);
+  }
+  function walk(root) {
+    if (root.nodeType === 3) { trText(root); return; }
+    if (root.nodeType !== 1) return;
+    if (SKIP[root.nodeName]) { if (root.nodeName === 'TEXTAREA') trAttrs(root); return; }
+    trAttrs(root);
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) trText(n);
+      else if (!SKIP[n.nodeName] || n.nodeName === 'TEXTAREA') trAttrs(n);
+    }
+  }
+  I.walk = walk;
+  const mo = new MutationObserver((muts) => {
+    for (let i = 0; i < muts.length; i++) {
+      const m = muts[i];
+      if (m.type === 'characterData') trText(m.target);
+      else for (let j = 0; j < m.addedNodes.length; j++) walk(m.addedNodes[j]);
+    }
+  });
+  function start() {
+    walk(document.body);
+    document.title = I.t(document.title);
+    mo.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+
+  // ---- platno: napisi na tleh, napravah in grafih ----
+  const P = CanvasRenderingContext2D.prototype;
+  ['fillText', 'strokeText', 'measureText'].forEach((fn) => {
+    const orig = P[fn];
+    P[fn] = function (txt) {
+      if (typeof txt === 'string') arguments[0] = I.t(txt);
+      return orig.apply(this, arguments);
+    };
+  });
+  // ---- sistemska okna ----
+  ['alert', 'confirm', 'prompt'].forEach((fn) => {
+    const orig = window[fn];
+    if (typeof orig !== 'function') return;
+    window[fn] = function (msg) {
+      if (typeof msg === 'string') arguments[0] = I.t(msg);
+      return orig.apply(window, arguments);
+    };
+  });
+})(window.CT);
+
+</script>
+<script>
 
 (function (CT) {
   'use strict';
@@ -1205,11 +1438,11 @@ window.CT = window.CT || {};
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   }
 
-  const nfInt = new Intl.NumberFormat('sl-SI', { maximumFractionDigits: 0, useGrouping: 'always' });
-  const nf2 = new Intl.NumberFormat('sl-SI', { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
+  const nfInt = new Intl.NumberFormat(CT.I18n.locale, { maximumFractionDigits: 0, useGrouping: 'always' });
+  const nf2 = new Intl.NumberFormat(CT.I18n.locale, { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: 'always' });
 
-  const dShort = new Intl.DateTimeFormat('sl-SI', { weekday: 'short', day: 'numeric', month: 'short' });
-  const dLong = new Intl.DateTimeFormat('sl-SI', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const dShort = new Intl.DateTimeFormat(CT.I18n.locale, { weekday: 'short', day: 'numeric', month: 'short' });
+  const dLong = new Intl.DateTimeFormat(CT.I18n.locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 
   CT.U = {
     rng,
@@ -1251,13 +1484,13 @@ window.CT = window.CT || {};
     compact(v) {
       const a = Math.abs(v);
       const s = v < 0 ? '−' : '';
-      if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(2).replace('.', ',') + ' M';
+      if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(2).replace('.', CT.LANG === 'en' ? '.' : ',') + ' M';
       if (a >= 1e5) return s + '$' + Math.round(a / 1e3) + ' k';
       return CT.U.money(v);
     },
 
     num: (v) => nfInt.format(Math.round(v)),
-    pct: (v, d) => (v * 100).toFixed(d === undefined ? 1 : d).replace('.', ',') + ' %',
+    pct: (v, d) => (v * 100).toFixed(d === undefined ? 1 : d).replace('.', CT.LANG === 'en' ? '.' : ',') + ' %',
 
     clock(min) {
       const m = ((Math.floor(min) % 1440) + 1440) % 1440;
@@ -2734,7 +2967,7 @@ window.CT = window.CT || {};
       stats: { guestsTotal: 0, biggestWin: 0, biggestWinWhere: '', jackpots: 0, left: {} },
       log: [],
       settings: { sound: true, soundLevel: 2, speed: 1, intro: true, volume: 0.6,
-        audio: { pack: 'fruit', track: 'riviera', slots: true, stacker: true, chips: true, finance: true, music: true, ui: true } },
+        audio: { pack: 'fruit', track: 'jazz', slots: false, stacker: false, chips: false, finance: false, music: true, ui: false } },
       warnAt: {},
       _gridVer: 1,
     };
@@ -2930,7 +3163,7 @@ window.CT = window.CT || {};
   Econ.log = function (s, text, kind) {
     const e = { t: s.clock, text, kind: kind || 'info' };
     s.log.push(e);
-    if (s.log.length > 80) s.log.shift();
+    if (s.log.length > 300) s.log.shift();
     Ev.emit('log', e);
   };
 
@@ -7162,6 +7395,7 @@ window.CT = window.CT || {};
   // v4.9: proračun na sličico — ob vrtenju/premiku se nove slike ustvarijo postopoma, ne vse v eni sličici
   let fcNew = 0, fcRe = 0;
   S.resetFaceBudget = () => { fcNew = 0; fcRe = 0; };
+  S.clearFaceCache = () => { for (const e of FC.values()) fcFree(e); FC.clear(); fcBytes = 0; };
   const FC_MAX_BYTES = 72e6, FC_MAX_N = 1400;
   function fcFree(e) { fcBytes -= e.cv.width * e.cv.height * 4; e.cv.width = 0; e.cv.height = 0; }
   function cached(key, W, H, stamp, fn) {
@@ -9878,7 +10112,8 @@ window.CT = window.CT || {};
 
   R.resize = function () {
     const dev = window.devicePixelRatio || 1;
-    R.dpr = R.quality === 'std' ? 1 : Math.min(2.5, dev);
+    const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    R.dpr = R.quality === 'std' ? 1 : Math.min(touch ? 2 : 2.5, dev);
     R.w = window.innerWidth;
     R.h = window.innerHeight;
     R.canvas.width = Math.round(R.w * R.dpr);
@@ -10041,6 +10276,11 @@ window.CT = window.CT || {};
     }
   }
   R.freeFloor = freeFloor;
+  R.releaseMemory = function () {
+    freeFloor(R.floorCache);
+    R.floorCache = {};
+    if (S.clearFaceCache) S.clearFaceCache();
+  };
   function makeChunk(fc, i, j) {
     const ex = fc.ex;
     const l = ex.left + i * fc.cw, t = ex.top + j * fc.ch;
@@ -10451,6 +10691,7 @@ window.CT = window.CT || {};
     ents.sort((a, b) => a.d - b.d);
     R.guestScreen.length = 0;
     for (const e of ents) {
+      try {
       if (e.tech) drawTech(ctx, e.tech, e.working, e.it);
       else if (e.npc) drawNpc(ctx, e.npc);
       else if (e.it) {
@@ -10462,6 +10703,12 @@ window.CT = window.CT || {};
           brokenFx(ctx, e.it, dt);
         } else S.drawItem(ctx, e.it, viewFor(s, e.it, gmap, dt));
       } else drawGuest(ctx, e.g, game);
+      } catch (err) {
+        // ena napaka v risbi ne podre celotne slike
+        R.drawErrs = (R.drawErrs || 0) + 1;
+        if (R.drawErrs < 4) { try { console.error(err); } catch (e2) { /* */ } }
+        ctx.globalAlpha = 1; ctx.filter = 'none'; ctx.globalCompositeOperation = 'source-over';
+      }
     }
 
     if (VF === 0) drawEntrance(ctx);
@@ -12254,7 +12501,7 @@ window.CT = window.CT || {};
       cash: s.cash, debt: s.debt, clock: s.clock, zones: s.zones,
       reputation: s.reputation, maxLevel: s.maxLevel, nextUid: s.nextUid, nextGid: s.nextGid,
       insolventHours: s.insolventHours, unpaid: s.unpaid, gameOver: s.gameOver,
-      tiles: s.tiles || {}, finance: s.finance, stats: s.stats, log: s.log.slice(-40), settings: s.settings, warnAt: s.warnAt,
+      tiles: s.tiles || {}, finance: s.finance, stats: s.stats, log: s.log.slice(-150), settings: s.settings, warnAt: s.warnAt,
       loc: s.loc || 'base', siteEma: s.siteEma || 0, sites,
       items: serItems(s.items),
       staff: serStaff(s.staff),
@@ -12298,25 +12545,36 @@ window.CT = window.CT || {};
     return s;
   };
 
+  const BAK = () => CFG.SAVE_KEY + '_bak';
+  /** v5.0: pred vsakim zapisom se prejšnja shranjena igra prestavi v rezervo, da prekinjen zapis ne izbriše napredka. */
   Save.save = function (s) {
     const ls = storage();
     if (!ls) return false;
+    let json;
+    try { json = JSON.stringify(Save.serialize(s)); } catch (e) { return false; }
     try {
-      ls.setItem(CFG.SAVE_KEY, JSON.stringify(Save.serialize(s)));
+      const prev = ls.getItem(CFG.SAVE_KEY);
+      if (prev && prev.length > 50 && prev !== json) ls.setItem(BAK(), prev);
+    } catch (e) { try { ls.removeItem(BAK()); } catch (e2) { /* */ } }
+    try {
+      ls.setItem(CFG.SAVE_KEY, json);
       return true;
     } catch (e) {
-      return false;
+      try { ls.removeItem(BAK()); ls.setItem(CFG.SAVE_KEY, json); return true; } catch (e2) { return false; }
     }
   };
 
+  function loadKey(ls, key) {
+    try { return Save.fromData(JSON.parse(ls.getItem(key) || 'null')); } catch (e) { return null; }
+  }
   Save.load = function () {
     const ls = storage();
     if (!ls) return null;
-    try {
-      return Save.fromData(JSON.parse(ls.getItem(CFG.SAVE_KEY) || 'null'));
-    } catch (e) {
-      return null;
-    }
+    const main = loadKey(ls, CFG.SAVE_KEY);
+    if (main) return main;
+    const bak = loadKey(ls, BAK());
+    if (bak) { try { console.warn('CASINO TYCOON: glavna shranjena igra je poškodovana, naložena je rezerva.'); } catch (e) { /* */ } }
+    return bak;
   };
 
   /** Kratek povzetek shranjene igre (za predstran). */
@@ -12324,8 +12582,10 @@ window.CT = window.CT || {};
     const ls = storage();
     if (!ls) return null;
     try {
-      const d = JSON.parse(ls.getItem(CFG.SAVE_KEY) || 'null');
-      if (!d || d.version !== 1) return null;
+      let d = null;
+      try { d = JSON.parse(ls.getItem(CFG.SAVE_KEY) || 'null'); } catch (e) { d = null; }
+      if (!d || d.version !== 1 || !Array.isArray(d.items)) d = JSON.parse(ls.getItem(BAK()) || 'null');
+      if (!d || d.version !== 1 || !Array.isArray(d.items)) return null;
       return { day: Math.floor(d.clock / 1440) + 1, cash: d.cash, items: d.items.length, savedAt: d.savedAt, gameOver: d.gameOver, level: d.maxLevel || 1, loc: d.loc || 'base', sites: d.sites ? Object.keys(d.sites).length : 0 };
     } catch (e) {
       return null;
@@ -12334,7 +12594,10 @@ window.CT = window.CT || {};
 
   Save.clear = function () {
     const ls = storage();
-    if (ls) ls.removeItem(CFG.SAVE_KEY);
+    if (!ls) return;
+    // nova igra: trenutna shranjena igra ostane v rezervi, dokler je ne prepiše nova
+    try { const prev = ls.getItem(CFG.SAVE_KEY); if (prev) ls.setItem(BAK(), prev); } catch (e) { /* */ }
+    ls.removeItem(CFG.SAVE_KEY);
   };
 
   /* ------------------------- Koda za izvoz/uvoz ------------------------- */
@@ -12532,13 +12795,13 @@ window.CT = window.CT || {};
     const cls = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
     const html =
       '<div class="hud-stats">' +
-      '<div class="brand"><b>CASINO TYCOON</b><small>Neon Luxury Resort</small></div>' +
+      '<div class="brand" data-action="landing" title="Domača stran"><b>CASINO TYCOON</b><small>Neon Luxury Resort</small></div>' +
       (() => {
         const L = UI.siteChip(s);
         return '<div class="stat site" data-action="sites" title="Lokacije: potuj, kupi novo, pasivni dohodek"><label>Lokacija' + (L.multi ? ' · ' + CT.Sites.count(s) : '') + '</label><div class="v" style="font-size:13px">' + L.icon + ' ' + U.esc(L.short) + '</div>' +
           '<div class="s">' + (L.multi ? 'pasivno ' + U.compact(L.passive) + '/h ▸' : CT.Sites.unlocked(s) ? '<span class="pos">nova lokacija ▸</span>' : 'svet ▸') + '</div></div>';
       })() +
-      '<div class="stat cash"><label>Gotovina</label><div class="v ' + (s.cash < 0 ? 'neg' : '') + '">' + U.money(s.cash) + '</div>' +
+      '<div class="stat cash" data-action="wallet" title="Odpri denarnico"><label>Gotovina</label><div class="v ' + (s.cash < 0 ? 'neg' : '') + '">' + U.money(s.cash) + '</div>' +
       (s.debt > 0 ? '<div class="s neg">Dolg ' + U.money(s.debt) + '</div>' : '<div class="s">Limit ' + U.compact(d.creditLimit) + '</div>') + '</div>' +
       '<div class="stat" data-action="calendar" style="cursor:pointer" title="Odpri koledar (K)"><label>' + U.esc(U.dateShort(day)) + ' · dan ' + day + '</label><div class="v">' + U.clock(s.clock) + '</div><div class="s">' + (s.unpaid ? '<span class="neg">osebje stavka</span>' : 'odprto 24/7') + '</div></div>' +
       '<div class="stat"><label>Neto / uro</label><div class="v ' + cls(lastHour) + '">' + U.money(lastHour, { sign: true }) + '</div><div class="s">zadnja ura</div></div>' +
@@ -12577,7 +12840,29 @@ window.CT = window.CT || {};
       return;
     }
     el.className = 'panel' + (UI.logCollapsed ? ' collapsed' : '');
-    UI.setHtml(el, '<div class="log-head"><span data-action="toggleLog" class="lh-t">Dnevnik dogodkov ' + (UI.logCollapsed ? '▴' : '▾') + '</span><button class="lh-x" data-action="logHide" title="Skrij dnevnik (ponovno ga prikažeš z 📜 ali v Nastavitvah)">✕</button></div><ul>' + items + '</ul>');
+    UI.setHtml(el, '<div class="log-head"><span data-action="toggleLog" class="lh-t">Dnevnik dogodkov ' + (UI.logCollapsed ? '▴' : '▾') + '</span><button class="lh-full" data-action="logFull" title="Dnevnik na celi strani">⤢</button><button class="lh-x" data-action="logHide" title="Skrij dnevnik (ponovno ga prikažeš z 📜 ali v Nastavitvah)">✕</button></div><ul>' + items + '</ul>');
+  };
+
+  /* ------------------------- Dnevnik na celi strani (v5.0) ------------------------- */
+  UI.logFilter = 'all';
+  UI.logFullHtml = function (s) {
+    const f = UI.logFilter;
+    const groups = { all: 'Vsi dogodki', win: 'Dobitki in uspehi', warn: 'Opozorila', loss: 'Izgube in napake', info: 'Obvestila' };
+    const match = (e) => f === 'all' || (f === 'loss' ? (e.kind === 'loss' || e.kind === 'error' || e.kind === 'neg') : e.kind === f);
+    const list = s.log.slice().reverse().filter(match);
+    const items = list.map((e) => '<li class="' + U.esc(e.kind || 'info') + '"><time>' + U.esc(U.dateShort(U.dayOf(e.t))) + ' · ' + U.clock(e.t) + '</time><span>' + U.esc(e.text) + '</span></li>').join('');
+    return '<div class="modal-head"><h2>📜 Dnevnik dogodkov</h2><button class="icon-btn" data-action="closeModal" aria-label="Zapri">✕</button></div>' +
+      '<div class="lf-filters">' + Object.keys(groups).map((k) => '<button class="btn' + (k === f ? ' primary' : ' ghost') + '" data-action="logFilter" data-v="' + k + '">' + groups[k] + '</button>').join('') + '</div>' +
+      '<p class="note">Prikazanih je zadnjih ' + list.length + ' dogodkov. Najnovejši so na vrhu.</p>' +
+      (items ? '<ul class="lf-list">' + items + '</ul>' : '<p class="empty">V tej skupini še ni dogodkov.</p>');
+  };
+  UI.openLogFull = function () { UI.modal(UI.logFullHtml(UI.game.state), 'logfull'); };
+  UI.refreshLogFull = function () {
+    const card = $('modalCard');
+    if (!card) return;
+    const sc = card.scrollTop;
+    UI.setHtml(card, UI.logFullHtml(UI.game.state));
+    card.scrollTop = sc;
   };
 
   /* ------------------------- Predal (meniji) ------------------------- */
@@ -12734,6 +13019,9 @@ window.CT = window.CT || {};
       '<button class="btn" data-action="help">❔ Navodila</button>' +
       '<button class="btn" data-action="landing">🏛 Predstran</button>' +
       '<button class="btn danger" data-action="newGameAsk">↺ Nova igra</button></div>' +
+      '<div class="btns" style="margin-top:8px"><button class="btn ghost" data-action="wallet">👛 Denarnica</button><button class="btn ghost" data-action="logFull">📜 Dnevnik dogodkov</button></div>' +
+      '<div class="section-title">Jezik · Language</div>' +
+      '<div class="seg" style="display:inline-flex" data-notr><button data-action="lang" data-v="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">🇸🇮 Slovenščina</button><button data-action="lang" data-v="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">🇬🇧 English</button></div>' +
       '<div class="section-title">Hitrost igre</div>' +
       '<div class="seg" style="display:inline-flex">' + [['❚❚ Pavza', 0], ['1x', 1], ['2x', 2], ['3x', 3]].map((x) =>
         '<button data-action="speedMenu" data-v="' + x[1] + '" class="' + (UI.game.state.settings.speed === x[1] ? 'on' : '') + '">' + x[0] + '</button>').join('') + '</div>' +
@@ -12744,6 +13032,7 @@ window.CT = window.CT || {};
       '<div class="section-title">Zvok</div>' +
       '<div class="row" style="flex-wrap:wrap"><div><div class="name">Glasnost</div><div class="sub">Vsi zvoki so uglašeni v C-dur pentatoniko · tipka M</div></div>' +
       '<div class="seg">' + CFG.SOUND_LEVELS.map((L, i) => '<button data-action="soundLevel" data-v="' + i + '" class="' + (UI.game.state.settings.soundLevel === i ? 'on' : '') + '">' + L.icon + ' ' + L.name + '</button>').join('') + '</div></div>' +
+      '<div class="btns" style="margin:4px 0 6px"><button class="btn" data-action="soundAllOn">🔊 Vključi vse zvoke</button><button class="btn" data-action="soundMusicOnly">🎷 Samo glasba</button><button class="btn ghost" data-action="soundAllOff">🔇 Izključi vse zvoke</button></div>' +
       '<button class="btn" style="width:100%;margin-top:2px;white-space:normal" data-action="mixer">🎚️ Zvočni mešalnik — paketi avtomatov in kategorije zvokov</button>' +
       (UI.mobile ? '<div class="section-title">Upravljanje z dotikom</div><p class="note">En prst premika pogled, dva prsta povečata ali pomanjšata. Tapni napravo za podrobnosti. Pri postavljanju tapni polje, nato potrdi z ✓. List menija pomanjšaš s tapom na ročko na vrhu.</p>' : '') +
       '<div class="section-title kbd-only">Bližnjice</div>' +
@@ -12914,6 +13203,8 @@ window.CT = window.CT || {};
       UI.renderFloors();
       if (UI.modalOpen === 'stats' && UI.refreshStats) UI.refreshStats(false);
       if (UI.modalOpen === 'calendar' && UI.refreshCalendar) UI.refreshCalendar(false);
+      if (UI.modalOpen === 'wallet' && UI.refreshWallet) UI.refreshWallet(false);
+      if (UI.modalOpen === 'logfull' && UI.refreshLogFull) UI.refreshLogFull();
     }
   };
 
@@ -13399,6 +13690,21 @@ window.CT = window.CT || {};
   A.sound = () => G().toggleSound();
   A.soundLevel = (d) => G().setSoundLevel(+d.v);
   A.menu = () => UI.menu();
+  A.wallet = () => UI.openWallet();
+  A.logFull = () => UI.openLogFull();
+  A.logFilter = (d) => { UI.logFilter = d.v || 'all'; UI.openLogFull(); };
+  A.lang = (d) => CT.I18n.setLang(d.v, true);
+  A.soundAllOn = () => {
+    G().setAudio({ slots: true, stacker: true, chips: true, finance: true, music: true, ui: true });
+    if (!G().state.settings.soundLevel) G().setSoundLevel(2);
+    UI.toast('🔊 Vsi zvoki so vključeni.', 'info'); UI.menu();
+  };
+  A.soundAllOff = () => { G().setSoundLevel(0); UI.toast('🔇 Vsi zvoki so izključeni.', 'info'); UI.menu(); };
+  A.soundMusicOnly = () => {
+    G().setAudio({ slots: false, stacker: false, chips: false, finance: false, music: true, ui: false });
+    if (!G().state.settings.soundLevel) G().setSoundLevel(2);
+    UI.toast('🎷 Samo glasba v ozadju.', 'info'); UI.menu();
+  };
   A.help = () => UI.intro();
   A.closeModal = () => UI.closeModal();
   A.introStart = () => { G().state.settings.intro = false; UI.closeModal(); G().setSpeed(1); };
@@ -13655,7 +13961,8 @@ window.CT = window.CT || {};
     const live = CT.Arena && CT.Arena.live(s) ? s.stats.match : null;
     const cls = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
     const html =
-      '<div class="mh-cash" data-action="stats">' +
+      '<button class="mh-logo" data-action="landing" aria-label="Domača stran">CT</button>' +
+      '<div class="mh-cash" data-action="wallet">' +
       '<b class="' + (s.cash < 0 ? 'neg' : '') + '">' + U.money(s.cash) + '</b>' +
       '<small class="' + cls(lastHour) + '">' + U.money(lastHour, { sign: true }) + '/h</small>' +
       '</div>' +
@@ -14927,6 +15234,63 @@ window.CT = window.CT || {};
       '<div class="box" style="margin-top:16px"><h4>Gostje</h4>' + guestBox(s) + '</div>';
   }
 
+  /* ------------------------- Denarnica (v5.0) ------------------------- */
+  function walletHtml(s) {
+    const d = s.d;
+    const t = s.finance.today;
+    let rev = 0, cost = 0;
+    Object.keys(t).forEach((k) => {
+      if (CFG.CAPEX_CATS.indexOf(k) >= 0) return;
+      const v = t[k] || 0;
+      if (v > 0) rev += v; else cost += v;
+    });
+    const hist = s.finance.history;
+    const y = hist.length ? hist[hist.length - 1] : null;
+    const last30 = hist.slice(-30);
+    const sum30 = last30.reduce((a, h) => a + (h.ops || 0), 0);
+    const lastHour = s.finance.hourly.length ? s.finance.hourly[s.finance.hourly.length - 1].net : 0;
+    const free = Math.max(0, d.creditLimit - s.debt);
+    const cls = (v) => (v > 0 ? 'pos' : v < 0 ? 'neg' : '');
+    return '<div class="modal-head"><h2>👛 Denarnica</h2><button class="icon-btn" data-action="closeModal" aria-label="Zapri">✕</button></div>' +
+      '<div class="wl-hero"><div class="wl-cash"><label>Gotovina</label><b class="' + (s.cash < 0 ? 'neg' : '') + '">' + U.money(s.cash) + '</b>' +
+      '<small><span class="' + cls(lastHour) + '">' + U.money(lastHour, { sign: true }) + '</span> v zadnji uri</small></div>' +
+      '<div class="wl-kpis"><div><label>Dolg</label><b class="' + (s.debt > 0 ? 'neg' : '') + '">' + U.money(s.debt) + '</b></div>' +
+      '<div><label>Kreditni limit</label><b>' + U.money(d.creditLimit) + '</b></div>' +
+      '<div><label>Še na voljo</label><b class="pos">' + U.money(free) + '</b></div></div></div>' +
+      '<div class="grid3 wl-sum">' +
+      '<div class="wl-card"><label>Prihodki danes</label><b class="pos">' + U.money(rev, { sign: true }) + '</b><small>vložki, hotel, gostinstvo, prireditve</small></div>' +
+      '<div class="wl-card"><label>Stroški danes</label><b class="neg">' + U.money(cost, { sign: true }) + '</b><small>izplačila, plače, najem, servis</small></div>' +
+      '<div class="wl-card"><label>Zadnjih 30 dni</label><b class="' + cls(sum30) + '">' + U.money(sum30, { sign: true }) + '</b><small>obratovalni rezultat · ' + last30.length + ' dni</small></div>' +
+      '</div>' +
+      '<div class="grid2">' +
+      '<div class="box"><h4>Finance · danes</h4>' + ledgerTable(t) + '</div>' +
+      '<div class="box"><h4>Včeraj</h4>' + (y ? ledgerTable(y.ledger || {}) : '<p class="note">Še ni zaključenega dneva.</p>') + '</div>' +
+      '</div>' +
+      '<div class="grid2">' +
+      '<div class="box"><h4>Posojila in likvidnost</h4>' + riskBox(s) + '</div>' +
+      '<div class="box"><h4>Obratovalni rezultat po dnevih</h4><canvas class="chart" id="chWallet"></canvas>' +
+      '<div class="btns" style="margin-top:12px"><button class="btn ghost" data-action="stats">📊 Statistika</button><button class="btn ghost" data-action="calendar">📅 Koledar</button><button class="btn ghost" data-action="logFull">📜 Dnevnik dogodkov</button></div></div>' +
+      '</div>';
+  }
+  UI.openWallet = function () {
+    UI.modal(walletHtml(CT.Game.state), 'wallet');
+    UI.drawWalletChart();
+  };
+  UI.drawWalletChart = function () {
+    const h = CT.Game.state.finance.history.slice(-30);
+    drawBars(document.getElementById('chWallet'), h.map((x) => x.ops), h.map((x) => 'D' + x.day));
+  };
+  UI._walletAcc = 0;
+  UI.refreshWallet = function (force) {
+    UI._walletAcc++;
+    if (!force && UI._walletAcc % 4 !== 0) return;
+    const card = document.getElementById('modalCard');
+    const scroll = card.scrollTop;
+    card.innerHTML = walletHtml(CT.Game.state);
+    card.scrollTop = scroll;
+    UI.drawWalletChart();
+  };
+
   UI.openStats = function () {
     UI.modal(html(CT.Game.state), 'stats');
     UI.drawStatsCharts();
@@ -14970,7 +15334,7 @@ window.CT = window.CT || {};
   const UI = CT.UI;
 
   const WEEKDAYS = ['pon', 'tor', 'sre', 'čet', 'pet', 'sob', 'ned'];
-  const monthFmt = new Intl.DateTimeFormat('sl-SI', { month: 'long', year: 'numeric' });
+  const monthFmt = new Intl.DateTimeFormat(CT.I18n.locale, { month: 'long', year: 'numeric' });
   const DAY_MS = 86400000;
 
   UI.calOffset = 0;
@@ -15272,10 +15636,11 @@ window.CT = window.CT || {};
     const when = (() => {
       if (!canContinue || !save.savedAt) return '';
       const m = Math.max(0, Math.round((Date.now() - save.savedAt) / 60000));
-      if (m < 2) return 'pravkar';
-      if (m < 60) return 'pred ' + m + ' min';
-      if (m < 1440) return 'pred ' + Math.round(m / 60) + ' h';
-      return 'pred ' + Math.round(m / 1440) + ' dnevi';
+      const en = CT.LANG === 'en';
+      if (m < 2) return en ? 'just now' : 'pravkar';
+      if (m < 60) return en ? m + ' min ago' : 'pred ' + m + ' min';
+      if (m < 1440) return en ? Math.round(m / 60) + ' h ago' : 'pred ' + Math.round(m / 60) + ' h';
+      return en ? Math.round(m / 1440) + ' days ago' : 'pred ' + Math.round(m / 1440) + ' dnevi';
     })();
     const card = canContinue
       ? '<div class="lx-lbl">NADALJUJ</div><h3>' + lvName + '</h3><div class="lx-sub">Dan ' + save.day + (when ? ' · shranjeno ' + when : '') + '</div>' +
@@ -15296,7 +15661,8 @@ window.CT = window.CT || {};
     el.innerHTML =
       bgSvg() + '<div class="lx-shade"></div>' +
       '<main class="lx-main">' +
-      '<div class="lx-top"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v4.9</b></span>' +
+      '<div class="lx-top"><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v5.0</b></span><span class="lx-chip lx-beta">BETA</span>' +
+      '<span class="lx-lang" data-notr><button data-ld-lang="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">SL</button><button data-ld-lang="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">EN</button></span></span>' +
       (canContinue ? '<span class="lx-chip">🏆 Najvišja raven: <b>' + lvName + '</b></span>' : '<span class="lx-chip">🎰 <b>' + itemsN + '+</b> naprav in miz</span>') + '</div>' +
       '<section class="lx-left">' +
       '<div class="lx-kicker">Zgradi · Upravljaj · Osvoji svet</div>' +
@@ -15313,6 +15679,8 @@ window.CT = window.CT || {};
     document.body.classList.add('landing-open');
     L.open = true;
     el.onclick = (e) => {
+      const lb = e.target.closest('[data-ld-lang]');
+      if (lb) { if (lb.dataset.ldLang !== CT.LANG) CT.I18n.setLang(lb.dataset.ldLang, canContinue); return; }
       const b = e.target.closest('[data-ld]');
       if (!b) return;
       CT.Audio.init();
@@ -15384,6 +15752,19 @@ window.CT = window.CT || {};
 
   /* ------------------------- Zagon ------------------------- */
 
+  Game._errs = 0;
+  Game._errT = -1e9;
+  /** Napaka v zanki ne ustavi igre: zabeleži se, igralec dobi največ eno obvestilo na 20 s. */
+  Game.reportError = function (err) {
+    Game._errs++;
+    try { console.error(err); } catch (e) { /* */ }
+    const now = performance.now();
+    if (now - Game._errT > 20000) {
+      Game._errT = now;
+      try { UI.toast('⚠️ Prišlo je do napake — igra teče naprej. Če se ponavlja, shrani igro in osveži stran.', 'error'); } catch (e) { /* */ }
+    }
+  };
+
   Game.boot = function () {
     const loaded = CT.Save.load();
     Game.state = loaded || State.create();
@@ -15408,6 +15789,8 @@ window.CT = window.CT || {};
     let last = performance.now();
     let saveAcc = 0;
     function frame(now) {
+      requestAnimationFrame(frame);
+      try {
       const dt = Math.min(0.1, (now - last) / 1000);
       last = now;
       const s = Game.state;
@@ -15431,11 +15814,13 @@ window.CT = window.CT || {};
         saveAcc = 0;
         CT.Save.save(s);
       }
-      requestAnimationFrame(frame);
+      } catch (err) { Game.reportError(err); }
     }
     requestAnimationFrame(frame);
     window.addEventListener('beforeunload', () => CT.Save.save(Game.state));
-    document.addEventListener('visibilitychange', () => { if (document.hidden) CT.Save.save(Game.state); });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) { CT.Save.save(Game.state); if (R.releaseMemory) R.releaseMemory(); } });
+    canvas.addEventListener('contextrestored', () => { if (R.releaseMemory) R.releaseMemory(); });
+    window.addEventListener('pagehide', () => { try { CT.Save.save(Game.state); } catch (e) { /* */ } });
   };
 
   function applyAudio() {
@@ -15452,10 +15837,10 @@ window.CT = window.CT || {};
     st.sound = st.soundLevel > 0;
     st.volume = L.vol;
     if (!st.audio) {
-      st.audio = { pack: 'fruit', slots: true, stacker: true, chips: true, finance: true, music: st.music !== false, ui: true };
+      st.audio = { pack: 'fruit', track: 'jazz', slots: false, stacker: false, chips: false, finance: false, music: st.music !== false, ui: false };
     }
     if (!CT.Audio.PACKS[st.audio.pack]) st.audio.pack = 'fruit';
-    if (!CT.Music.TRACKS[st.audio.track]) st.audio.track = 'riviera';
+    if (!CT.Music.TRACKS[st.audio.track]) st.audio.track = 'jazz';
     CT.Audio.setEnabled(st.sound);
     CT.Audio.setConfig(st.audio);
     CT.Audio.setVolume(L.vol);
@@ -15996,7 +16381,6 @@ window.CT = window.CT || {};
 
 </script>
 <script>
-  // PWA: namestitev in delovanje brez povezave (samo prek https / GitHub Pages)
   if ('serviceWorker' in navigator && location.protocol === 'https:') {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
