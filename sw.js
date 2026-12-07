@@ -1,6 +1,6 @@
 // Casino Tycoon – service worker
 // Ob vsaki novi verziji igre povečaj VERSION, da se igralcem posodobi.
-const VERSION = 'ct-v4.9';
+const VERSION = 'ct-v5.0';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
