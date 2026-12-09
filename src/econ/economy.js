@@ -144,6 +144,8 @@
     const z = Grid.zoneById(id);
     if (s.zones.indexOf(id) >= 0) return { owned: true, ok: false, reason: 'V lasti' };
     if (z.level > State.unlockLevel(s)) return { owned: false, ok: false, reason: 'Zahteva raven ' + z.level };
+    // v5.4.1: vrhnje etaže se odprejo šele z zadostnim ugledom (naslednja stopnja po ravni 5)
+    if (z.minPrestige && ((s.d && s.d.prestige) || 0) < z.minPrestige) return { owned: false, ok: false, reason: 'Zahteva ugled ' + U.num(z.minPrestige) };
     if (!Grid.zoneAdjacent(s, z)) {
       return { owned: false, ok: false, reason: z.requires ? 'Najprej zakupi: ' + Grid.zoneById(z.requires).name : 'Ne meji na tvoj prostor' };
     }
@@ -251,8 +253,11 @@
 
   /* ------------------------- Posojila ------------------------- */
 
+  // v5.4: posojilo v sili sme seči do 2× kreditnega limita (premostitev velikega dobitka) — simulator je pokazal,
+  // da je en sam velik dobitek na začetku igre prepogosto pomenil bankrot v 24 urah
+  Econ.emergencyLimit = (s) => s.d.creditLimit * 2;
   Econ.takeLoan = function (s, amount, emergency) {
-    const room = s.d.creditLimit - s.debt;
+    const room = (emergency ? Econ.emergencyLimit(s) : s.d.creditLimit) - s.debt;
     const take = Math.min(room, amount);
     if (take <= 0) return fail('Kreditni limit je izčrpan');
     s.debt += take;
@@ -276,7 +281,7 @@
   Econ.ensureLiquidity = function (s) {
     if (s.cash >= 0) return;
     const need = Math.ceil(-s.cash / CFG.LOAN_STEP) * CFG.LOAN_STEP;
-    if (s.d.creditLimit - s.debt > 0) Econ.takeLoan(s, need, true);
+    if (Econ.emergencyLimit(s) - s.debt > 0) Econ.takeLoan(s, need, true);
   };
 
   /* ------------------------- Urni in dnevni obračun ------------------------- */
@@ -369,12 +374,17 @@
     s.finance.history.push({
       day, ops, capex, ledger: Object.assign({}, t),
       guests: s.finance.dayGuests || 0, maxWin: Math.round(s.finance.dayMaxWin || 0), cash: Math.round(s.cash),
+      jp: s.finance.dayJp || 0, ev: s.finance.dayEv || null,
     });
     if (s.finance.history.length > CFG.HISTORY_DAYS) s.finance.history.shift();
     s.finance.today = State.emptyLedger();
     s.finance.dayGuests = 0;
     s.finance.dayMaxWin = 0;
+    s.finance.dayJp = 0;
+    s.finance.dayEv = null;
     s.items.forEach((it) => {
+      // v5.3: včerajšnji neto naprave (prikaz »dobiček na napravo«)
+      it.stats.yNet = Math.round((it.stats.tHandle || 0) - (it.stats.tPaid || 0) + (it.stats.tRev || 0));
       it.stats.tHandle = 0;
       it.stats.tPaid = 0;
       it.stats.tRev = 0;

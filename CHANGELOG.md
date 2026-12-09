@@ -1,5 +1,8 @@
 # Changelog
 
+## v5.4.2 (beta) – 2026-12-09 – fix: ✕ while placing on phones
+- **Phones:** tapping ✕ while placing a machine now really cancels and returns to the build menu. Before, the browser's delayed "click" from the same tap landed on the machine card that reappeared under the finger and started placing again. The same guard also stops ✓ Place from accidentally picking a new machine right after placing
+
 ## v5.4.1 (beta) – 2026-12-08 – bigger home resort, slots by stars, clearer build menu
 - **Bigger home resort (30 zones instead of 21):**
   - new **4th floor · Sky Casino**: Sky foyer with lifts, Sky Casino hall, Penthouse apartments, High-limit salon and Millionaires' private club ($450k–$2.6M)

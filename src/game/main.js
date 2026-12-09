@@ -275,7 +275,7 @@
     document.getElementById('world').classList.add('placing');
     touchPlaceStart(true);
     if (CFG.FLOORS.some((f) => f.id !== (it.floor || 0) && Grid.floorOpen(Game.state, f.id))) {
-      UI.toast('Premikaš napravo. Lahko zamenjaš tudi nadstropje (gumbi P·1·2·3 levo spodaj ali PageUp/PageDown) in jo postaviš tam.', 'info');
+      UI.toast('Premikaš napravo. Lahko zamenjaš tudi nadstropje (gumbi nadstropij levo spodaj ali PageUp/PageDown) in jo postaviš tam.', 'info');
     }
   };
 

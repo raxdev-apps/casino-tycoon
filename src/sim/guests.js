@@ -204,6 +204,8 @@
       if (g.lift > 0) return 'moving';
       g.hidden = false;
       const nx = g.next;
+      // v5.4: gost je bil med vožnjo z dvigalom ponastavljen (npr. prodaja/premik naprave) — izstopi v isti etaži
+      if (!nx) { g.lift = 0; g.x = CFG.ELEVATOR.x + 0.5; g.y = CFG.ELEVATOR.y + 0.5; return 'blocked'; }
       g.floor = nx.floor;
       g.x = CFG.ELEVATOR.x + 0.5;
       g.y = CFG.ELEVATOR.y + 0.5;

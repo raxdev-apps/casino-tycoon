@@ -1531,7 +1531,7 @@ body.m .tier-h em { order: 2; justify-self: end; }
 <body>
   <div id="app">
     <canvas id="world" aria-label="Tloris kazinoja"></canvas>
-    <div id="betaTag" aria-hidden="true">BETA v5.4.1<small>testna verzija</small></div>
+    <div id="betaTag" aria-hidden="true">BETA v5.4.2<small>testna verzija</small></div>
 
     <header id="hud"></header>
 
@@ -14845,6 +14845,7 @@ window.CT = window.CT || {};
       }
     };
     let touchTap = null;
+    let ghostGuard = null;
     document.addEventListener('pointerdown', (e) => {
       const el = e.target.closest('[data-action]');
       if (!el || el.disabled) return;
@@ -14865,8 +14866,21 @@ window.CT = window.CT || {};
       if (!touchTap || e.pointerId !== touchTap.id) return;
       const t = touchTap;
       touchTap = null;
+      ghostGuard = { el: t.el, x: e.clientX, y: e.clientY, at: performance.now() };
       fire(t.el, t.data);
     });
+    // v5.4.2: brskalnik po dvigu prsta pošlje še »klik« na isto mesto. Če je dejanje medtem
+    // spremenilo zaslon (npr. ✕ pri postavljanju znova odpre meni naprav), bi ta klik zadel
+    // kartico pod prstom in takoj začel novo postavljanje. Tak zapoznel klik zavržemo.
+    document.addEventListener('click', (e) => {
+      const g = ghostGuard;
+      if (!g) return;
+      ghostGuard = null;
+      if (performance.now() - g.at > 700 || Math.hypot(e.clientX - g.x, e.clientY - g.y) > 30) return;
+      if (g.el.isConnected && g.el.contains(e.target)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
     document.addEventListener('pointercancel', () => { touchTap = null; });
     // brskalnik ob pomiku prsta sproži pointercancel/scroll: dejanje se ne izvede
     document.addEventListener('scroll', () => { touchTap = null; }, true);
@@ -17844,7 +17858,7 @@ window.CT = window.CT || {};
     el.innerHTML =
       bgSvg() + '<div class="lx-shade"></div>' +
       '<main class="lx-main">' +
-      '<div class="lx-top"><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v5.4.1</b></span><span class="lx-chip lx-beta">BETA</span>' +
+      '<div class="lx-top"><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v5.4.2</b></span><span class="lx-chip lx-beta">BETA</span>' +
       '<span class="lx-lang" data-notr><button data-ld-lang="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">SL</button><button data-ld-lang="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">EN</button></span></span>' +
       (canContinue ? '<span class="lx-chip">🏆 Najvišja raven: <b>' + lvName + '</b></span>' : '<span class="lx-chip">🎰 <b>' + itemsN + '+</b> naprav in miz</span>') + '</div>' +
       '<section class="lx-left">' +

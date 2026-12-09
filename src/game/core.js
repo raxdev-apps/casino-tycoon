@@ -57,6 +57,7 @@
     compact(v) {
       const a = Math.abs(v);
       const s = v < 0 ? '−' : '';
+      if (a >= 1e9) return s + '$' + (a / 1e9).toFixed(2).replace('.', CT.LANG === 'en' ? '.' : ',') + (CT.LANG === 'en' ? ' B' : ' mrd.');
       if (a >= 1e6) return s + '$' + (a / 1e6).toFixed(2).replace('.', CT.LANG === 'en' ? '.' : ',') + ' M';
       if (a >= 1e5) return s + '$' + Math.round(a / 1e3) + ' k';
       return CT.U.money(v);

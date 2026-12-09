@@ -301,6 +301,56 @@
       c.beginPath(); c.arc(-17, -12, 6, Math.PI * 0.5, Math.PI * 1.5); c.stroke();
       c.beginPath(); c.arc(17, -12, 6, -Math.PI * 0.5, Math.PI * 0.5); c.stroke();
     },
+    /* v5.3.1: simboli novih tem */
+    clover(c) {
+      c.fillStyle = '#2e9d4a';
+      [[0, -11], [11, 0], [0, 11], [-11, 0]].forEach((p) => { c.beginPath(); c.arc(p[0] * 0.9 - 5, p[1] * 0.9 - 5, 9, 0, TAU); c.arc(p[0] * 0.9 + 5, p[1] * 0.9 + 5, 9, 0, TAU); c.fill(); });
+      ball(c, 0, 0, 7, '#43c463');
+      c.strokeStyle = '#1b6a2f'; c.lineWidth = 3.5; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(4, 6); c.quadraticCurveTo(10, 18, 16, 24); c.stroke();
+    },
+    horseshoe(c) {
+      c.strokeStyle = lingrad(c, -22, 0, 22, 0, ['#8d6e63', '#e0e0e0', '#9e9e9e']); c.lineWidth = 9; c.lineCap = 'round';
+      c.beginPath(); c.arc(0, -2, 16, Math.PI * 0.85, Math.PI * 2.15); c.stroke();
+      c.fillStyle = '#5d4037';
+      [-0.9, -0.45, 0, 0.45, 0.9].forEach((k) => { const a = -Math.PI / 2 + k * 1.6; c.beginPath(); c.arc(Math.cos(a) * 16, -2 + Math.sin(a) * 16, 1.6, 0, TAU); c.fill(); });
+    },
+    pearl(c) {
+      c.fillStyle = '#5e35b1'; c.beginPath(); c.ellipse(0, 8, 24, 10, 0, 0, TAU); c.fill();
+      ball(c, 0, -2, 15, '#f3f0ff');
+      c.fillStyle = 'rgba(255,255,255,0.95)'; c.beginPath(); c.arc(-5, -8, 4, 0, TAU); c.fill();
+    },
+    shell(c) {
+      c.fillStyle = lingrad(c, 0, -22, 0, 22, ['#ffccbc', '#ff8a65', '#d84315']);
+      c.beginPath(); c.moveTo(0, 22); c.lineTo(-24, -6); c.quadraticCurveTo(0, -30, 24, -6); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,40,10,0.55)'; c.lineWidth = 2;
+      for (let i = -3; i <= 3; i++) { c.beginPath(); c.moveTo(0, 22); c.lineTo(i * 7, -16 + Math.abs(i) * 2.5); c.stroke(); }
+    },
+    planet(c) {
+      ball(c, 0, 0, 15, '#7e57c2');
+      c.strokeStyle = '#ffd54f'; c.lineWidth = 3.5;
+      c.beginPath(); c.ellipse(0, 0, 26, 8, -0.35, 0, TAU); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,0.35)'; c.beginPath(); c.arc(-5, -6, 4, 0, TAU); c.fill();
+    },
+    rocket(c) {
+      c.fillStyle = '#ff7043'; c.beginPath(); c.moveTo(-6, 14); c.lineTo(0, 26); c.lineTo(6, 14); c.fill();
+      c.fillStyle = lingrad(c, -9, 0, 9, 0, ['#b0bec5', '#ffffff', '#90a4ae']);
+      c.beginPath(); c.moveTo(0, -26); c.quadraticCurveTo(12, -10, 9, 14); c.lineTo(-9, 14); c.quadraticCurveTo(-12, -10, 0, -26); c.fill();
+      c.fillStyle = '#e53935'; c.beginPath(); c.moveTo(-9, 4); c.lineTo(-17, 18); c.lineTo(-9, 14); c.fill(); c.beginPath(); c.moveTo(9, 4); c.lineTo(17, 18); c.lineTo(9, 14); c.fill();
+      ball(c, 0, -6, 5, '#29b6f6');
+    },
+    mask(c) {
+      c.fillStyle = lingrad(c, -24, 0, 24, 0, ['#ffd54f', '#ff4081', '#7c4dff']);
+      c.beginPath(); c.moveTo(-24, -6); c.quadraticCurveTo(-12, -18, 0, -8); c.quadraticCurveTo(12, -18, 24, -6); c.quadraticCurveTo(20, 14, 0, 6); c.quadraticCurveTo(-20, 14, -24, -6); c.fill();
+      c.fillStyle = '#1a0f24'; c.beginPath(); c.ellipse(-10, -4, 6, 3.5, 0.2, 0, TAU); c.ellipse(10, -4, 6, 3.5, -0.2, 0, TAU); c.fill();
+      c.strokeStyle = '#ffd54f'; c.lineWidth = 2; c.beginPath(); c.moveTo(18, -12); c.quadraticCurveTo(24, -26, 14, -26); c.stroke();
+    },
+    lotus(c) {
+      c.fillStyle = '#f48fb1';
+      for (let i = -2; i <= 2; i++) { c.save(); c.rotate(i * 0.42); c.beginPath(); c.moveTo(0, 12); c.quadraticCurveTo(-9, -6, 0, -22); c.quadraticCurveTo(9, -6, 0, 12); c.fill(); c.restore(); }
+      c.fillStyle = '#ffd54f'; c.beginPath(); c.arc(0, 8, 4, 0, TAU); c.fill();
+      c.fillStyle = '#2e7d32'; c.beginPath(); c.ellipse(0, 18, 22, 5, 0, 0, TAU); c.fill();
+    },
     A(c) { letter(c, 'A', '#e53935'); },
     K(c) { letter(c, 'K', '#1e88e5'); },
     Q(c) { letter(c, 'Q', '#8e24aa'); },
@@ -335,6 +385,11 @@
     vault: { syms: ['coin', 'diamond', 'crown', 'seven', 'bar', 'gemR', 'star'], bg: ['#3a0d55', '#12021f'], reel: 'video', t1: '#ffd54f', t2: '#fdcb6e' },
     sport: { syms: ['ball', 'trophy', 'seven', 'star', 'coin', 'A', 'K'], bg: ['#0b2d6b', '#03101f'], reel: 'video', t1: '#39d353', t2: '#ffffff' },
     titan: { syms: ['titan', 'seven', 'bar', 'crown', 'diamond', 'star', 'bell'], bg: ['#0b2d6b', '#020a1f'], reel: 'classic', t1: '#ffd54f', t2: '#ff5252' },
+    irish: { syms: ['clover', 'horseshoe', 'coin', 'seven', 'bell', 'A', 'K', 'Q'], bg: ['#0f5a2e', '#03200f'], reel: 'video', t1: '#c8ff9e', t2: '#ffd54f' },
+    ocean: { syms: ['pearl', 'shell', 'gemB', 'coin', 'A', 'K', 'Q', 'J'], bg: ['#006d8f', '#021a33'], reel: 'video', t1: '#e0f7ff', t2: '#4dd0e1' },
+    space: { syms: ['planet', 'rocket', 'star', 'gemP', 'diamond', 'A', 'K', 'Q'], bg: ['#1a0b4d', '#02010d'], reel: 'video', t1: '#e1d5ff', t2: '#7c4dff' },
+    carnival: { syms: ['mask', 'gemR', 'star', 'coin', 'crown', 'A', 'K', 'Q'], bg: ['#6a0d55', '#1c0219'], reel: 'video', t1: '#fff0b3', t2: '#ff4081' },
+    lotus: { syms: ['lotus', 'dragon', 'coin', 'gemG', 'gemR', 'A', 'K', 'Q'], bg: ['#5a0f2e', '#1a0410'], reel: 'video', t1: '#ffe0f0', t2: '#ffd54f' },
   };
 
   /* ------------------------- grafike na zaslonih ------------------------- */
@@ -393,6 +448,24 @@
           star(c, (i * 47) % 200, 50 + ((i * 31) % 70), 4, 1, 4); c.fill();
         }
         c.save(); c.translate(100, 82); c.scale(1.3, 1.3); (t === 'vault' ? SYMDRAW.coin : SYMDRAW.diamond)(c); c.restore();
+      } else if (t === 'irish') {
+        c.save(); c.translate(100, 80); for (let i = 0; i < 7; i++) { c.strokeStyle = ['#e53935', '#ff9800', '#ffeb3b', '#43a047', '#1e88e5', '#3949ab', '#8e24aa'][i]; c.lineWidth = 4; c.beginPath(); c.arc(0, 40, 84 - i * 5, Math.PI, 0); c.stroke(); } c.restore();
+        c.save(); c.translate(56, 88); SYMDRAW.clover(c); c.restore();
+        c.save(); c.translate(146, 92); SYMDRAW.coin(c); c.restore();
+      } else if (t === 'ocean') {
+        for (let i = 0; i < 6; i++) { c.strokeStyle = 'rgba(180,240,255,' + (0.12 + i * 0.04) + ')'; c.lineWidth = 2; c.beginPath(); for (let x = 0; x <= 200; x += 10) { const y = 60 + i * 10 + Math.sin(x / 18 + i) * 4; x ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+        c.save(); c.translate(100, 88); c.scale(1.2, 1.2); SYMDRAW.pearl(c); c.restore();
+      } else if (t === 'space') {
+        for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(255,255,255,' + (0.3 + (i % 4) * 0.18) + ')'; c.fillRect((i * 53) % 200, (i * 37) % 120, 1.6, 1.6); }
+        c.save(); c.translate(70, 86); SYMDRAW.planet(c); c.restore();
+        c.save(); c.translate(140, 84); c.rotate(0.5); SYMDRAW.rocket(c); c.restore();
+      } else if (t === 'carnival') {
+        for (let i = 0; i < 26; i++) { c.fillStyle = ['#ffd54f', '#ff4081', '#7c4dff', '#00e5ff'][i % 4]; c.fillRect((i * 41) % 200, 48 + (i * 29) % 70, 3, 6); }
+        c.save(); c.translate(100, 86); c.scale(1.4, 1.4); SYMDRAW.mask(c); c.restore();
+      } else if (t === 'lotus') {
+        c.strokeStyle = 'rgba(255,213,79,0.22)'; c.lineWidth = 2;
+        for (let i = 0; i < 6; i++) { c.beginPath(); c.arc(100, 120, 20 + i * 18, Math.PI, 0); c.stroke(); }
+        c.save(); c.translate(100, 88); c.scale(1.3, 1.3); SYMDRAW.lotus(c); c.restore();
       } else if (t === 'titan') {
         const g = c.createRadialGradient(100, 80, 5, 100, 80, 110);
         g.addColorStop(0, 'rgba(255,213,79,0.55)'); g.addColorStop(1, 'rgba(255,213,79,0)');
@@ -537,7 +610,7 @@
     const L = i + 0.12, R = i + 0.88;
     if (!vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.06, 0.22, 17, shade(def.color, -0.3), ['#ff5252', '#ffd54f', '#69f0ae', '#ffffff'], on, v.t);
     lbox(ctx, fr, i + 0.1, 0.16, i + 0.9, 0.86, 0, 5, '#15161c');
-    lbox(ctx, fr, L, 0.2, R, 0.84, 5, 32, def.color, { top: shade(def.color, 0.25) });
+    lbox(ctx, fr, L, 0.2, R, 0.84, 5, 32, def.color, { mat: 'lacquer', top: shade(def.color, 0.25) });
     const f = lface(fr, L, R, 0.2, 0.2, 5, 37);
     if (vis(fr)) {
       // spodnja vrata z znamko in koritom za kovance
@@ -595,7 +668,7 @@
     const L = i + 0.12, R = i + 0.88, H = 46;
     if (!vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.06, 0.22, 17, '#1a1a22', ['#ffd54f', '#ff5252', '#40c4ff', '#69f0ae'], on, v.t);
     lbox(ctx, fr, i + 0.1, 0.14, i + 0.9, 0.88, 0, 6, '#121218');
-    lbox(ctx, fr, L, 0.2, R, 0.86, 6, H, def.color, { top: shade(def.color, 0.2) });
+    lbox(ctx, fr, L, 0.2, R, 0.86, 6, H, def.color, { mat: 'lacquer', top: shade(def.color, 0.2) });
     const f = lface(fr, L, R, 0.2, 0.2, 6, 6 + H);
     if (vis(fr)) {
       cface(ctx, f, key + 'f', 100, 160, 1, (c) => {
@@ -642,8 +715,8 @@
     const lvl = v.level || 1;
     const L = i + 0.08, R = i + 0.92, H = 54;
     if (!vis(fr)) deck(ctx, fr, L + 0.03, R - 0.03, 0.05, 0.22, 22, '#9aa3ad', ['#ffffff', '#ffd54f', '#ff5252', '#40c4ff', '#69f0ae', '#ffd54f'], on, v.t);
-    lbox(ctx, fr, i + 0.06, 0.12, i + 0.94, 0.9, 0, 6, '#8d96a3', { top: '#c9d1da' });
-    lbox(ctx, fr, L, 0.2, R, 0.88, 6, H, def.color, { top: '#2a2e38' });
+    lbox(ctx, fr, i + 0.06, 0.12, i + 0.94, 0.9, 0, 6, '#8d96a3', { mat: 'metal', top: '#c9d1da' });
+    lbox(ctx, fr, L, 0.2, R, 0.88, 6, H, def.color, { mat: 'lacquer', top: '#2a2e38' });
     const f = lface(fr, L, R, 0.2, 0.2, 6, 6 + H);
     if (vis(fr)) {
       cface(ctx, f, key + 'f', 100, 180, 1, (c) => {
@@ -688,7 +761,7 @@
     if (!vis(fr)) deck(ctx, fr, L, R, 0.03, 0.2, 18, '#2b3140', ['#e3f2fd', '#7fd8ff', '#ffd54f', '#7fd8ff', '#ffffff'], on, v.t);
     lbox(ctx, fr, i + 0.06, 0.1, i + 0.94, 0.92, 0, 5, '#20242e');
     // ohišje (brušen aluminij)
-    lbox(ctx, fr, L, 0.36, R, 0.9, 5, 64, '#7c8592', { top: '#b9c2cc' });
+    lbox(ctx, fr, L, 0.36, R, 0.9, 5, 64, '#7c8592', { mat: 'metal', top: '#b9c2cc' });
     lbox(ctx, fr, L, 0.16, R, 0.4, 5, 15, def.color);
     // ukrivljen zaslon: spodaj spredaj, zgoraj nagnjen nazaj
     const f = lface(fr, L + 0.03, R - 0.03, 0.18, 0.4, 20, 74);
@@ -731,8 +804,8 @@
     const lvl = v.level || 1;
     const L = i + 0.08, R = i + 0.92, H = 50;
     if (!vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.05, 0.22, 20, '#d4af37', ['#ff5252', '#ffd54f', '#ffd54f', '#ff5252'], on, v.t);
-    lbox(ctx, fr, i + 0.05, 0.1, i + 0.95, 0.92, 0, 7, '#d4af37', { top: '#f5d17a' });
-    lbox(ctx, fr, L, 0.2, R, 0.88, 7, H, def.color, { top: shade(def.color, 0.25) });
+    lbox(ctx, fr, i + 0.05, 0.1, i + 0.95, 0.92, 0, 7, '#d4af37', { mat: 'gold', top: '#f5d17a' });
+    lbox(ctx, fr, L, 0.2, R, 0.88, 7, H, def.color, { mat: 'lacquer', top: shade(def.color, 0.25) });
     const f = lface(fr, L, R, 0.2, 0.2, 7, 7 + H);
     if (vis(fr)) {
       cface(ctx, f, key + 'f', 100, 160, 1, (c) => {
@@ -885,7 +958,7 @@
     const body = def.color, trim = def.accent;
     if (!vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.04, 0.24, 22, '#14151c', ['#40c4ff', '#ffd54f', '#ff5252', '#69f0ae', '#ffd54f'], on, v.t);
     lbox(ctx, fr, i + 0.06, 0.1, i + 0.94, 0.92, 0, 8, '#0d0e14', { top: '#2a2c36' });
-    lbox(ctx, fr, L, 0.22, R, 0.9, 8, H, body, { top: shade(body, 0.25) });
+    lbox(ctx, fr, L, 0.22, R, 0.9, 8, H, body, { mat: 'lacquer', top: shade(body, 0.25) });
     const f = lface(fr, L, R, 0.22, 0.22, 8, 8 + H);
     if (vis(fr)) {
       const label = titleOf(def).replace(/^(VERTEX|LUMINA|COLOSSUS)\s+/, '');
@@ -1082,8 +1155,8 @@
     const body = def.color, trim = def.accent;
     // podnožje in zadnje ohišje
     lbox(ctx, fr, i + 0.05, 0.1, i + 0.95, 0.94, 0, 6, '#0b0c12', { top: '#262833' });
-    lbox(ctx, fr, L, 0.14, R, 0.92, 6, 22, body, { top: shade(body, 0.2) });
-    lbox(ctx, fr, L + 0.04, 0.6, R - 0.04, 0.92, 28, zTop - 28, shade(body, -0.35), { top: shade(body, -0.1) });
+    lbox(ctx, fr, L, 0.14, R, 0.92, 6, 22, body, { mat: 'lacquer', top: shade(body, 0.2) });
+    lbox(ctx, fr, L + 0.04, 0.6, R - 0.04, 0.92, 28, zTop - 28, shade(body, -0.35), { mat: 'lacquer', top: shade(body, -0.1) });
     // gumbni pult pred zaslonom
     deck(ctx, fr, L + 0.03, R - 0.03, 0.05, 0.2, 30, '#14151c', ['#40c4ff', '#ffd54f', '#ff5252', '#69f0ae', '#ffd54f'], on, v.t);
     if (vis(fr)) {
@@ -1280,8 +1353,8 @@
     const L = i + 0.1, R = i + 0.9;
     const z = cfg.termH;
     if (cfg.wood) {
-      lbox(ctx, fr, L, Math.min(lv0, lv1), R, Math.max(lv0, lv1), 0, z, '#5a2d12', { top: '#7a3e1a' });
-    } else lbox(ctx, fr, L, Math.min(lv0, lv1), R, Math.max(lv0, lv1), 0, z, cfg.term, { top: shade(cfg.term, 0.2) });
+      lbox(ctx, fr, L, Math.min(lv0, lv1), R, Math.max(lv0, lv1), 0, z, '#5a2d12', { mat: 'wood', top: '#7a3e1a' });
+    } else lbox(ctx, fr, L, Math.min(lv0, lv1), R, Math.max(lv0, lv1), 0, z, cfg.term, { mat: 'lacquer', top: shade(cfg.term, 0.2) });
     if (!front || !vis(fr)) {
       // zadnja vrsta: vidimo hrbet in zgornji rob zaslona
       const a = Math.min(lv0, lv1), b = Math.max(lv0, lv1);
@@ -1304,7 +1377,7 @@
     }));
     if (cfg.leather) {
       // usnjen naslon za roke z medeninastimi žeblički
-      lbox(ctx, fr, L, lv0 - 0.06, R, lv0 + 0.04, z - 3, 4, cfg.leather, { top: shade(cfg.leather, 0.15) });
+      lbox(ctx, fr, L, lv0 - 0.06, R, lv0 + 0.04, z - 3, 4, cfg.leather, { mat: 'leather', top: shade(cfg.leather, 0.15) });
     }
   }
 
@@ -1563,6 +1636,17 @@
     ctx.beginPath(); ctx.moveTo(1.8, by - 0.4); ctx.lineTo(3.5, by - 0.4); ctx.quadraticCurveTo(6.2, by, 6, by + 2.5); ctx.lineTo(5, by + 14); ctx.lineTo(1.6, by + 14); ctx.closePath(); ctx.fill();
     ctx.fillStyle = 'rgba(255,255,255,0.14)';
     ctx.beginPath(); ctx.moveTo(-6, by + 2.5); ctx.quadraticCurveTo(-6.2, by, -3.5, by - 0.4); ctx.lineTo(-2.4, by - 0.4); ctx.lineTo(-3.4, by + 14); ctx.lineTo(-5, by + 14); ctx.closePath(); ctx.fill();
+    if (S.rich()) {
+      // v5.3: svetla ramena, temnejši rob oblačila (pečeno enkrat na videz)
+      const tg = ctx.createLinearGradient(0, by - 0.5, 0, by + 14);
+      tg.addColorStop(0, 'rgba(255,255,255,0.16)'); tg.addColorStop(0.45, 'rgba(255,255,255,0)'); tg.addColorStop(1, 'rgba(0,0,0,0.22)');
+      ctx.fillStyle = tg;
+      ctx.beginPath();
+      ctx.moveTo(-6, by + 2.5); ctx.quadraticCurveTo(-6.2, by, -3.5, by - 0.4);
+      ctx.lineTo(3.5, by - 0.4); ctx.quadraticCurveTo(6.2, by, 6, by + 2.5);
+      ctx.lineTo(5, by + 14); ctx.lineTo(-5, by + 14); ctx.closePath();
+      ctx.fill();
+    }
 
     // podrobnosti oblačil
     if (st === 'dealer') {
@@ -1653,6 +1737,7 @@
     ctx.fillStyle = '#2a1a12';
     ctx.fillRect(-1.9, hy + 0.1, 1, 1.1); ctx.fillRect(0.9, hy + 0.1, 1, 1.1);
     ctx.fillStyle = 'rgba(150,60,50,0.6)'; ctx.fillRect(-0.9, hy + 2.5, 1.8, 0.6);
+    if (S.rich()) { ctx.fillStyle = 'rgba(255,255,255,0.22)'; ctx.beginPath(); ctx.ellipse(-2, hy - 1.2, 1.1, 1.5, -0.4, 0, TAU); ctx.fill(); }
     if (lk.glasses && st === 'guest') {
       ctx.strokeStyle = '#111'; ctx.lineWidth = 0.6;
       ctx.strokeRect(-2.6, hy - 0.3, 2, 1.7); ctx.strokeRect(0.6, hy - 0.3, 2, 1.7);
@@ -1911,7 +1996,7 @@
     const L = i + 0.1, R = i + 0.9, H = 44;
     if (!vis(fr)) deck(ctx, fr, L + 0.02, R - 0.02, 0.06, 0.24, 17, '#13284a', ['#39d353', '#ffd54f', '#2f8cff', '#ff5252'], on, v.t);
     lbox(ctx, fr, i + 0.08, 0.14, i + 0.92, 0.88, 0, 5, '#1a2236');
-    lbox(ctx, fr, L, 0.22, R, 0.86, 5, H, def.color, { top: '#16263f' });
+    lbox(ctx, fr, L, 0.22, R, 0.86, 5, H, def.color, { mat: 'lacquer', top: '#16263f' });
     const f = lface(fr, L, R, 0.22, 0.22, 5, 5 + H);
     if (vis(fr)) {
       const mi = matchInfo();

@@ -22,11 +22,20 @@
 <style>
 <!-- @css src/ui/css/v50.css -->
 </style>
+<style>
+<!-- @css src/ui/css/v53.css -->
+</style>
+<style>
+<!-- @css src/ui/css/v54.css -->
+</style>
+<style>
+<!-- @css src/ui/css/v541.css -->
+</style>
 </head>
 <body>
   <div id="app">
     <canvas id="world" aria-label="Tloris kazinoja"></canvas>
-    <div id="betaTag" aria-hidden="true">BETA v5.2<small>testna verzija</small></div>
+    <div id="betaTag" aria-hidden="true">BETA v5.4.2<small>testna verzija</small></div>
 
     <header id="hud"></header>
 
@@ -37,6 +46,7 @@
       <button class="dock-btn" data-action="drawer" data-panel="facilities" title="Restavracija in hotel"><span>🍽️</span><small>Resort</small></button>
       <button class="dock-btn" data-action="calendar" title="Koledar dobička in izgube (K)"><span>📅</span><small>Koledar</small></button>
       <button class="dock-btn" data-action="stats" title="Statistika in tveganje (S)"><span>📊</span><small>Statistika</small></button>
+      <button class="dock-btn" data-action="goals" title="Cilji, dosežki in izzivi"><span>🏆</span><small>Cilji</small></button>
       <button class="dock-btn" id="dockHelper" data-action="helper" title="Pomočnik: namigi, kaj narediti naprej"><span>💡</span><small>Pomočnik</small><i class="dock-badge"></i></button>
       <div class="dock-sep"></div>
       <button class="dock-btn" data-action="mixer" title="Zvok, glasnost in mešalnik (M preklaplja glasnost)"><span>🔊</span><small>Zvok</small></button>
@@ -73,6 +83,7 @@
         <div id="navCompass" class="nav-compass" title="Smer pogleda">N</div>
         <button data-action="rotView" data-v="1" title="Zavrti resort v desno (E)">⟳</button>
       </div>
+      <div class="nav-ovl"><button id="navOvl" data-action="ovlCycle" title="Prikazi na zemljevidu: gneča, zadovoljstvo, dobiček, okvare (O)">👁</button></div>
       <div class="nav-floors" id="navFloors" title="Nadstropja (Page Up / Page Down)"></div>
     </div>
     <section id="log" class="panel"></section>
@@ -95,10 +106,12 @@
 <!-- @js src/game/core.js -->
 <!-- @js src/cfg/config.js -->
 <!-- @js src/cfg/items2.js -->
+<!-- @js src/cfg/items3.js -->
 <!-- @js src/sim/probability.js -->
 <!-- @js src/sim/grid.js -->
 <!-- @js src/sim/state.js -->
 <!-- @js src/econ/economy.js -->
+<!-- @js src/econ/finance.js -->
 <!-- @js src/sim/guests.js -->
 <!-- @js src/sim/sim.js -->
 <!-- @js src/sim/maintenance.js -->
@@ -113,7 +126,9 @@
 <!-- @js src/sprites/extra.js -->
 <!-- @js src/sprites/upgrades.js -->
 <!-- @js src/sprites/bake.js -->
+<!-- @js src/render/textures.js -->
 <!-- @js src/render/renderer.js -->
+<!-- @js src/render/overlay.js -->
 <!-- @js src/audio/audio.js -->
 <!-- @js src/audio/music.js -->
 <!-- @js src/save/save.js -->
@@ -129,6 +144,12 @@
 <!-- @js src/ui/calendar.js -->
 <!-- @js src/ui/landing_img.js -->
 <!-- @js src/ui/landing.js -->
+<!-- @js src/ui/v53.js -->
+<!-- @js src/ui/v531.js -->
+<!-- @js src/ui/finance_ui.js -->
+<!-- @js src/ui/goals.js -->
+<!-- @js src/ui/tools54.js -->
+<!-- @js src/ui/v541.js -->
 <!-- @js src/game/main.js -->
 </script>
 <script>

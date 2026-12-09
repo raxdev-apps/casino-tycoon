@@ -121,6 +121,8 @@
         btn('levels', '⭐', 'Pot do vrha', 'raven ' + s.d.level + ' · kaj sledi') +
         btn('calendar', '📅', 'Koledar', 'dobiček po dnevih') +
         btn('stats', '📊', 'Statistika', 'tveganje in naprave') +
+        btn('goals', '🏆', 'Cilji', 'dosežki, izzivi in nagrade') +
+        btn('finance', '👛', 'Finance', 'mesečno poročilo, jackpoti, rezerva') +
         btn('drawer', '📜', 'Dnevnik', 'vsi dogodki', ' data-panel="log"') +
         btn('mixer', '🔊', 'Zvok', 'glasba in mešalnik') +
         btn('saveDialog', '💾', 'Shrani', 'koda / e-pošta') +

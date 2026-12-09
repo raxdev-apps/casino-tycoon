@@ -43,12 +43,13 @@
     const e = 0.06;
     const r = { x: fp.x - e, y: fp.y - e, w: fp.w + 2 * e, h: fp.h + 2 * e };
     if (lvl === 2) {
-      box(ctx, r, z0, 5, '#a8781f', { top: '#f3d27a' });
+      box(ctx, r, z0, 5, '#a8781f', { top: '#e9c766', mat: 'gold' });
       poly(ctx, quad(r.x, r.y, r.x + r.w, r.y + r.h, z0 + 5), null, '#fff0b8', 1);
       return;
     }
-    box(ctx, r, z0, 6, '#8e9db3', { top: '#eef5ff' });
-    poly(ctx, quad(r.x, r.y, r.x + r.w, r.y + r.h, z0 + 6), null, '#ffffff', 1.2);
+    // v5.3.1: kromiran podstavek (prej skoraj bel vrh, ki je v polnem Vegasu deloval ploskovito)
+    box(ctx, r, z0, 6, '#6f7f96', { top: '#a9b8cc', mat: 'chrome' });
+    poly(ctx, quad(r.x, r.y, r.x + r.w, r.y + r.h, z0 + 6), null, 'rgba(235,245,255,0.9)', 1);
   }
   function poolRim(ctx, it, lvl) {
     const fp = Grid.fp(it);
@@ -57,7 +58,7 @@
     poly(ctx, q, null, '#ffffff', 1);
   }
 
-  S.upFloor = function (ctx, it) {
+  function upFloorRaw(ctx, it) {
     const lvl = it.level || 1;
     if (lvl < 2) return;
     const def = CFG.ITEMS[it.type];
@@ -84,8 +85,35 @@
     // stopnja 3: temna steklena ploščad s srebrnim robom (mirno, brez LED)
     box(ctx, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, 0, 3, '#0d1220', { top: '#141c30' });
     poly(ctx, quad(x0, y0, x1, y1, 3), 'rgba(150,190,230,0.08)', '#c9d8ea', 1.4);
+    if (S.rich()) {
+      // v5.3.1: steklo — globinski gradient, odsev neba in diagonalni bleski
+      const g0 = P(x0, y0, 3), g1 = P(x1, y1, 3);
+      const g = ctx.createLinearGradient(g0[0], g0[1], g1[0], g1[1]);
+      g.addColorStop(0, 'rgba(120,160,220,0.22)'); g.addColorStop(0.5, 'rgba(40,60,110,0.05)'); g.addColorStop(1, 'rgba(160,200,255,0.16)');
+      poly(ctx, quad(x0, y0, x1, y1, 3.05), g, null);
+      S.matFace(ctx, (u, v) => P(x0 + u * (x1 - x0), y1 - v * (y1 - y0), 3.1), 'glass', 0, true);
+    }
     poly(ctx, quad(x0 + 0.14, y0 + 0.14, x1 - 0.14, y1 - 0.14, 3.1), null, 'rgba(201,216,234,0.35)', 1);
     plinth(ctx, a.fp, 3, lvl);
+  }
+
+  /** v5.3.1: ploščad se speče enkrat na videz (vrsta × stopnja × smer × obrat) in se le kopira. */
+  S.upFloor = function (ctx, it) {
+    const lvl = it.level || 1;
+    if (lvl < 2) return;
+    const B = S.Bake;
+    if (B && B.ext) {
+      const def = CFG.ITEMS[it.type];
+      if (def.style === 'pool') return;
+      const fake = { uid: 0, type: it.type, x: 0, y: 0, rot: it.rot, level: lvl, floor: 0 };
+      const a = area(fake, def);
+      const pts = [P(a.x0 - 0.3, a.y0 - 0.3, 0), P(a.x1 + 0.3, a.y0 - 0.3, 0), P(a.x1 + 0.3, a.y1 + 0.3, 0), P(a.x0 - 0.3, a.y1 + 0.3, 0)];
+      const bb = [Math.min(...pts.map((p) => p[0])) - 4, Math.min(...pts.map((p) => p[1])) - 16, Math.max(...pts.map((p) => p[0])) + 4, Math.max(...pts.map((p) => p[1])) + 4];
+      const A0 = P(it.x, it.y, 0), O = P(0, 0, 0);
+      const key = 'u|' + it.type + '|' + lvl + '|' + S.rot + '|' + it.rot + '|' + (lowDetail() ? 1 : 0) + '|' + ((CT.Render && CT.Render.quality) || '');
+      if (B.ext(ctx, key, bb, A0[0] - O[0], A0[1] - O[1], (c) => upFloorRaw(c, fake))) return;
+    }
+    upFloorRaw(ctx, it);
   };
 
   /* ------------------------- 2) za napravo: svetilke / stebri ------------------------- */

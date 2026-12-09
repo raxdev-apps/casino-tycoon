@@ -272,9 +272,10 @@
   D.decorPillar = (ctx, it, def, fr, v, els) => {
     els.push([0, () => {
       const c = fr.pt(0.5, 0.5);
-      S.cylinder(ctx, c[0], c[1], 0, 8, 0.34, '#d4af37', '#f5d17a');
+      const cap = def.capCols || ['#d4af37', '#f5d17a'];
+      S.cylinder(ctx, c[0], c[1], 0, 8, 0.34, cap[0], cap[1]);
       S.cylinder(ctx, c[0], c[1], 8, 78, 0.24, def.color, shade(def.color, 0.12));
-      S.cylinder(ctx, c[0], c[1], 78, 86, 0.34, '#d4af37', '#f5d17a');
+      S.cylinder(ctx, c[0], c[1], 78, 86, 0.34, cap[0], cap[1]);
     }]);
   };
 
@@ -282,10 +283,18 @@
     const W = fr.W, Dd = fr.D;
     els.push([0, () => {
       lbox(ctx, fr, 0.1, 0.2, W - 0.1, Dd - 0.2, 0, 16, '#2b2118', { top: '#3a2c20' });
-      lbox(ctx, fr, 0.15, 0.25, W - 0.15, Dd - 0.25, 16, 40, '#1b7fb0', { top: '#5fd0ff' });
+      lbox(ctx, fr, 0.15, 0.25, W - 0.15, Dd - 0.25, 16, 40, def.color, { mat: 'glass', top: S.shade(def.color, 0.45) });
       if (vis(fr)) {
         const f = lface(fr, 0.15, W - 0.15, 0.25, 0.25, 16, 56);
         quad(ctx, f, 0.02, 0.04, 0.98, 0.96, 'rgba(60,170,230,0.45)', 'rgba(200,240,255,0.7)', 1);
+        if (def.coral) {
+          // korale ob dnu
+          ['#ff7043', '#ec407a', '#ffca28', '#ab47bc', '#ff8a65'].forEach((col, k) => {
+            const p = f(0.1 + k * 0.2, 0.08);
+            ctx.fillStyle = col;
+            for (let j = 0; j < 3; j++) { ctx.beginPath(); ctx.ellipse(p[0] + (j - 1) * 3, p[1] - 4 - j * 2, 1.6, 4 + j, (j - 1) * 0.4, 0, TAU); ctx.fill(); }
+          });
+        }
         S.dyn(ctx, (ctx) => {
         for (let k = 0; k < 7; k++) {
           const u = (v.t * 0.07 * (1 + k * 0.2) + k * 0.31) % 1;
