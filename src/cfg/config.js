@@ -24,7 +24,8 @@
     BIGWIN_LOG_MIN: 1000,
     BANNER_MIN: 10000,
     MAX_UPGRADE: 3,
-    SAVE_KEY: 'casinoTycoon.save.v1',
+    // v5.4: testna izdaja pod /beta/ ima ločeno shranjeno igro (ne prepiše glavne)
+    SAVE_KEY: 'casinoTycoon.save.v1' + (typeof location !== 'undefined' && /\/beta\//.test(location.pathname) ? '.beta' : ''),
     START_DATE: [2027, 0, 1], // otvoritev: petek, 1. januar 2027
     HISTORY_DAYS: 400,
     SOUND_LEVELS: [
@@ -48,6 +49,7 @@
     { id: 1, name: '1. nadstropje · hotel in privé', short: '1', theme: 'hotel' },
     { id: 2, name: 'Strešna terasa · bazen in wellness', short: '2', theme: 'roof' },
     { id: 3, name: '3. nadstropje · Športna arena', short: '3', theme: 'arena' },
+    { id: 4, name: '4. nadstropje · Sky Casino', short: '4', theme: 'sky' },
   ];
 
   // Parcele/cone tlorisa. kind določa, kaj je dovoljeno postaviti.
@@ -77,11 +79,21 @@
     { id: 'f3arena', floor: 3, name: 'Arena z velikim platnom', x: 4, y: 0, w: 12, h: 10, cost: 260000, rent: 95, level: 4, kind: 'arena' },
     { id: 'f3bar', floor: 3, name: 'Športni bar', x: 16, y: 0, w: 5, h: 5, cost: 90000, rent: 34, level: 4, kind: 'arena' },
     { id: 'f3box', floor: 3, name: 'Skybox lože', x: 21, y: 0, w: 6, h: 10, cost: 190000, rent: 72, level: 5, kind: 'arena' },
+    // v5.4.1: dopolnitev praznih kril (1.–3. nadstropje) in 4. nadstropje Sky Casino
+    { id: 'f1cigar', floor: 1, name: 'Cigar & whisky klub', x: 0, y: 0, w: 4, h: 10, cost: 240000, rent: 85, level: 5, kind: 'vip' },
+    { id: 'f2cabana', floor: 2, name: 'Kabane ob bazenu', x: 4, y: 0, w: 5, h: 10, cost: 260000, rent: 90, level: 5, kind: 'wellness' },
+    { id: 'f2skybar', floor: 2, name: 'Sky bar na strehi', x: 0, y: 0, w: 4, h: 10, cost: 320000, rent: 110, level: 5, kind: 'lounge' },
+    { id: 'f3esport', floor: 3, name: 'E-šport arena', x: 0, y: 0, w: 4, h: 10, cost: 380000, rent: 120, level: 5, kind: 'arena' },
+    { id: 'f4lobby', floor: 4, name: 'Sky foaje z dvigali', x: 16, y: 5, w: 5, h: 5, cost: 450000, rent: 140, level: 5, minPrestige: 900, kind: 'gaming', requires: 'f1lobby' },
+    { id: 'f4hall', floor: 4, name: 'Sky Casino dvorana', x: 10, y: 0, w: 6, h: 10, cost: 900000, rent: 260, level: 5, minPrestige: 1100, kind: 'gaming' },
+    { id: 'f4pent', floor: 4, name: 'Penthouse apartmaji', x: 16, y: 0, w: 5, h: 5, cost: 1200000, rent: 320, level: 5, minPrestige: 1400, kind: 'hotel' },
+    { id: 'f4high', floor: 4, name: 'High-limit salon', x: 21, y: 0, w: 6, h: 10, cost: 1800000, rent: 480, level: 5, minPrestige: 1700, kind: 'vip' },
+    { id: 'f4club', floor: 4, name: 'Zasebni klub milijonarjev', x: 0, y: 0, w: 10, h: 10, cost: 2600000, rent: 650, level: 5, minPrestige: 2000, kind: 'vip' },
   ];
 
 
   /* ------------------------- Lokacije (v3.7) -------------------------
-   * Matični resort (4 nadstropja) + velike enonadstropne lokacije v svetu.
+   * Matični resort (5 nadstropij) + velike enonadstropne lokacije v svetu.
    * Vsaka lokacija ima svoj tloris, cone, vhod; aktivna se vpiše v CFG.ZONES/FLOORS. */
   CFG.SITE_BASE = {
     id: 'base', name: 'Matični resort', short: 'Resort', icon: '🏔️', flag: '🇸🇮',
@@ -114,17 +126,17 @@
   }, o);
   CFG.SITE_DEFS = {
     vegas: bigSite({
-      id: 'vegas', name: 'Las Vegas · The Strip', short: 'Las Vegas', icon: '🎰', flag: '🇺🇸', price: 10000000,
+      id: 'vegas', name: 'Las Vegas · The Strip', short: 'Las Vegas', icon: '🎰', flag: '🇺🇸', price: 30000000, minPrestige: 1800,
       traffic: 1.0, vip: 1.0, whale: 1.0, bank: 1.0,
       blurb: 'Neonski bulevar, nepregledne množice turistov. Najcenejša selitev — primerna za prvo širitev.',
     }),
     macau: bigSite({
-      id: 'macau', name: 'Macau · Cotai', short: 'Macau', icon: '🐉', flag: '🇲🇴', price: 14000000,
+      id: 'macau', name: 'Macau · Cotai', short: 'Macau', icon: '🐉', flag: '🇲🇴', price: 350000000, minPrestige: 9000,
       traffic: 1.1, vip: 1.6, whale: 1.8, bank: 1.25,
       blurb: 'Svetovna prestolnica bakarata. Več High Rollerjev in kitov, višji žepi gostov.',
     }),
     dubai: bigSite({
-      id: 'dubai', name: 'Dubaj · Palm Jumeirah', short: 'Dubaj', icon: '🏝️', flag: '🇦🇪', price: 20000000,
+      id: 'dubai', name: 'Dubaj · Palm Jumeirah', short: 'Dubaj', icon: '🏝️', flag: '🇦🇪', price: 1200000000, minPrestige: 15000,
       traffic: 0.95, vip: 1.8, whale: 3.0, bank: 1.6,
       blurb: 'Najbogatejši gostje na svetu. Manj obiskovalcev, a ogromne stave in veliko kitov.',
     }),

@@ -39,6 +39,7 @@
     map.set(cur, {
       day: cur, ops: t.ops, capex: t.capex, ledger: s.finance.today, live: true,
       guests: s.finance.dayGuests || 0, maxWin: Math.round(s.finance.dayMaxWin || 0), cash: Math.round(s.cash),
+      jp: s.finance.dayJp || 0, ev: s.finance.dayEv || null,
     });
     return { map, cur };
   }
@@ -52,6 +53,22 @@
       else break;
     }
     return n;
+  }
+
+  /** v5.3: oznake dneva (jackpot, nastop, tekma, konec meseca) — tudi za prihodnje dni po urniku. */
+  function marks(s, gd, rec, cur, lastOfMonth) {
+    const out = [];
+    const V = CT.Venue, A = CT.Arena;
+    if (rec && rec.jp) out.push(['💥', rec.jp > 1 ? rec.jp + '× jackpot' : 'jackpot']);
+    if (rec && rec.ev) out.push([rec.ev, 'nastop na odru']);
+    else if (gd >= cur && V && V.stageTier && V.stageTier(s) && V.isSlotDay(gd)) {
+      const prog = V.program(s)[gd];
+      const act = prog && V.act ? V.act(prog) : null;
+      out.push([act ? act.emoji : '🎤', act ? act.name : 'nastop: izberi program']);
+    }
+    if (gd >= cur && A && A.screens && A.screens(s)) out.push(['⚽', A.schedule(gd).length + ' tekme']);
+    if (lastOfMonth) out.push(['🏁', 'konec meseca']);
+    return out;
   }
 
   function detail(rec, day) {
@@ -78,6 +95,7 @@
     const view = new Date(curDate.getFullYear(), curDate.getMonth() + UI.calOffset, 1, 12);
     const daysInMonth = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
     const lead = (view.getDay() + 6) % 7;
+    const monthEnd = dayIndex(new Date(view.getFullYear(), view.getMonth(), daysInMonth, 12));
     if (UI.calSel == null) UI.calSel = cur;
 
     // statistika meseca
@@ -107,8 +125,9 @@
       const future = c.gd > cur;
       let style = '', cls = 'cal-cell';
       let body = '';
+      const mk = before ? [] : marks(s, c.gd, c.rec, cur, c.d === daysInMonth);
       if (before) cls += ' empty';
-      else if (future) cls += ' future';
+      else if (future) { cls += ' future'; body = mk.length ? '' : '<small class="note">·</small>'; }
       else if (c.rec) {
         const a = 0.16 + 0.62 * Math.sqrt(Math.min(1, Math.abs(c.rec.ops) / maxAbs));
         style = c.rec.ops >= 0 ? 'background:rgba(46,204,113,' + a.toFixed(2) + ')' : 'background:rgba(255,77,100,' + a.toFixed(2) + ')';
@@ -119,10 +138,36 @@
       if (c.gd === cur) cls += ' today';
       if (c.gd === UI.calSel) cls += ' sel';
       const wk = (c.date.getDay() + 6) % 7 >= 4;
-      grid += '<div class="' + cls + (wk ? ' wkend' : '') + '" style="' + style + '"' + (!before && !future ? ' data-action="calDay" data-day="' + c.gd + '"' : '') + '>' +
-        '<span class="cal-d">' + c.d + (c.gd === cur ? ' <em>danes</em>' : c.gd === 1 ? ' <em>otvoritev</em>' : '') + '</span>' + body + '</div>';
+      const mkHtml = mk.length ? '<span class="cal-mk" title="' + U.esc(mk.map((m) => m[1]).join(' · ')) + '">' + mk.map((m) => '<i>' + m[0] + '</i>').join('') + '</span>' : '';
+      grid += '<div class="' + cls + (wk ? ' wkend' : '') + (c.d === daysInMonth ? ' eom' : '') + '" style="' + style + '"' + (!before && !future ? ' data-action="calDay" data-day="' + c.gd + '"' : '') + '>' +
+        '<span class="cal-d">' + c.d + (c.gd === cur ? ' <em>danes</em>' : c.gd === 1 ? ' <em>otvoritev</em>' : '') + '</span>' + mkHtml + body + '</div>';
     });
 
+    // v5.3: plače in konec meseca
+    let wages = 0, income = 0, costs = 0;
+    cells.forEach((c) => {
+      if (!c.rec || !c.rec.ledger) return;
+      Object.keys(c.rec.ledger).forEach((k) => {
+        if (CFG.CAPEX_CATS.indexOf(k) >= 0) return;
+        const v = c.rec.ledger[k] || 0;
+        if (k === 'wages') wages += v;
+        if (v >= 0) income += v; else costs += v;
+      });
+    });
+    const left = Math.max(0, monthEnd - cur);
+    const proj = total + (counted ? total / counted : 0) * left;
+    const wagesNow = ((s.d && s.d.wages) || 0) * 24;
+    const eom = UI.calOffset === 0
+      ? '<div class="box cal-eom"><h4>Konec meseca</h4>' +
+        '<div class="kv"><span>Do konca meseca</span><span>' + (left === 0 ? 'danes 🏁' : left + (left === 1 ? ' dan' : left === 2 ? ' dneva' : left <= 4 ? ' dnevi' : ' dni')) + '</span></div>' +
+        '<div class="kv"><span>Prihodki meseca</span><span class="pos">' + U.money(income, { sign: income !== 0 }) + '</span></div>' +
+        '<div class="kv"><span>Stroški meseca</span><span class="neg">' + U.money(costs, { sign: costs !== 0 }) + '</span></div>' +
+        '<div class="kv"><span>💼 Plače meseca</span><span class="neg">' + U.money(wages, { sign: wages !== 0 }) + '</span></div>' +
+        '<div class="kv"><span>💼 Plače na dan (zdaj)</span><span>' + U.money(-wagesNow, { sign: wagesNow !== 0 }) + '</span></div>' +
+        '<div class="kv"><span>Napoved rezultata meseca</span><span class="' + (proj >= 0 ? 'pos' : 'neg') + '"><b>' + U.money(proj, { sign: true }) + '</b></span></div>' +
+        '</div>'
+      : '';
+    const legend = '<div class="cal-legend"><span><i>💥</i> jackpot</span><span><i>🎤</i> nastop</span><span><i>⚽</i> tekma</span><span><i>🏁</i> konec meseca</span><span><i class="sw pos"></i> dobiček</span><span><i class="sw neg"></i> izguba</span></div>';
     const st = streak(s);
     const monthName = monthFmt.format(view);
     const summary =
@@ -140,11 +185,11 @@
       summary +
       '<div class="cal-wrap"><div>' +
       '<div class="cal-nav"><button class="btn ghost" data-action="calNav" data-v="-1">◂</button><b>' + monthName + '</b>' +
-      '<button class="btn ghost" data-action="calNav" data-v="1"' + (UI.calOffset >= 0 ? ' disabled' : '') + '>▸</button>' +
+      '<button class="btn ghost" data-action="calNav" data-v="1"' + (UI.calOffset >= 1 ? ' disabled' : '') + '>▸</button>' +
       (UI.calOffset !== 0 ? '<button class="btn ghost" data-action="calNav" data-v="0">Danes</button>' : '') + '</div>' +
-      '<div class="cal">' + grid + '</div>' +
+      '<div class="cal">' + grid + '</div>' + legend +
       '<div class="box" style="margin-top:12px"><h4>Kumulativni rezultat meseca</h4><canvas class="chart" id="chCal"></canvas></div>' +
-      '</div><div>' + detail(map.get(UI.calSel), UI.calSel) + '</div></div>';
+      '</div><div>' + eom + detail(map.get(UI.calSel), UI.calSel) + '</div></div>';
   }
 
   function drawCumulative(s) {
@@ -228,7 +273,7 @@
   UI.actions.calendar = () => UI.openCalendar();
   UI.actions.calNav = (d) => {
     const v = +d.v;
-    UI.calOffset = v === 0 ? 0 : Math.min(0, UI.calOffset + v);
+    UI.calOffset = v === 0 ? 0 : Math.min(1, UI.calOffset + v);
     UI.refreshCalendar(true);
   };
   UI.actions.calDay = (d) => {

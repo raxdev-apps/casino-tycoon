@@ -185,7 +185,8 @@
     d.pSites = oth.prestige;
     d.otherAssets = oth.assets;
     d.assets += oth.assets;
-    d.prestige += d.pTiles + d.pZones + d.pRep + d.pSites;
+    d.pAch = (s.stats && s.stats.achPrestige) || 0; // v5.4: nagrade dosežkov
+    d.prestige += d.pTiles + d.pZones + d.pRep + d.pSites + d.pAch;
     const L = State.levelFor(d.prestige);
     d.level = L.lvl;
     d.levelName = L.name;

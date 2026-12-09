@@ -227,6 +227,8 @@
     if (!def) return { ok: false, reason: 'Neznana lokacija' };
     if (Sites.has(s, id)) return { ok: false, reason: 'Že v lasti' };
     if (!Sites.unlocked(s)) return { ok: false, reason: 'Zahteva raven ' + CFG.SITE_MIN_LEVEL };
+    // v5.4: lokacija se odpre šele z zadostnim ugledom (prestiž vseh lokacij skupaj), ne samo z denarjem
+    if (def.minPrestige && (s.d.prestige || 0) < def.minPrestige) return { ok: false, reason: 'Zahteva ugled ' + U.num(def.minPrestige) + ' (zdaj ' + U.num(s.d.prestige || 0) + ')' };
     if (s.cash < def.price) return { ok: false, reason: 'Premalo gotovine (' + U.money(def.price) + ')' };
     return { ok: true, reason: '' };
   };

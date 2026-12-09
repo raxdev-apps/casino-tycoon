@@ -69,11 +69,11 @@
 
   function shopCard(s, def) {
     const st = Sites.canBuy(s, def.id);
-    const poor = !Sites.unlocked(s) ? 'Zaklenjeno do ravni ' + CFG.SITE_MIN_LEVEL : s.cash < def.price ? 'Manjka ' + U.compact(def.price - s.cash) : '';
+    const poor = !Sites.unlocked(s) ? 'Zaklenjeno do ravni ' + CFG.SITE_MIN_LEVEL : def.minPrestige && (s.d.prestige || 0) < def.minPrestige ? 'Ugled ' + U.num(s.d.prestige || 0) + ' / ' + U.num(def.minPrestige) : s.cash < def.price ? 'Manjka ' + U.compact(def.price - s.cash) : '';
     return '<div class="st-card shop' + (st.ok ? '' : ' poor') + '">' +
       '<div class="st-top"><span class="st-ic">' + def.icon + '</span><div class="st-name"><b>' + esc(def.name) + '</b><small>' + esc(def.blurb) + '</small></div>' +
       '<div class="st-price"><small>Cena</small><b>' + U.compact(def.price) + '</b></div></div>' +
-      '<div class="st-chips">' + chips(def) + '<span class="st-chip">📐 ' + U.num(def.map.w * def.map.h) + ' polj</span></div>' +
+      '<div class="st-chips">' + chips(def) + '<span class="st-chip">📐 ' + U.num(def.map.w * def.map.h) + ' polj</span>' + (def.minPrestige ? '<span class="st-chip">⭐ ugled ' + U.num(def.minPrestige) + '</span>' : '') + '</div>' +
       '<div class="st-btns"><button class="btn ' + (st.ok ? 'primary' : 'ghost') + '" data-action="siteBuy" data-id="' + def.id + '"' + (st.ok ? '' : ' aria-disabled="true"') + '>' +
       (st.ok ? '🌍 Kupi in odpotuj' : '🔒 ' + esc(poor)) + '</button></div></div>';
   }

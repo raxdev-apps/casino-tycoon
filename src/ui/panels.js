@@ -69,9 +69,12 @@
       : poor ? '<button class="cta poor"' + act + '>Premalo denarja</button>'
       : '<button class="cta"' + act + '>' + (activeType === type ? 'Postavljaš …' : 'Kupi') + '</button>';
     // izbira samo z gumbom na desni: dotik kartice (drsenje po seznamu) ničesar ne izbere
-    return '<div class="card' + (locked ? ' locked' : '') + (poor && !locked ? ' poor' : '') + (!zf.ok ? ' needzone' : '') + (activeType === type ? ' active' : '') + '" title="' + esc(def.desc) + '">' +
+    const st = UI.starsOf ? UI.starsOf(def) : 0;
+    const stars = st ? '<span class="stars s' + st + '" title="' + st + '★">' + '★'.repeat(st) + '</span>' : '';
+    const q = (def.name + ' ' + (def.brand || '') + ' ' + (def.tierName || '')).toLowerCase();
+    return '<div class="card' + (locked ? ' locked' : '') + (poor && !locked ? ' poor' : '') + (!zf.ok ? ' needzone' : '') + (activeType === type ? ' active' : '') + (st ? ' st' + st : '') + '" data-q="' + esc(q) + '" data-card="' + type + '" title="' + esc(def.desc) + '">' +
       '<img alt="" src="' + CT.Render.icon(type) + '">' +
-      '<div><div class="card-title">' + esc(def.name) + ' <span class="' + tagCls + '">' + esc(def.tierName) + '</span></div>' +
+      '<div><div class="card-title">' + esc(def.name) + ' <span class="' + tagCls + '">' + esc(def.tierName) + '</span>' + stars + '</div>' +
       '<div class="card-meta">' + meta1 + '</div><div class="card-meta">' + meta2 + '</div>' + need + '</div>' +
       '<div class="card-price"><b>' + U.money(def.cost) + '</b>' + cta + '</div></div>';
   }
@@ -86,7 +89,8 @@
     title: 'Nakup naprav',
     html(s, ui) {
       const active = ui.game.ghost && !ui.game.moving ? ui.game.ghost.type : null;
-      const tabs = CFG.GROUPS.map((g) => '<button data-action="tab" data-tab="' + g.id + '" class="' + (ui.buildTab === g.id ? 'on' : '') + '">' + g.name + '</button>').join('');
+      const cnt = (g) => (g === 'tiles' ? 0 : Object.keys(CFG.ITEMS).filter((k) => CFG.ITEMS[k].group === g).length);
+      const tabs = CFG.GROUPS.map((g) => '<button data-action="tab" data-tab="' + g.id + '" class="' + (ui.buildTab === g.id ? 'on' : '') + '">' + g.name + (cnt(g.id) ? ' <i class="tab-n">' + cnt(g.id) + '</i>' : '') + '</button>').join('');
       const notes = {
         slots: 'Avtomati so hitri in preprosti. Višji razred = višje stave in volatilnost: večji promet, a tudi boleči Big Win izplačili.',
         roulette: 'Avtomatske rulete od osnovne GoldSpin do lesene Royal Oak. Dražji razred = več terminalov, višji limiti, privlačnejša podoba in bistveno manj okvar.',
@@ -98,9 +102,10 @@
         show: 'Oder: vsak petek in soboto ob 21:00 ti upravnik izbere nastop (3 ponudbe z malim odrom, 5 z velikim). Gaža se plača ob začetku, vstopnice se zaračunavajo med prireditvijo. Razsvetljava (do 5 kosov) poveča prihodek, gala mize podvojijo promet obrokov med gala večerjo.',
         tiles: 'Tla: izberi vzorec in klikni ali povleci po zakupljenih poljih. Lepša tla dvignejo razpoloženje in prestiž.',
       };
-      const floorNote = '<p class="note">Postavljaš v: <b>' + esc(CFG.FLOORS[ui.game.viewFloor].name) + '</b> (nadstropje zamenjaš ' + (UI.mobile ? 'z gumbi P·1·2·3 ob desnem robu' : 'levo spodaj') + ').</p>';
-      const body = ui.buildTab === 'tiles' && UI.tilesHtml ? UI.tilesHtml(s, ui) : cardsFor(s, ui.buildTab, active);
-      return '<div class="tabs">' + tabs + '</div><p class="note">' + notes[ui.buildTab] + '</p>' + floorNote + body;
+      const floorNote = '<p class="note">Postavljaš v: <b>' + esc(CFG.FLOORS[ui.game.viewFloor].name) + '</b> (nadstropje zamenjaš ' + (UI.mobile ? 'z gumbi nadstropij ob desnem robu' : 'levo spodaj') + ').</p>';
+      const body = ui.buildTab === 'tiles' && UI.tilesHtml ? UI.tilesHtml(s, ui) : UI.buildBody ? UI.buildBody(s, ui, active) : cardsFor(s, ui.buildTab, active);
+      const tools = ui.buildTab !== 'tiles' && UI.buildTools ? UI.buildTools(s, ui) : '';
+      return '<div class="build-head"><div class="tabs">' + tabs + '</div>' + tools + '</div><p class="note build-note">' + notes[ui.buildTab] + '</p>' + floorNote + body;
     },
   };
 

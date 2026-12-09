@@ -1,0 +1,90 @@
+/* ===== v5.4: finance, poročilo direktorju, cilji, voden začetek, upravnik ===== */
+.fin-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 14px; }
+.fin-tabs button {
+  padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.04);
+  color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+}
+.fin-tabs button.on { background: linear-gradient(180deg, var(--gold), var(--gold-2)); color: #1a1206; border-color: #ffe2a4; }
+.fin-chart { width: 100%; height: 230px; display: block; }
+.fin-legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--muted); margin-top: 6px; }
+.fin-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+.fin-legend i.line { height: 0; border-top: 2px dashed #fff; border-radius: 0; vertical-align: 3px; width: 14px; }
+.fin-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 0 0 14px; }
+.fin-kpis > div { padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-2); display: flex; flex-direction: column; gap: 2px; }
+.fin-kpis label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+.fin-kpis b { font-size: 18px; }
+.fin-kpis small { font-size: 11px; color: var(--muted); }
+.fin-kpis small.pos { color: var(--green, #2ecc71); } .fin-kpis small.neg { color: #ff5a68; }
+.fin-mtitle { margin: 16px 0 10px; font-family: 'Playfair Display', Georgia, serif; color: #ffd98a; }
+.fin-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+.fin-ic { width: 34px; height: 26px; object-fit: contain; vertical-align: middle; }
+.fin-loc { margin-bottom: 12px; flex-wrap: wrap; }
+.fin-bar { height: 5px; border-radius: 4px; background: rgba(255, 255, 255, 0.08); margin-top: 4px; overflow: hidden; }
+.fin-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-2), #ffe39a); }
+.fin-bar.big { height: 12px; margin: 12px 0 6px; }
+.fin-bar i.low { background: linear-gradient(90deg, #ff4d64, #ff9f43); }
+td small.pos, td small.neg { font-size: 11px; }
+
+.modal-card.report { width: min(760px, calc(100% - 32px)); }
+.report .rp-to { font-family: Georgia, serif; font-style: italic; color: rgba(255, 240, 215, 0.85); margin: 0 0 14px; }
+.rp-groups { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 14px; margin: 0 0 14px; }
+.rp-g { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.rp-g i { width: 10px; height: 10px; border-radius: 3px; }
+.rp-g b { margin-left: auto; }
+.rp-it { display: flex; gap: 10px; align-items: center; }
+.rp-it img { width: 70px; height: 54px; object-fit: contain; }
+.rp-it div { display: flex; flex-direction: column; }
+.rp-mentor { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: rgba(245, 197, 107, 0.08); border: 1px solid rgba(245, 197, 107, 0.3); margin: 12px 0; }
+.rp-mentor span { font-size: 28px; }
+.rp-mentor p { margin: 0; font-size: 13.5px; line-height: 1.5; }
+
+/* --- cilji in dosežki --- */
+.modal-card.goals { width: min(980px, calc(100% - 32px)); }
+.gl-h { margin: 16px 0 8px; }
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
+.gl-it { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.035); border: 1px solid var(--line-2); }
+.gl-it.got { background: linear-gradient(90deg, rgba(245, 197, 107, 0.16), rgba(245, 197, 107, 0.03)); border-color: rgba(245, 197, 107, 0.5); }
+.gl-it.locked { opacity: 0.45; }
+.gl-ic { font-size: 22px; width: 30px; text-align: center; }
+.gl-it > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gl-it b { font-size: 13px; }
+.gl-it small { font-size: 11px; color: var(--muted); }
+.gl-it em { font-style: normal; font-size: 11px; color: var(--gold); }
+.gl-rw { font-size: 11px; font-weight: 800; color: #ffd98a; white-space: nowrap; }
+
+/* --- voden začetek --- */
+#quest {
+  position: absolute; left: 104px; top: 92px; z-index: 15; width: 300px; border-radius: 16px; overflow: hidden;
+  background: linear-gradient(180deg, rgba(36, 20, 34, 0.96), rgba(16, 10, 20, 0.96)); border: 1px solid rgba(245, 197, 107, 0.45);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+#quest.hidden { display: none; }
+.q-head { display: flex; align-items: center; gap: 8px; padding: 9px 12px; cursor: pointer; background: rgba(245, 197, 107, 0.1); font-weight: 800; font-size: 13px; color: #ffd98a; }
+.q-head b { margin-left: auto; color: var(--text); }
+.q-list { list-style: none; margin: 0; padding: 8px 10px 4px; display: flex; flex-direction: column; gap: 6px; }
+.q-list li { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; opacity: 0.55; }
+.q-list li.cur { opacity: 1; } .q-list li.done { opacity: 0.75; }
+.q-list li > span { flex: none; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 800; background: rgba(255, 255, 255, 0.08); }
+.q-list li.done > span { background: #2ecc71; color: #062; }
+.q-list li.cur > span { background: var(--gold); color: #1a1206; }
+.q-list li div { display: flex; flex-direction: column; gap: 2px; }
+.q-list small { color: var(--muted); font-size: 11.5px; line-height: 1.35; }
+.q-list em { font-style: normal; font-size: 11px; color: var(--gold); }
+.q-foot { padding: 4px 10px 10px; display: flex; justify-content: flex-end; }
+.q-foot .btn { padding: 5px 10px; font-size: 11.5px; }
+body.m #quest { left: 56px; right: auto; top: calc(var(--hud-h) + 8px); width: min(290px, calc(100% - 120px)); }
+.fin-kpis a { color: var(--gold); }
+
+/* --- razveljavi, množične akcije, upravnik --- */
+#nav #navUndo { font-size: 17px; margin-left: 6px; }
+#nav #navUndo:disabled { opacity: 0.35; }
+body.m #nav #navUndo { margin: 5px 0 0; }
+body.m #nav .nav-ovl { flex-direction: column; }
+.modal-card.replace { width: min(880px, calc(100% - 32px)); }
+.rep-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.rep-it { display: flex; flex-direction: column; gap: 3px; padding: 8px; border-radius: 14px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-2); color: var(--text); cursor: pointer; text-align: left; }
+.rep-it:hover:not(:disabled) { border-color: rgba(245, 197, 107, 0.7); }
+.rep-it:disabled { opacity: 0.4; cursor: not-allowed; }
+.rep-it img { width: 100%; height: 90px; object-fit: contain; }
+.rep-it b { font-size: 13px; } .rep-it small { font-size: 11px; color: var(--muted); } .rep-it span { font-size: 11.5px; color: #ffd98a; font-weight: 700; }
+.modal-card.manager { width: min(720px, calc(100% - 32px)); }

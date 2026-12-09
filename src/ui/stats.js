@@ -62,7 +62,7 @@
       '<button class="btn" data-action="loan" data-v="50000">Vzemi $50.000</button>' +
       '<button class="btn ghost" data-action="repay" data-v="10000"' + (s.debt <= 0 ? ' disabled' : '') + '>Odplačaj $10.000</button>' +
       '<button class="btn ghost" data-action="repay" data-v="all"' + (s.debt <= 0 ? ' disabled' : '') + '>Odplačaj vse</button></div>' +
-      '<p class="note">Če blagajna ob velikem dobitku pade pod nič, banka samodejno odobri posojilo v sili. Ko je limit izčrpan, osebje stavka; po ' + CFG.BANKRUPT_HOURS + ' urah v minusu sledi bankrot.</p>';
+      '<p class="note">Če blagajna ob velikem dobitku pade pod nič, banka samodejno odobri posojilo v sili (do 2× kreditnega limita). Ko je tudi to izčrpano, osebje stavka; po ' + CFG.BANKRUPT_HOURS + ' urah v minusu sledi bankrot.</p>';
   }
 
   function probBox(s) {
@@ -201,6 +201,8 @@
       '<div class="btns" style="margin-top:12px"><button class="btn ghost" data-action="stats">📊 Statistika</button><button class="btn ghost" data-action="calendar">📅 Koledar</button><button class="btn ghost" data-action="logFull">📜 Dnevnik dogodkov</button></div></div>' +
       '</div>';
   }
+  UI._walletHtml = walletHtml;
+  UI._riskBox = riskBox;
   UI.openWallet = function () {
     UI.modal(walletHtml(CT.Game.state), 'wallet');
     UI.drawWalletChart();

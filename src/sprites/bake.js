@@ -299,7 +299,8 @@
     else if (!B.exact && now - B._t > 400) B.exact = Math.min(2.5, sc);
   };
   // čas se šteje samo za peko (ne za risanje naprav pred njo), sicer naprave na koncu vrstnega reda stradajo
-  B.startEntities = function () { B.msLeft = B.slow ? 30 : 6; };
+  // v5.3: pri počasnih sličicah največ ~20 ms peke (prej 30), da obrat kamere ne ustvari dolgih sličic
+  B.startEntities = function () { B.msLeft = B.slow ? (TOUCH ? 12 : 20) : (TOUCH ? 5 : 6); };
   B.msLeft = Infinity;
   function get(key) {
     const e = B.cache.get(key);
@@ -358,6 +359,33 @@
       try { S.drawItemRaw(ctx, it, v); } finally { S.drawMode = 'all'; S._real = null; S._onSeg = null; }
       for (let j = k + 1; j <= e.D; j++) put(j); // varovalka: manj klicev kot ob peki
     }
+    return true;
+  };
+
+  /* v5.3.1: splošna peka poljubne risbe (npr. ploščadi nadgradenj pod napravami).
+   * bbox = [x0, y0, x1, y1] v enotah sveta relativno na (X, Y). Vrne false, če ni pečeno (riši po starem). */
+  B.pickScale = function (sc) { return B.exact || tierScale(tierFor(sc)); };
+  B.ext = function (ctx, key, bbox, X, Y, draw) {
+    if (!B.on || ctx !== S.viewCtx || !S.viewScale || S._baking) return false;
+    const sc = B.pickScale(S.viewScale);
+    const k = key + '|' + sc.toFixed(4);
+    let e = get(k);
+    if (!e) {
+      if (B.bad.has(k) || B.left <= 0 || B.msLeft <= 0) return false;
+      const t0 = performance.now();
+      const x0 = Math.floor(bbox[0] * sc) / sc, y0 = Math.floor(bbox[1] * sc) / sc;
+      const W = Math.max(1, Math.ceil((bbox[2] - x0) * sc)), H = Math.max(1, Math.ceil((bbox[3] - y0) * sc));
+      if (W > 2048 || H > 2048) { B.bad.add(k); return false; }
+      const cv = newSurface(W, H);
+      const c = cv.getContext('2d');
+      c.setTransform(sc, 0, 0, sc, -x0 * sc, -y0 * sc);
+      S._baking = true;
+      try { draw(c); } catch (err) { B.bad.add(k); return false; } finally { S._baking = false; }
+      e = { cv: freeze2(cv), sc, ox: x0, oy: y0, ww: W / sc, wh: H / sc, bytes: W * H * 4 };
+      store(k, e);
+      B.left--; B.msLeft -= performance.now() - t0; B.made++;
+    }
+    blit(ctx, e, X + e.ox, Y + e.oy);
     return true;
   };
 

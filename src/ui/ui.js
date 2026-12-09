@@ -50,6 +50,7 @@
       }
     };
     let touchTap = null;
+    let ghostGuard = null;
     document.addEventListener('pointerdown', (e) => {
       const el = e.target.closest('[data-action]');
       if (!el || el.disabled) return;
@@ -70,8 +71,21 @@
       if (!touchTap || e.pointerId !== touchTap.id) return;
       const t = touchTap;
       touchTap = null;
+      ghostGuard = { el: t.el, x: e.clientX, y: e.clientY, at: performance.now() };
       fire(t.el, t.data);
     });
+    // v5.4.2: brskalnik po dvigu prsta pošlje še »klik« na isto mesto. Če je dejanje medtem
+    // spremenilo zaslon (npr. ✕ pri postavljanju znova odpre meni naprav), bi ta klik zadel
+    // kartico pod prstom in takoj začel novo postavljanje. Tak zapoznel klik zavržemo.
+    document.addEventListener('click', (e) => {
+      const g = ghostGuard;
+      if (!g) return;
+      ghostGuard = null;
+      if (performance.now() - g.at > 700 || Math.hypot(e.clientX - g.x, e.clientY - g.y) > 30) return;
+      if (g.el.isConnected && g.el.contains(e.target)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
     document.addEventListener('pointercancel', () => { touchTap = null; });
     // brskalnik ob pomiku prsta sproži pointercancel/scroll: dejanje se ne izvede
     document.addEventListener('scroll', () => { touchTap = null; }, true);

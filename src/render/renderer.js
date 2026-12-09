@@ -291,44 +291,48 @@
       S.poly(ctx, [P(E.x + 0.1, E.y + k), P(E.x + 0.9, E.y + k), P(E.x + 0.9, E.y + k + 1), P(E.x + 0.1, E.y + k + 1)], '#7a0f1f', '#d4af37', 0.7);
     }
 
+    // v5.3: teksture tal — polja iste teksture v eni poti (tepih, marmor, parket …)
+    const groups = {};
+    const arenaT = [];
+    const own = [];
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
       if (!tvis(x, y)) continue;
       const z = Grid.zoneAt(x, y, f);
       const owned = Grid.owned(s, x, y, f);
       const pts = [P(x, y), P(x + 1, y), P(x + 1, y + 1), P(x, y + 1)];
-      const tile = owned && CT.Tiles ? CT.Tiles.at(s, f, x, y) : null;
-      if (tile) {
-        CT.Tiles.draw(ctx, tile, x, y, pts);
-      } else if (owned) {
-        const pal = KIND_FLOOR[z.kind];
-        S.poly(ctx, pts, (x + y) % 2 ? pal[0] : pal[1], 'rgba(255,255,255,0.035)', 0.6);
-        if (z.kind === 'arena') {
-          // kinodvorana: stopničaste vrste z LED lučkami ob prehodih
-          if (y % 2 === 0) {
-            ctx.strokeStyle = 'rgba(120,170,255,0.18)'; ctx.lineWidth = 1.2;
-            line(ctx, P(x, y), P(x + 1, y));
-          }
-          if (x % 4 === 0) {
-            const c = P(x + 0.08, y + 0.5);
-            ctx.fillStyle = 'rgba(80,160,255,0.75)';
-            ctx.beginPath(); ctx.ellipse(c[0], c[1], 1.4, 0.8, 0, 0, Math.PI * 2); ctx.fill();
-          }
-        } else if (z.kind === 'wellness') {
-          ctx.strokeStyle = 'rgba(0,0,0,0.18)';
-          ctx.lineWidth = 0.6;
-          for (let k = 1; k < 4; k++) { const a = P(x + k / 4, y), b = P(x + k / 4, y + 1); line(ctx, a, b); }
-        } else if (x % 2 === 0 && y % 2 === 0) {
-          const c = P(x + 0.5, y + 0.5);
-          ctx.globalAlpha = 0.22;
-          S.poly(ctx, [[c[0], c[1] - 5], [c[0] + 10, c[1]], [c[0], c[1] + 5], [c[0] - 10, c[1]]], null, pal[2], 1);
-          ctx.globalAlpha = 1;
-        }
+      if (owned) {
+        own.push([x, y]);
+        const tile = CT.Tiles ? CT.Tiles.at(s, f, x, y) : null;
+        const key = tile ? 't:' + tile : 'k:' + z.kind;
+        if (CT.Tex && CT.Tex.has(key)) (groups[key] || (groups[key] = [])).push([x, y]);
+        else if (tile) CT.Tiles.draw(ctx, tile, x, y, pts);
+        else { const pal = KIND_FLOOR[z.kind]; S.poly(ctx, pts, (x + y) % 2 ? pal[0] : pal[1], 'rgba(255,255,255,0.035)', 0.6); }
+        if (!tile && z.kind === 'arena') arenaT.push([x, y]);
       } else if (z) {
         S.poly(ctx, pts, (x + y) % 2 ? '#10131c' : '#0e1119', 'rgba(255,255,255,0.03)', 0.5);
         const a = P(x, y + 1), b = P(x + 1, y);
         ctx.strokeStyle = 'rgba(255,255,255,0.025)';
         ctx.lineWidth = 1;
         ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke();
+      }
+    }
+    for (const key in groups) CT.Tex.fillTiles(ctx, key, groups[key]);
+    // komaj vidna mreža polj (pomaga pri postavljanju, ne kvari tepiha)
+    if (own.length) {
+      ctx.beginPath();
+      for (const t of own) { const a = P(t[0], t[1]), b = P(t[0] + 1, t[1]), d = P(t[0], t[1] + 1); ctx.moveTo(d[0], d[1]); ctx.lineTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); }
+      ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.lineWidth = 0.6; ctx.stroke();
+    }
+    for (const [x, y] of arenaT) {
+      // kinodvorana: stopničaste vrste z LED lučkami ob prehodih
+      if (y % 2 === 0) {
+        ctx.strokeStyle = 'rgba(120,170,255,0.18)'; ctx.lineWidth = 1.2;
+        line(ctx, P(x, y), P(x + 1, y));
+      }
+      if (x % 4 === 0) {
+        const c = P(x + 0.08, y + 0.5);
+        ctx.fillStyle = 'rgba(80,160,255,0.75)';
+        ctx.beginPath(); ctx.ellipse(c[0], c[1], 1.4, 0.8, 0, 0, Math.PI * 2); ctx.fill();
       }
     }
 
@@ -339,6 +343,9 @@
       S.poly(ctx, [P(z.x, z.y), P(z.x + z.w, z.y), P(z.x + z.w, z.y + z.h), P(z.x, z.y + z.h)], null,
         own ? 'rgba(212,175,55,0.22)' : 'rgba(255,255,255,0.08)', own ? 1.2 : 0.8);
     });
+
+    // v5.3: imena con na tleh (kot vtkan napis v tepih, ob sprednjem robu cone)
+    if (s.settings && s.settings.zoneLabels !== false) zoneLabels(ctx, s, f, rect);
 
     // zadnje stene (S in Z rob zakupljenega prostora)
     const arena = CFG.FLOORS[f].theme === 'arena';
@@ -354,6 +361,16 @@
       return Grid.owned(s, x + o[0], y + o[1], f);
     };
     const vtile = (x, y) => { const c = S.rotXY(x + 0.5, y + 0.5); return [c[0] - 0.5, c[1] - 0.5]; };
+    // v5.3: senca ob vznožju sten in topli krogi svetlobe stenskih svetilk na tleh
+    if (!roof) {
+      for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+        if (!Grid.owned(s, x, y, f) || !tvis(x, y)) continue;
+        const [vx, vy] = vtile(x, y);
+        const bn = !open(x, y, worldDir('N')), bw = !open(x, y, worldDir('W'));
+        if (bn) floorShade(ctx, Pv(vx, vy), Pv(vx + 1, vy), Pv(vx + 1, vy + 0.45), Pv(vx, vy + 0.45), !arena && vx % 2 === 0 ? Pv(vx + 0.5, vy + 0.32) : null);
+        if (bw) floorShade(ctx, Pv(vx, vy), Pv(vx, vy + 1), Pv(vx + 0.45, vy + 1), Pv(vx + 0.45, vy), !arena && vy % 2 === 0 ? Pv(vx + 0.32, vy + 0.5) : null);
+      }
+    }
     for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
       if (!Grid.owned(s, x, y, f) || !tvis(x, y)) continue;
       const z = Grid.zoneAt(x, y, f);
@@ -395,7 +412,40 @@
   }
 
   function floorVer(s, f) {
-    return (s.loc || 'base') + ':' + f + ':' + S.rot + ':' + s._gridVer + ':' + s.zones.length + ':' + (s._tileVer || 0);
+    return (s.loc || 'base') + ':' + f + ':' + S.rot + ':' + s._gridVer + ':' + s.zones.length + ':' + (s._tileVer || 0) + ':' + (s.settings && s.settings.zoneLabels === false ? 0 : 1);
+  }
+
+  /** Napis cone na tleh: besedilo leži v ravnini tal vzdolž sprednjega roba (v pogledu). */
+  function zoneLabels(ctx, s, f, rect) {
+    CFG.ZONES.forEach((zn) => {
+      if ((zn.floor || 0) !== f || s.zones.indexOf(zn.id) < 0 || zn.w < 3 || zn.h < 2) return;
+      const v = S.vrect({ x: zn.x, y: zn.y, w: zn.w, h: zn.h });
+      // v pogledu: daljša stranica določi smer napisa (vzdolž vx ali vy)
+      const alongX = v.w >= v.h;
+      const len = alongX ? v.w : v.h;
+      const o = alongX ? S.Pv(v.x + 0.5, v.y + v.h - 0.25, 0) : S.Pv(v.x + v.w - 0.25, v.y + v.h - 0.5, 0);
+      if (rect) {
+        const e = alongX ? S.Pv(v.x + v.w, v.y + v.h, 0) : S.Pv(v.x + v.w, v.y, 0);
+        if (Math.max(o[0], e[0]) < rect.l - 40 || Math.min(o[0], e[0]) > rect.r + 40 || Math.max(o[1], e[1]) < rect.t - 40 || Math.min(o[1], e[1]) > rect.b + 40) return;
+      }
+      const name = String(CT.I18n.t(zn.name)).toUpperCase();
+      ctx.save();
+      // os x napisa = smer vzdolž roba, os y = proti gledalcu (v ravnini tal)
+      if (alongX) ctx.transform(HW, HH, -HW, HH, o[0], o[1]);
+      else ctx.transform(HW, -HH, HW, HH, o[0], o[1]);
+      ctx.scale(1 / 40, 1 / 40);
+      ctx.font = '700 20px "Playfair Display", Georgia, serif';
+      const w = ctx.measureText(name).width;
+      const maxW = (len - 1) * 40;
+      if (w > maxW) { const k = maxW / w; ctx.scale(k, k); }
+      ctx.textBaseline = 'alphabetic';
+      ctx.textAlign = 'left';
+      ctx.fillStyle = 'rgba(0,0,0,0.35)';
+      ctx.fillText(name, 1.2, 1.2);
+      ctx.fillStyle = 'rgba(245,197,107,0.34)';
+      ctx.fillText(name, 0, 0);
+      ctx.restore();
+    });
   }
 
   function glassRail(ctx, a, b) {
@@ -438,26 +488,78 @@
     }
   }
 
+  /** Senca ob steni (pas od roba proti notranjosti) in topel krog svetilke. */
+  function floorShade(ctx, a, b, c, d, lamp) {
+    const m0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], m1 = [(c[0] + d[0]) / 2, (c[1] + d[1]) / 2];
+    const g = ctx.createLinearGradient(m0[0], m0[1], m1[0], m1[1]);
+    g.addColorStop(0, 'rgba(0,0,0,0.42)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+    S.poly(ctx, [a, b, c, d], g, null);
+    if (lamp) {
+      const gr = ctx.createRadialGradient(lamp[0], lamp[1], 0, lamp[0], lamp[1], 30);
+      gr.addColorStop(0, 'rgba(255,205,130,0.20)'); gr.addColorStop(1, 'rgba(255,205,130,0)');
+      ctx.save();
+      ctx.translate(lamp[0], lamp[1]); ctx.scale(1, 0.5); ctx.translate(-lamp[0], -lamp[1]);
+      ctx.fillStyle = gr;
+      ctx.beginPath(); ctx.arc(lamp[0], lamp[1], 30, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /** v5.3: stena z lesenim opažem, letvami, tapeto, zlatim vencem in stenskimi svetilkami. */
   function wall(ctx, a, b, h, c1, c2, neon, idx) {
+    const at = (t, z) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - z];
     const g = ctx.createLinearGradient(0, a[1] - h, 0, a[1]);
     g.addColorStop(0, c2);
     g.addColorStop(1, c1);
     S.poly(ctx, [a, b, [b[0], b[1] - h], [a[0], a[1] - h]], g, 'rgba(0,0,0,0.3)', 0.6);
-    ctx.strokeStyle = '#b8932f';
+    // tapeta: tanke navpične proge
+    ctx.strokeStyle = 'rgba(255,255,255,0.035)'; ctx.lineWidth = 0.8;
+    ctx.beginPath();
+    for (let k = 1; k < 8; k++) { const p = at(k / 8, h * 0.4), q = at(k / 8, h * 0.9); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
+    ctx.stroke();
+    // spodnji opaž s polji
+    const wz = h * 0.36;
+    const wg = ctx.createLinearGradient(0, a[1] - wz, 0, a[1]);
+    wg.addColorStop(0, '#2a1d14'); wg.addColorStop(1, '#140d08');
+    S.poly(ctx, [a, b, at(1, wz), at(0, wz)], wg, null);
+    ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 0.7;
+    for (let k = 0; k < 2; k++) {
+      const t0 = k / 2 + 0.06, t1 = (k + 1) / 2 - 0.06;
+      S.poly(ctx, [at(t0, 3), at(t1, 3), at(t1, wz - 3), at(t0, wz - 3)], 'rgba(255,255,255,0.03)', 'rgba(0,0,0,0.45)', 0.7);
+      ctx.strokeStyle = 'rgba(255,220,170,0.12)';
+      ctx.beginPath(); const p = at(t0, wz - 3), q = at(t1, wz - 3); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); ctx.stroke();
+    }
+    // letev (dado) in venec
+    ctx.strokeStyle = '#b8932f'; ctx.lineWidth = 1.3;
+    line(ctx, at(0, wz), at(1, wz));
+    S.poly(ctx, [at(0, h), at(1, h), at(1, h - 4), at(0, h - 4)], 'rgba(0,0,0,0.35)', null);
+    ctx.strokeStyle = '#d4af37';
     ctx.lineWidth = 1.6;
     line(ctx, [a[0], a[1] - h], [b[0], b[1] - h]);
+    ctx.strokeStyle = 'rgba(255,240,200,0.5)'; ctx.lineWidth = 0.6;
+    line(ctx, at(0, h - 4), at(1, h - 4));
+    // neonski trak
     ctx.strokeStyle = neon;
-    ctx.globalAlpha = 0.55;
+    ctx.globalAlpha = 0.5;
     ctx.lineWidth = 1.2;
-    line(ctx, [a[0], a[1] - h * 0.62], [b[0], b[1] - h * 0.62]);
+    line(ctx, at(0, h * 0.7), at(1, h * 0.7));
     ctx.globalAlpha = 1;
     if (idx % 2 === 0) {
-      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2 - h * 0.78;
-      const gr = ctx.createRadialGradient(mx, my, 0, mx, my, 16);
-      gr.addColorStop(0, 'rgba(255,220,150,0.55)');
-      gr.addColorStop(1, 'rgba(255,220,150,0)');
+      // stenska svetilka: medeninast nosilec, senčnik in topel sij navzgor in navzdol
+      const m = at(0.5, h * 0.6);
+      const gr = ctx.createRadialGradient(m[0], m[1], 0, m[0], m[1], 22);
+      gr.addColorStop(0, 'rgba(255,215,150,0.5)');
+      gr.addColorStop(1, 'rgba(255,215,150,0)');
       ctx.fillStyle = gr;
-      ctx.beginPath(); ctx.arc(mx, my, 16, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(m[0], m[1], 22, 0, Math.PI * 2); ctx.fill();
+      const cone = ctx.createLinearGradient(0, m[1], 0, m[1] - 16);
+      cone.addColorStop(0, 'rgba(255,220,160,0.28)'); cone.addColorStop(1, 'rgba(255,220,160,0)');
+      ctx.fillStyle = cone;
+      ctx.beginPath(); ctx.moveTo(m[0] - 2.5, m[1] - 2); ctx.lineTo(m[0] - 9, m[1] - 16); ctx.lineTo(m[0] + 9, m[1] - 16); ctx.lineTo(m[0] + 2.5, m[1] - 2); ctx.fill();
+      ctx.fillStyle = '#c9a24a';
+      ctx.fillRect(m[0] - 0.8, m[1], 1.6, 5);
+      ctx.beginPath(); ctx.moveTo(m[0] - 3.2, m[1] + 1); ctx.lineTo(m[0] + 3.2, m[1] + 1); ctx.lineTo(m[0] + 2.2, m[1] - 3.5); ctx.lineTo(m[0] - 2.2, m[1] - 3.5); ctx.closePath();
+      ctx.fillStyle = '#ffe2a8'; ctx.fill();
     }
   }
 
@@ -573,7 +675,10 @@
       }
       const ci = (i0 + i1) / 2, cj = (j0 + j1) / 2;
       need.sort((p, q) => (Math.abs(p[0] - ci) + Math.abs(p[1] - cj)) - (Math.abs(q[0] - ci) + Math.abs(q[1] - cj)));
-      for (const n of need) { if (built >= 2) break; fc.chunks[n[2]] = makeChunk(fc, n[0], n[1]); built++; }
+      // v5.3: časovni proračun — druga ploščica le, če je prva zgrajena hitro (bogatejša tla so dražja za izris)
+      const tc0 = performance.now();
+      for (const n of need) { if (built >= 2 || (built >= 1 && performance.now() - tc0 > 9)) break; fc.chunks[n[2]] = makeChunk(fc, n[0], n[1]); built++; }
+      R.chunkMs = built ? (performance.now() - tc0) / built : R.chunkMs;
       for (const k of keep) {
         const ch = fc.chunks[k];
         if (ch) ctx.drawImage(ch.cv, ch.left, ch.top, ch.w, ch.h);
@@ -656,6 +761,9 @@
       S.upBusy = nUp > 40 || R.quality === 'std';
     }
 
+    // v5.3: prikaz na zemljevidu (gneča, zadovoljstvo, dobiček) — barvna polja pod napravami
+    if (CT.Overlay && CT.Overlay.mode) CT.Overlay.drawUnder(ctx, s, VF, dt, itVis);
+
     // entitete (globinsko razvrščene)
     const gmap = new Map();
     for (const g of s.guests) gmap.set(g.id, g);
@@ -703,6 +811,7 @@
 
     if (VF === 0) drawEntrance(ctx);
     if (Grid.liftOn(s, VF)) drawElevator(ctx, s, VF);
+    if (CT.Overlay && CT.Overlay.mode) CT.Overlay.drawOver(ctx, s, VF, itVis, R);
 
     // predogled naprave
     if (gh) {
@@ -964,6 +1073,22 @@
     }
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, R.w, R.h);
+    if (day <= 0.3) {
+      // v5.3: zvezde in luna nad strešno teraso
+      for (let i = 0; i < 70; i++) {
+        const x = ((i * 211) % 997) / 997 * R.w, y = ((i * 89) % 541) / 541 * R.h * 0.5;
+        ctx.globalAlpha = 0.35 + 0.45 * Math.abs(Math.sin(R.time * 0.7 + i));
+        ctx.fillStyle = i % 9 === 0 ? '#ffe9b0' : '#ffffff';
+        ctx.fillRect(x, y, i % 7 === 0 ? 2 : 1.2, i % 7 === 0 ? 2 : 1.2);
+      }
+      ctx.globalAlpha = 1;
+      const mx = R.w * 0.82, my = R.h * 0.14;
+      ctx.drawImage(blob('#fff2c8'), mx - 60, my - 60, 120, 120);
+      ctx.fillStyle = '#fff6dc';
+      ctx.beginPath(); ctx.arc(mx, my, 14, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = 'rgba(200,190,160,0.35)';
+      ctx.beginPath(); ctx.arc(mx - 4, my - 3, 3, 0, Math.PI * 2); ctx.arc(mx + 5, my + 4, 2.2, 0, Math.PI * 2); ctx.fill();
+    }
     // obzorje z mestom in odsevi
     const hz = R.h * 0.555;
     ctx.fillStyle = day > 0.3 ? 'rgba(40,70,100,0.6)' : 'rgba(10,12,30,0.9)';
@@ -1124,7 +1249,8 @@
     if (R.iconCache[type]) return R.iconCache[type];
     const rot = S.rot;
     S.rot = 0;
-    try { return makeIcon(type); } finally { S.rot = rot; }
+    S._rich = true;
+    try { return makeIcon(type); } finally { S.rot = rot; S._rich = false; }
   };
   function makeIcon(type) {
     const def = CFG.ITEMS[type];
@@ -1139,10 +1265,16 @@
     ctx.setTransform(scale, 0, 0, scale, 84 - c[0] * scale, 70 - c[1] * scale);
     S.poly(ctx, [P(0, 0), P(w, 0), P(w, h), P(0, h)], 'rgba(255,255,255,0.06)', 'rgba(255,255,255,0.12)', 1);
     const it = { uid: 3, type, x: 0, y: 0, rot: 0, level: 1, pool: def.jackpot ? def.jackpot.seed : 0, seats: [] };
-    S.drawItem(ctx, it, {
-      icon: true, level: 1, t: 1.2, active: true, occ: new Array(def.seats || 0).fill(true), dealer: 'ok', ok: true, busy: true, sleeping: false,
-      last: [6, 6, 6], pool: it.pool, anim: { a: 0.6, b: 2.2 },
-    });
+    // v5.3.2: ikona se nariše »kot pečena« — brez omejitve novih zaslonov na sličico,
+    // sicer so ob odprtju menija z veliko avtomati zasloni ostali črni (in tako shranjeni v predpomnilnik)
+    const bk = S._baking, dm = S.drawMode;
+    S._baking = true; S.drawMode = 'all';
+    try {
+      (S.drawItemRaw || S.drawItem)(ctx, it, {
+        icon: true, level: 1, t: 1.2, active: true, occ: new Array(def.seats || 0).fill(true), dealer: 'ok', ok: true, busy: true, sleeping: false,
+        last: [6, 6, 6], pool: it.pool, anim: { a: 0.6, b: 2.2 },
+      });
+    } finally { S._baking = bk; S.drawMode = dm; }
     R.iconCache[type] = cv.toDataURL();
     return R.iconCache[type];
   }

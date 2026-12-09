@@ -1,0 +1,113 @@
+/* ===================== v5.4.1 — pregleden meni naprav ===================== */
+
+/* glava menija (zavihki + iskalnik + razredi) ostane vidna med drsenjem */
+.build-head {
+  position: sticky; top: -10px; z-index: 5; margin: 0 -12px 8px; padding: 10px 12px 8px;
+  background: linear-gradient(180deg, rgba(28, 15, 27, 0.98) 80%, rgba(28, 15, 27, 0.0));
+  backdrop-filter: blur(6px);
+}
+body.m .build-head { top: -8px; margin: 0 -10px 6px; padding: 8px 10px 6px; }
+.build-head .tabs { margin-bottom: 8px; }
+.tabs button { border: 1px solid rgba(255, 220, 170, 0.12) !important; min-height: 36px; }
+.tabs button.on { border-color: rgba(255, 205, 120, 0.7) !important; }
+.tab-n { font-style: normal; font-size: 10px; font-weight: 800; opacity: 0.6; margin-left: 2px; padding: 1px 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); }
+.tabs button.on .tab-n { opacity: 1; background: rgba(255, 210, 140, 0.22); }
+
+/* iskalnik */
+.bsearch { position: relative; display: flex; align-items: center; margin-bottom: 8px; }
+.bsearch input {
+  flex: 1; width: 100%; height: 40px; padding: 0 40px 0 36px; border-radius: 12px; font: inherit; font-size: 13.5px; color: #ffeedd;
+  background: rgba(0, 0, 0, 0.35); border: 1.5px solid rgba(255, 215, 160, 0.22); outline: none; transition: border-color .15s, box-shadow .15s;
+}
+.bsearch input::placeholder { color: rgba(255, 230, 200, 0.42); }
+.bsearch input:focus { border-color: #ffc96b; box-shadow: 0 0 0 3px rgba(255, 190, 90, 0.18); }
+.bsearch input::-webkit-search-cancel-button { display: none; }
+.bs-ico { position: absolute; left: 11px; font-size: 14px; opacity: 0.7; pointer-events: none; }
+.bs-k { position: absolute; right: 10px; font: 700 11px/1 inherit; color: rgba(255, 230, 200, 0.55); border: 1px solid rgba(255, 230, 200, 0.25); border-radius: 6px; padding: 3px 7px; pointer-events: none; }
+body.m .bs-k { display: none; }
+.bs-x { position: absolute; right: 5px; width: 32px; height: 32px; border-radius: 9px; border: 0; cursor: pointer; background: rgba(255, 255, 255, 0.08); color: #ffd98f; font-size: 13px; }
+.bs-x:hover { background: rgba(255, 200, 120, 0.2); }
+.bs-res { font-size: 12px; color: var(--muted); margin: 2px 2px 6px; }
+.bs-res b { color: #ffd98f; }
+.sec-n { font-style: normal; font-size: 10px; opacity: 0.7; letter-spacing: 0; }
+
+/* razredi avtomatov */
+.tierbar { display: grid; grid-template-columns: 0.7fr repeat(4, 1fr); gap: 5px; }
+.tierbar button {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-height: 48px; padding: 5px 2px;
+  border-radius: 12px; cursor: pointer; font: inherit; color: var(--muted); background: rgba(0, 0, 0, 0.3);
+  border: 1.5px solid rgba(255, 220, 170, 0.14); transition: border-color .15s, background .15s, transform .1s;
+}
+.tierbar button:hover { color: #ffe7c2; border-color: rgba(255, 210, 150, 0.4); }
+.tierbar button:active { transform: scale(0.97); }
+.tierbar button b { font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+.tierbar button i { font-style: normal; font-size: 10px; opacity: 0.65; }
+.tierbar button .stars { font-size: 10px; letter-spacing: -1px; }
+.tierbar button.on { color: #fff3dc; background: linear-gradient(180deg, rgba(255, 201, 107, 0.26), rgba(255, 130, 60, 0.12)); border-color: rgba(255, 205, 120, 0.8); box-shadow: 0 0 14px rgba(255, 180, 80, 0.18); }
+.tierbar button.t2.on { border-color: #d39a6a; } .tierbar button.t3.on { border-color: #cfd8e6; }
+.tierbar button.t4.on { border-color: #ffd36b; } .tierbar button.t5.on { border-color: #c79bff; }
+
+/* zvezdice po razredih: bron · srebro · zlato · diamant */
+.stars { font-style: normal; letter-spacing: -0.5px; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.stars.s2 { color: #e0a36f; } .stars.s3 { color: #dfe7f3; } .stars.s4 { color: #ffd36b; }
+.stars.s5 { background: linear-gradient(90deg, #8fe3ff, #c79bff, #ff8fd8); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+.card-title .stars { font-size: 11px; margin-right: 1px; }
+
+.tier-sec { margin-bottom: 12px; }
+.tier-h {
+  display: grid; grid-template-columns: auto auto 1fr auto; align-items: baseline; gap: 4px 8px; margin: 6px 0 8px; padding: 8px 12px;
+  border-radius: 12px; background: rgba(0, 0, 0, 0.25); border: 1px solid rgba(255, 220, 170, 0.12); border-left: 4px solid var(--tc, #ffd36b);
+}
+.tier-h b { font-size: 14px; color: #fff0d8; }
+.tier-h small { font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tier-h em { font-style: normal; font-size: 11px; font-weight: 700; color: #ffd98f; white-space: nowrap; }
+body.m .tier-h { grid-template-columns: auto 1fr auto; }
+body.m .tier-h small { grid-column: 1 / -1; white-space: normal; }
+.tier-sec.t2 { --tc: #d39a6a; } .tier-sec.t3 { --tc: #cfd8e6; } .tier-sec.t4 { --tc: #ffd36b; } .tier-sec.t5 { --tc: #b48cff; }
+
+/* kartice: jasna obroba, pas razreda, cela kartica je klikljiva */
+#drawerBody .card[data-card] {
+  cursor: pointer; border: 1.5px solid rgba(255, 215, 165, 0.2); border-left-width: 4px; border-left-color: var(--tc, rgba(255, 215, 165, 0.32));
+  min-height: 78px; padding: 9px 12px 9px 9px;
+}
+#drawerBody .card.st2 { --tc: #d39a6a; } #drawerBody .card.st3 { --tc: #cfd8e6; }
+#drawerBody .card.st4 { --tc: #ffd36b; } #drawerBody .card.st5 { --tc: #b48cff; }
+#drawerBody .card[data-card]::before { display: none; }
+#drawerBody .card[data-card]:hover { border-color: rgba(255, 200, 120, 0.75); border-left-color: var(--tc, #ffc96b); }
+#drawerBody .card[data-card]:focus-within { border-color: rgba(255, 200, 120, 0.75); }
+#drawerBody .card.active { border-color: #ffd98f !important; box-shadow: 0 0 0 2px rgba(255, 217, 143, 0.5) inset, 0 0 22px rgba(255, 196, 90, 0.25); }
+#drawerBody .card.locked { cursor: not-allowed; border-style: dashed; border-left-style: solid; }
+#drawerBody .card.needzone { border-color: rgba(120, 200, 255, 0.35); }
+#drawerBody .card .cta { min-height: 36px; min-width: 88px; padding: 8px 14px; font-size: 12.5px; }
+body.m #drawerBody .card .cta { min-height: 40px; min-width: 92px; }
+#drawerBody .card img { border: 1px solid rgba(255, 230, 190, 0.14); }
+
+/* okna in plošče: izrazitejši rob */
+#drawer, #inspector { border: 1.5px solid rgba(255, 210, 150, 0.28) !important; }
+.modal-card { border: 1.5px solid rgba(255, 210, 150, 0.32) !important; }
+#drawerBody .row { border: 1px solid rgba(255, 215, 165, 0.16); }
+
+/* širši meni na velikih zaslonih: kartice dihajo, manj prelomov */
+@media (min-width: 1200px) and (min-height: 700px) {
+  body:not(.m) #drawer { width: 430px; }
+  body:not(.m).drawer-open #nav { left: 536px !important; }
+}
+/* glava menija je lepljiva samo na dovolj visokih zaslonih (na telefonu ne jemlje prostora) */
+@media (max-height: 760px) { .build-head { position: static; background: none; backdrop-filter: none; } }
+body.m .build-head { position: static; background: none; backdrop-filter: none; }
+
+/* kompaktnejša kartica: naslov v eni vrstici, zvezdice ob oznaki */
+#drawerBody .card[data-card] { grid-template-columns: 68px 1fr auto; gap: 10px; }
+#drawerBody .card[data-card] img { width: 68px; height: 56px; }
+#drawerBody .card[data-card] .card-title { gap: 4px 6px; line-height: 1.2; }
+#drawerBody .card[data-card] .card-meta { font-size: 11px; line-height: 1.32; }
+
+/* telefon: zavihki v eni drsni vrstici, krajša glava, več prostora za kartice */
+body.m .build-head .tabs { display: flex !important; overflow-x: auto; gap: 6px; scrollbar-width: none; padding: 5px; }
+body.m .build-head .tabs::-webkit-scrollbar { display: none; }
+body.m .build-head .tabs button { flex: none; padding: 8px 12px; min-height: 40px; }
+body.m .tierbar button { min-height: 44px; }
+body.m .build-note { display: none; }
+body.m .tier-h { grid-template-columns: auto auto 1fr; }
+body.m .tier-h small { grid-column: 1 / -1; order: 3; white-space: normal; }
+body.m .tier-h em { order: 2; justify-self: end; }

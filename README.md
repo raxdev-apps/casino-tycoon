@@ -1,4 +1,4 @@
-# Casino Tycoon · v5.4.1 (beta)
+# Casino Tycoon · v5.4.2 (beta)
 
 Zgradi svoj igralniški imperij – od male igralnice do Las Vegas resorta.
 Build your casino empire – from a small gaming room to a Las Vegas resort.

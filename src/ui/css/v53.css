@@ -1,0 +1,90 @@
+/* ===== v5.3: prikazi na zemljevidu, koledar, fotografija in album, enotni okvirji ===== */
+.nav-ovl { display: flex; align-items: center; padding-left: 8px; border-left: 1px solid var(--line-2); }
+#nav #navOvl { font-size: 16px; }
+#nav #navOvl.on { background: linear-gradient(180deg, var(--gold), var(--gold-2)); border-color: #ffe2a4; }
+body.m #nav .nav-ovl { padding: 5px 0 0; border-left: 0; border-top: 1px solid var(--line-2); }
+
+#ovlLegend {
+  position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 16;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 8px 10px 9px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(36, 20, 34, 0.96), rgba(16, 10, 20, 0.96)); border: 1px solid rgba(255, 201, 107, 0.3);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); max-width: calc(100% - 24px);
+}
+body.ovl-on #betaTag { display: none; }
+.ovl-modes { display: flex; gap: 4px; flex-wrap: wrap; justify-content: center; }
+.ovl-modes button {
+  display: flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 10px; border: 1px solid var(--line-2);
+  background: rgba(255, 255, 255, 0.04); color: var(--text); font-size: 13px; cursor: pointer;
+}
+.ovl-modes button small { font-size: 11px; font-weight: 700; }
+.ovl-modes button.on { background: linear-gradient(180deg, var(--gold), var(--gold-2)); color: #1a1206; border-color: #ffe2a4; }
+.ovl-modes button.x { padding: 5px 9px; }
+.ovl-scale { display: flex; align-items: center; gap: 8px; font-size: 10.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.8px; }
+.ovl-scale i { display: block; width: 160px; height: 8px; border-radius: 6px; }
+.ovl-key.r { color: #ff5a68; } .ovl-key.a { color: #ffbe46; }
+.ovl-sum { font-size: 11.5px; color: rgba(255, 240, 215, 0.85); text-align: center; }
+body.m #ovlLegend { top: calc(var(--hud-h) + 6px); bottom: auto; padding: 6px 8px; }
+body.m .ovl-modes button small { display: none; }
+body.m .ovl-scale i { width: 110px; }
+
+/* --- koledar --- */
+.cal-mk { display: flex; gap: 2px; flex-wrap: wrap; margin: 2px 0; }
+.cal-mk i { font-style: normal; font-size: 12px; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6)); }
+.cal-cell.future { opacity: 0.62; background: rgba(255, 255, 255, 0.02); border-style: dashed; }
+.cal-cell.eom { box-shadow: inset 0 0 0 1px rgba(245, 197, 107, 0.45); }
+.cal-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: 11px; color: var(--muted); }
+.cal-legend i { font-style: normal; margin-right: 3px; }
+.cal-legend i.sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; vertical-align: -1px; }
+.cal-legend i.sw.pos { background: rgba(46, 204, 113, 0.7); } .cal-legend i.sw.neg { background: rgba(255, 77, 100, 0.7); }
+.cal-eom { margin-bottom: 12px; }
+.cal-eom b { font-size: 15px; }
+
+/* --- fotografija in album --- */
+.modal-card.photo { width: min(1020px, calc(100% - 32px)); }
+.photo-wrap { display: flex; justify-content: center; }
+.photo-cv { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6); }
+.modal-card.album-modal { width: min(1020px, calc(100% - 32px)); }
+.album { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.album-it {
+  display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 14px; cursor: pointer; text-align: left;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 201, 107, 0.2); color: var(--text);
+}
+.album-it:hover { border-color: rgba(255, 201, 107, 0.6); transform: translateY(-1px); }
+.album-it img { width: 100%; border-radius: 9px; display: block; }
+.album-it b { font-size: 14px; color: #ffd98a; padding: 0 4px; }
+.album-it small { font-size: 11px; color: var(--muted); padding: 0 4px 2px; }
+
+/* --- enotni okvirji oken: zlati vogalni okraski --- */
+.modal-card {
+  background:
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) left 10px top 10px / 22px 2px no-repeat,
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) left 10px top 10px / 2px 22px no-repeat,
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) right 10px top 10px / 22px 2px no-repeat,
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) right 10px top 10px / 2px 22px no-repeat,
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) left 10px bottom 10px / 22px 2px no-repeat,
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) left 10px bottom 10px / 2px 22px no-repeat,
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) right 10px bottom 10px / 22px 2px no-repeat,
+    linear-gradient(rgba(255, 201, 107, 0.5), rgba(255, 201, 107, 0.5)) right 10px bottom 10px / 2px 22px no-repeat,
+    linear-gradient(180deg, rgba(36, 20, 34, 0.98) 0%, rgba(16, 10, 20, 0.985) 100%);
+}
+body.m .modal-card { background: linear-gradient(180deg, rgba(36, 20, 34, 0.98) 0%, rgba(16, 10, 20, 0.985) 100%); }
+.modal-head::before {
+  content: ''; position: absolute; left: 26px; right: 26px; bottom: -1px; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 201, 107, 0.6), transparent);
+}
+.panel-head { border-bottom: 1px solid rgba(255, 201, 107, 0.16); }
+#drawer, #inspector { border: 1px solid rgba(255, 201, 107, 0.22) !important; box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 230, 200, 0.08) inset; }
+
+/* ===== v5.3.1: zadnja izbira v menijih ===== */
+.again {
+  display: flex; align-items: center; gap: 10px; margin: 0 0 10px; padding: 8px 10px; border-radius: 14px;
+  background: linear-gradient(90deg, rgba(245, 197, 107, 0.16), rgba(245, 197, 107, 0.04)); border: 1px solid rgba(245, 197, 107, 0.45);
+}
+.again img { width: 54px; height: 42px; object-fit: contain; flex: none; }
+.again > div { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.again small { font-size: 9.5px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); }
+.again b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.again-price { font-weight: 800; font-size: 12.5px; color: #fff4d6; white-space: nowrap; }
+.card.lastpick { border-color: rgba(245, 197, 107, 0.85) !important; box-shadow: 0 0 0 1px rgba(245, 197, 107, 0.5), 0 0 18px rgba(245, 197, 107, 0.22); }
+.card.lastpick::after { content: attr(data-lp); position: absolute; top: 6px; right: 8px; font-size: 9px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gold); }
+.card { position: relative; }

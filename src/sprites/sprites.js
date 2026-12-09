@@ -97,7 +97,29 @@
     poly(ctx, [P(r.x, r.y + r.h, z0), P(r.x + r.w, r.y + r.h, z0), P(r.x + r.w, r.y + r.h, z1), P(r.x, r.y + r.h, z1)], left, edge, 0.6);
     poly(ctx, [P(r.x + r.w, r.y + r.h, z0), P(r.x + r.w, r.y, z0), P(r.x + r.w, r.y, z1), P(r.x + r.w, r.y + r.h, z1)], right, edge, 0.6);
     poly(ctx, [P(r.x, r.y, z1), P(r.x + r.w, r.y, z1), P(r.x + r.w, r.y + r.h, z1), P(r.x, r.y + r.h, z1)], top, o.topEdge || edge, 0.6);
-    if (S.hd && hgt >= 5 && !o.flat) {
+    const rich = S.rich() && !o.flat;
+    if (rich && hgt >= 4 && (r.w + r.h) > 0.25) {
+      // v5.3: svetloba (en vir zgoraj levo): svetlejši vrh, stranice temnejše proti tlom, sijoč sprednji rob
+      const fl = (u, v) => P(r.x + u * r.w, r.y + r.h, z0 + v * hgt);
+      const fr = (u, v) => P(r.x + r.w, r.y + r.h - u * r.h, z0 + v * hgt);
+      const ft = (u, v) => P(r.x + u * r.w, r.y + r.h - v * r.h, z1);
+      shadeFace(ctx, fl, 0.15, 0.34);
+      shadeFace(ctx, fr, 0.05, 0.40);
+      const a = ft(0, 1), b = ft(1, 0);
+      const g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+      g.addColorStop(0, 'rgba(255,255,255,0.2)'); g.addColorStop(1, 'rgba(0,0,0,0.1)');
+      poly(ctx, [ft(0, 0), ft(1, 0), ft(1, 1), ft(0, 1)], g, null);
+      const mt = o.mat === undefined ? autoMat(color) : o.mat;
+      if (mt) { matFace(ctx, fl, mt, 0); matFace(ctx, fr, mt, 1); matFace(ctx, ft, mt, 2, true); }
+      const c0 = P(r.x + r.w, r.y + r.h, z0), c1 = P(r.x + r.w, r.y + r.h, z1);
+      ctx.strokeStyle = 'rgba(255,255,255,0.26)';
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(...P(r.x, r.y + r.h, z1)); ctx.lineTo(...c1); ctx.lineTo(...P(r.x + r.w, r.y, z1));
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+      ctx.beginPath(); ctx.moveTo(...c0); ctx.lineTo(...c1); ctx.stroke();
+    } else if (S.hd && hgt >= 5 && !o.flat) {
       // HD: mehko senčenje ob tleh (ambient occlusion) in svetla obroba zgornjih robov
       // dva prosojna pasova namesto gradienta (bistveno hitreje)
       const c0 = P(r.x + r.w, r.y + r.h, z0), c1 = P(r.x + r.w, r.y + r.h, z1);
@@ -117,6 +139,113 @@
       ctx.stroke();
     }
   }
+
+  /** v5.3.1: material iz barve, kadar ga risba ne poda (kovina, zlato, les, lak). */
+  const MATC = new Map();
+  function autoMat(hex) {
+    if (typeof hex !== 'string' || hex[0] !== '#') return null;
+    let m = MATC.get(hex);
+    if (m !== undefined) return m;
+    let h = hex.slice(1);
+    if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+    const n = parseInt(h, 16);
+    const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+    const sat = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    let hue = 0;
+    if (d) hue = mx === r ? ((g - b) / d + 6) % 6 * 60 : mx === g ? ((b - r) / d + 2) * 60 : ((r - g) / d + 4) * 60;
+    if (sat < 0.16 && l > 0.32 && l < 0.85) m = 'metal';
+    else if (hue >= 36 && hue <= 54 && sat > 0.45 && l > 0.35 && l < 0.72) m = 'gold';
+    else if (hue >= 12 && hue <= 38 && sat > 0.25 && l > 0.08 && l < 0.42) m = 'wood';
+    else if (l < 0.85) m = 'lacquer';
+    else m = null;
+    MATC.set(hex, m);
+    return m;
+  }
+  S.autoMat = autoMat;
+
+  /* ---------- v5.3: svetloba in materiali ----------
+   * Bogato senčenje se nariše samo ob peki (S._baking) in za ikone (S._rich) — draga risba
+   * se tako izvede enkrat na videz, med igro pa se le kopira. */
+  S._rich = false;
+  // nizka kakovost (Standard): brez dodatnega senčenja, peka je hitrejša
+  S.rich = () => S._rich || (S._baking && (!CT.Render || CT.Render.quality !== 'std'));
+  /** Navpična ploskev f(u, v): svetlejša zgoraj, temnejša pri tleh. */
+  function shadeFace(ctx, f, hi, lo) {
+    const a = f(0.5, 1), b = f(0.5, 0);
+    const g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+    g.addColorStop(0, 'rgba(255,255,255,' + hi + ')');
+    g.addColorStop(0.55, 'rgba(0,0,0,0)');
+    g.addColorStop(1, 'rgba(0,0,0,' + lo + ')');
+    poly(ctx, [f(0, 0), f(1, 0), f(1, 1), f(0, 1)], g, null);
+  }
+  S.shadeFace = shadeFace;
+  /** Material na ploskvi f(u, v) (u vzdolž, v navzgor ali v globino):
+   *  metal | chrome | wood | glass | lacquer | velvet | marble | leather */
+  function matFace(ctx, f, mat, seed, flat) {
+    const q = [f(0, 0), f(1, 0), f(1, 1), f(0, 1)];
+    let g;
+    if (mat === 'metal' || mat === 'chrome' || mat === 'gold') {
+      // brušena kovina: sij v pasu, ki teče navpično (na vrhu diagonalno)
+      const a = flat ? f(0, 0) : f(0, 0.5), b = flat ? f(1, 1) : f(1, 0.5);
+      g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+      const k = mat === 'chrome' ? 1.4 : 1;
+      const hi = mat === 'gold' ? '255,240,190' : '255,255,255';
+      g.addColorStop(0, 'rgba(0,0,0,' + (0.14 * k).toFixed(2) + ')');
+      g.addColorStop(0.28, 'rgba(' + hi + ',' + (0.30 * k).toFixed(2) + ')');
+      g.addColorStop(0.4, 'rgba(' + hi + ',0.04)');
+      if (mat === 'chrome') { g.addColorStop(0.7, 'rgba(255,255,255,0.22)'); g.addColorStop(0.78, 'rgba(255,255,255,0)'); }
+      g.addColorStop(1, 'rgba(0,0,0,' + (0.18 * k).toFixed(2) + ')');
+      poly(ctx, q, g, null);
+    } else if (mat === 'lacquer' || mat === 'leather') {
+      const a = f(0, 1), b = f(1, 0);
+      g = ctx.createLinearGradient(a[0], a[1], b[0], b[1]);
+      const k = mat === 'leather' ? 0.5 : 1;
+      g.addColorStop(0, 'rgba(255,255,255,' + (0.26 * k).toFixed(2) + ')');
+      g.addColorStop(0.35, 'rgba(255,255,255,0)');
+      g.addColorStop(1, 'rgba(0,0,0,' + (0.12 * k).toFixed(2) + ')');
+      poly(ctx, q, g, null);
+    } else if (mat === 'glass') {
+      ctx.save();
+      ctx.globalAlpha = 0.22;
+      poly(ctx, [f(0.12, 0), f(0.3, 0), f(0.55, 1), f(0.37, 1)], '#ffffff', null);
+      ctx.globalAlpha = 0.12;
+      poly(ctx, [f(0.42, 0), f(0.48, 0), f(0.73, 1), f(0.67, 1)], '#ffffff', null);
+      ctx.restore();
+    } else if (mat === 'velvet') {
+      const c = f(0.45, 0.55), e = f(1, 0);
+      const rr = Math.max(4, Math.hypot(e[0] - c[0], e[1] - c[1]));
+      g = ctx.createRadialGradient(c[0], c[1], 0, c[0], c[1], rr);
+      g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.6, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.28)');
+      poly(ctx, q, g, null);
+    } else if (mat === 'wood') {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(40,20,5,0.28)';
+      ctx.lineWidth = 0.45;
+      const n = 5;
+      for (let k = 0; k < n; k++) {
+        const v0 = (k + 0.5) / n + (((seed * 7 + k * 13) % 5) - 2) * 0.03;
+        ctx.beginPath();
+        for (let j = 0; j <= 8; j++) {
+          const u = j / 8;
+          const p = flat ? f(v0 + Math.sin(u * 5 + k + seed) * 0.03, u) : f(u, v0 + Math.sin(u * 6 + k * 2 + seed) * 0.025);
+          if (j) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]);
+        }
+        ctx.stroke();
+      }
+      ctx.restore();
+    } else if (mat === 'marble') {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+      ctx.lineWidth = 0.5;
+      for (let k = 0; k < 2; k++) {
+        const a = f(0, 0.2 + k * 0.5), b = f(0.4, 0.5 + k * 0.2), c = f(1, 0.35 + k * 0.4);
+        ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.quadraticCurveTo(b[0], b[1], c[0], c[1]); ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }
+  S.matFace = matFace;
   S.box = box;
   S.hd = true;
 
@@ -163,7 +292,20 @@
     ctx.closePath();
     ctx.fillStyle = side;
     ctx.fill();
+    if (S.rich() && rx > 1.5) {
+      // v5.3: zaobljen sij (svetloba z leve) na plašču valja
+      const g = ctx.createLinearGradient(a[0] - rx, 0, a[0] + rx, 0);
+      g.addColorStop(0, 'rgba(0,0,0,0.18)'); g.addColorStop(0.28, 'rgba(255,255,255,0.24)');
+      g.addColorStop(0.45, 'rgba(255,255,255,0.02)'); g.addColorStop(1, 'rgba(0,0,0,0.34)');
+      ctx.fillStyle = g;
+      ctx.fill();
+    }
     isoEllipse(ctx, tx, ty, z1, rT, top);
+    if (S.rich() && rx > 1.5 && top) {
+      const g = ctx.createRadialGradient(b[0] - rx * 0.3, b[1] - rx * 0.12, 0, b[0], b[1], rx);
+      g.addColorStop(0, 'rgba(255,255,255,0.16)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+      isoEllipse(ctx, tx, ty, z1, rT, g);
+    }
   }
   S.cylinder = cylinder;
 
@@ -322,7 +464,7 @@
     const on = v.active && v.occ[o.idx];
     box(ctx, r, 0, 5, '#1b1d28');
     const b = inset(r, 0.04);
-    box(ctx, b, 5, o.h, def.color);
+    box(ctx, b, 5, o.h, def.color, { mat: 'lacquer' });
     const f = face(b, dir, 5, o.h);
     if (f) {
       quadOn(ctx, f, 0.08, 0.36, 0.92, 0.95, '#07080d');
@@ -605,7 +747,7 @@
     }
     els.push([S.dkp(tc[0], tc[1]) + 0.3, () => {
       const lvl = v.level || 1;
-      box(ctx, tableR, 0, fz, lvl >= 3 ? '#14131c' : lvl >= 2 ? '#5a2410' : '#3b2414', { top: lvl >= 3 ? '#1e1d2a' : lvl >= 2 ? '#3a170a' : '#2a190d' });
+      box(ctx, tableR, 0, fz, lvl >= 3 ? '#14131c' : lvl >= 2 ? '#5a2410' : '#3b2414', { mat: lvl >= 3 ? 'lacquer' : 'wood', top: lvl >= 3 ? '#1e1d2a' : lvl >= 2 ? '#3a170a' : '#2a190d' });
       if (lvl >= 2) {
         // pas pod robom mize: zlat (2) ali LED (3)
         const band = lvl >= 3 ? '#cfe3f5' : '#e2b24a';
@@ -613,6 +755,7 @@
       }
       const felt = inset(tableR, 0.05);
       topQuad(ctx, felt, fz + 0.2, 0, lvl >= 3 ? S.shade(def.color, 0.18) : def.color, null);
+      if (S.rich()) { const fv = vrect(felt); matFace(ctx, (u, v) => Pv(fv.x + u * fv.w, fv.y + fv.h - v * fv.h, fz + 0.25), 'velvet', 0, true); }
       if (lvl >= 2) {
         // emblem na suknu
         const ec = fr.pt(W / 2, (Dd - 0.6) * 0.62);
@@ -762,7 +905,7 @@
     const counter = fr.rect(0.04, 0.02, fr.W - 0.04, 0.48);
     const bt = fr.pt(fr.W / 2, 0.6);
     els.push([S.dkr(shelf), () => {
-      box(ctx, shelf, 0, 30, '#2a1a10');
+      box(ctx, shelf, 0, 30, '#2a1a10', { mat: 'wood' });
       for (let i = 0; i < 9; i++) {
         const t = fr.pt(0.25 + i * ((fr.W - 0.5) / 8), 0.85);
         const p = P(t[0], t[1], 30);
@@ -776,7 +919,8 @@
       S.person(ctx, p[0], p[1], { style: 'staff', skin: '#c68642', hair: '#111', phase: v.t });
     }]);
     els.push([S.dkr(counter) + 1, () => {
-      box(ctx, counter, 0, 22, def.color, { top: '#e8e2d6' });
+      box(ctx, counter, 0, 22, def.color, { mat: 'wood', top: '#e8e2d6' });
+      if (S.rich()) { const cv = vrect(counter); matFace(ctx, (u, v) => Pv(cv.x + u * cv.w, cv.y + cv.h - v * cv.h, 22), 'marble', 0, true); }
       const f = face(counter, fr.dir, 0, 22);
       if (f) {
         glow(ctx, def.accent, 12);
@@ -971,13 +1115,14 @@
       const c = fr.pt(0.5, 0.5);
       const p = P(c[0], c[1], 18);
       const g = ctx.createLinearGradient(p[0] - 8, p[1] - 40, p[0] + 8, p[1]);
-      g.addColorStop(0, '#fff3b0');
-      g.addColorStop(0.5, '#d4af37');
-      g.addColorStop(1, '#8a6d1f');
+      const sc = def.statueCols || ['#fff3b0', '#d4af37', '#8a6d1f'];
+      g.addColorStop(0, sc[0]);
+      g.addColorStop(0.5, sc[1]);
+      g.addColorStop(1, sc[2]);
       ctx.fillStyle = g;
       ctx.beginPath(); ctx.ellipse(p[0], p[1] - 14, 6, 14, 0, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(p[0], p[1] - 32, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#d4af37';
+      ctx.strokeStyle = sc[1];
       ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(p[0] + 4, p[1] - 22); ctx.lineTo(p[0] + 11, p[1] - 38); ctx.stroke();
       S.dyn(ctx, (ctx) => {
@@ -1282,9 +1427,17 @@
     S._seg = 0; // v5.2: števec plasti peke (glej S.dyn)
     fn(ctx, it, def, fr, v, els);
     if (!v.icon && def.style !== 'pool' && def.style !== 'loungeSofa' && def.style !== 'toilet' && def.group !== 'hotel') {
-      // mehka senca (zamaknjena proti svetlobi)
-      const r = { x: it.x + 0.12, y: it.y + 0.12, w: s[0], h: s[1] };
-      poly(ctx, [P(r.x, r.y, 0), P(r.x + r.w, r.y, 0), P(r.x + r.w, r.y + r.h, 0), P(r.x, r.y + r.h, 0)], 'rgba(0,0,0,0.22)', null);
+      // mehka senca (zamaknjena stran od svetlobe; v5.3: plasti z mehkim robom, smer vezana na zaslon)
+      const vr = vrect({ x: it.x, y: it.y, w: s[0], h: s[1] });
+      if (S.rich()) {
+        for (let k = 0; k < 4; k++) {
+          const gr = -0.05 + k * 0.07, o = 0.1 + k * 0.03;
+          const x0 = vr.x + o - gr, y0 = vr.y + o - gr, x1 = vr.x + vr.w + o + gr, y1 = vr.y + vr.h + o + gr;
+          poly(ctx, [Pv(x0, y0, 0), Pv(x1, y0, 0), Pv(x1, y1, 0), Pv(x0, y1, 0)], 'rgba(0,0,0,' + [0.13, 0.08, 0.05, 0.03][k] + ')', null);
+        }
+      } else {
+        poly(ctx, [Pv(vr.x + 0.12, vr.y + 0.12, 0), Pv(vr.x + vr.w + 0.12, vr.y + 0.12, 0), Pv(vr.x + vr.w + 0.12, vr.y + vr.h + 0.12, 0), Pv(vr.x + 0.12, vr.y + vr.h + 0.12, 0)], 'rgba(0,0,0,0.22)', null);
+      }
     }
     const lvl = it.level || 1;
     if (lvl >= 2) { if (S.upUnder) S.upUnder(ctx, it, def, v, lvl); else upgradeAura(ctx, it, def, s, v, lvl); }
