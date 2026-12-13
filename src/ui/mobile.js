@@ -67,6 +67,7 @@
       '<button class="mh-btn' + (sp === 0 ? ' on' : '') + '" data-action="pauseToggle" aria-label="Pavza">' + (sp === 0 ? '▶' : '❚❚') + '</button>' +
       '<button class="mh-btn spd" data-action="speedCycle" aria-label="Hitrost">' + (sp === 0 ? (UI.lastSpeed || 1) : sp) + 'x</button>' +
       '<button class="mh-btn" data-action="soundCycle" aria-label="Zvok">' + CFG.SOUND_LEVELS[s.settings.soundLevel].icon + '</button>' +
+      '<span data-rx-slot></span>' +
       '</div>';
     UI.setHtml($('hud'), html, force);
   };

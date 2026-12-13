@@ -1,6 +1,6 @@
 // Casino Tycoon – service worker
 // Ob vsaki novi verziji igre povečaj VERSION, da se igralcem posodobi.
-const VERSION = 'ct-v5.4.2';
+const VERSION = 'ct-v5.4.3';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', (e) => {
@@ -17,6 +17,8 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  /* RAXDEV Cloud in katalog vedno iz omrežja (brez povezave aplikacija teče naprej brez prijave) */
+  { const p = new URL(e.request.url).pathname; if (p.startsWith('/assets/') || p === '/catalog.json') return; }
   const url = new URL(req.url);
   // Igra (HTML): najprej omrežje, da igralci vedno dobijo zadnjo verzijo; brez povezave iz predpomnilnika
   if (req.mode === 'navigate' || (url.origin === location.origin && url.pathname.endsWith('.html'))) {

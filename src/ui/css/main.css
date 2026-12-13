@@ -1104,3 +1104,14 @@ body.m-land .lx-cont-card { padding: 12px; align-self: center; } body.m-land .lx
 @media (prefers-reduced-motion: reduce) { .lx-main { animation: none; } }
 body.m .lx-cont-card { align-self: stretch; } @media (max-width: 700px) { .lx-cont-card { align-self: stretch; } }
 
+/* RAXDEV račun na telefonu: tik pod glavo desno, da glava ostane nespremenjena */
+.mh-ctrl [data-rx-slot] { position: absolute; right: 8px; top: calc(100% + 6px); min-width: 36px; min-height: 36px; }
+.mh-ctrl .rxc { --rxc-s: 36px !important; }
+/* odprt meni računa mora biti nad vsemi ploščami igre */
+#hud:has(.rxc-pop:not([hidden])) { z-index: 99999; }
+/* oznaka BETA se umakne pod gumb računa */
+body.m:not(.m-land) #betaTag { top: calc(var(--hud-h) + 48px); }
+/* mehurček pomočnika ne sme prekrivati menija računa */
+body:has(.rxc-pop:not([hidden])) #helperFab { visibility: hidden; }
+/* meni se odpre pod gumbom, da ga ne prekrije */
+@media (max-width: 520px) { #hud .mh-ctrl .rxc-pop { top: 100px !important; max-height: calc(100vh - 120px) !important; } }

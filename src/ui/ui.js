@@ -170,6 +170,7 @@
       '</div>' +
       '<div class="seg" title="Zvok (tipka M)">' + CFG.SOUND_LEVELS.map((L, i) =>
         '<button data-action="soundLevel" data-v="' + i + '" class="snd' + (s.settings.soundLevel === i ? ' on' : '') + '" title="Zvok: ' + L.name + '">' + L.icon + '</button>').join('') + '</div>' +
+      '<span data-rx-slot></span>' +
       '<div class="seg"><button data-action="mixer" title="Zvok in mešalnik">🎚️</button><button data-action="menu" title="Nastavitve">⚙️</button></div>' +
       '</div>';
     UI.setHtml($('hud'), html);

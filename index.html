@@ -1123,6 +1123,17 @@ body.m-land .lx-cont-card { padding: 12px; align-self: center; } body.m-land .lx
 @media (prefers-reduced-motion: reduce) { .lx-main { animation: none; } }
 body.m .lx-cont-card { align-self: stretch; } @media (max-width: 700px) { .lx-cont-card { align-self: stretch; } }
 
+/* RAXDEV račun na telefonu: tik pod glavo desno, da glava ostane nespremenjena */
+.mh-ctrl [data-rx-slot] { position: absolute; right: 8px; top: calc(100% + 6px); min-width: 36px; min-height: 36px; }
+.mh-ctrl .rxc { --rxc-s: 36px !important; }
+/* odprt meni računa mora biti nad vsemi ploščami igre */
+#hud:has(.rxc-pop:not([hidden])) { z-index: 99999; }
+/* oznaka BETA se umakne pod gumb računa */
+body.m:not(.m-land) #betaTag { top: calc(var(--hud-h) + 48px); }
+/* mehurček pomočnika ne sme prekrivati menija računa */
+body:has(.rxc-pop:not([hidden])) #helperFab { visibility: hidden; }
+/* meni se odpre pod gumbom, da ga ne prekrije */
+@media (max-width: 520px) { #hud .mh-ctrl .rxc-pop { top: 100px !important; max-height: calc(100vh - 120px) !important; } }
 </style>
 <style>
 /* ===== v5.0: beta oznaka, denarnica, dnevnik na celi strani, sodobnejša okna ===== */
@@ -1527,6 +1538,11 @@ body.m .tier-h { grid-template-columns: auto auto 1fr; }
 body.m .tier-h small { grid-column: 1 / -1; order: 3; white-space: normal; }
 body.m .tier-h em { order: 2; justify-self: end; }
 </style>
+<!-- RAXDEV Cloud: ena Google prijava, meni aplikacij in shranjevanje v oblak (mora biti pred kodo aplikacije) -->
+<script src="/assets/rx-cloud/rx-cloud.js"></script>
+<script>if (window.RXCloud) RXCloud.init({ app: 'casino-tycoon', compact: true, size: 38, slot: '[data-rx-slot]', theme: 'dark', every: 60,
+  keys: /^casinoTycoon\.save\.v1(\.beta)?$/,
+  describe: function (s) { try { var d = JSON.parse(s[Object.keys(s)[0]]); return 'Dan ' + (Math.floor(d.clock / 1440) + 1) + ' · $' + Math.round(d.cash).toLocaleString('sl-SI'); } catch (e) { return ''; } } });</script>
 </head>
 <body>
   <div id="app">
@@ -14965,6 +14981,7 @@ window.CT = window.CT || {};
       '</div>' +
       '<div class="seg" title="Zvok (tipka M)">' + CFG.SOUND_LEVELS.map((L, i) =>
         '<button data-action="soundLevel" data-v="' + i + '" class="snd' + (s.settings.soundLevel === i ? ' on' : '') + '" title="Zvok: ' + L.name + '">' + L.icon + '</button>').join('') + '</div>' +
+      '<span data-rx-slot></span>' +
       '<div class="seg"><button data-action="mixer" title="Zvok in mešalnik">🎚️</button><button data-action="menu" title="Nastavitve">⚙️</button></div>' +
       '</div>';
     UI.setHtml($('hud'), html);
@@ -16124,6 +16141,7 @@ window.CT = window.CT || {};
       '<button class="mh-btn' + (sp === 0 ? ' on' : '') + '" data-action="pauseToggle" aria-label="Pavza">' + (sp === 0 ? '▶' : '❚❚') + '</button>' +
       '<button class="mh-btn spd" data-action="speedCycle" aria-label="Hitrost">' + (sp === 0 ? (UI.lastSpeed || 1) : sp) + 'x</button>' +
       '<button class="mh-btn" data-action="soundCycle" aria-label="Zvok">' + CFG.SOUND_LEVELS[s.settings.soundLevel].icon + '</button>' +
+      '<span data-rx-slot></span>' +
       '</div>';
     UI.setHtml($('hud'), html, force);
   };
@@ -17859,7 +17877,7 @@ window.CT = window.CT || {};
       bgSvg() + '<div class="lx-shade"></div>' +
       '<main class="lx-main">' +
       '<div class="lx-top"><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v5.4.2</b></span><span class="lx-chip lx-beta">BETA</span>' +
-      '<span class="lx-lang" data-notr><button data-ld-lang="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">SL</button><button data-ld-lang="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">EN</button></span></span>' +
+      '<span class="lx-lang" data-notr><button data-ld-lang="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">SL</button><button data-ld-lang="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">EN</button></span><span data-rx-slot></span></span>' +
       (canContinue ? '<span class="lx-chip">🏆 Najvišja raven: <b>' + lvName + '</b></span>' : '<span class="lx-chip">🎰 <b>' + itemsN + '+</b> naprav in miz</span>') + '</div>' +
       '<section class="lx-left">' +
       '<div class="lx-kicker">Zgradi · Upravljaj · Osvoji svet</div>' +

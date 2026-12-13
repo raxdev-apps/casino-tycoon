@@ -31,6 +31,11 @@
 <style>
 <!-- @css src/ui/css/v541.css -->
 </style>
+<!-- RAXDEV Cloud: ena Google prijava, meni aplikacij in shranjevanje v oblak (mora biti pred kodo aplikacije) -->
+<script src="/assets/rx-cloud/rx-cloud.js"></script>
+<script>if (window.RXCloud) RXCloud.init({ app: 'casino-tycoon', compact: true, size: 38, slot: '[data-rx-slot]', theme: 'dark', every: 60,
+  keys: /^casinoTycoon\.save\.v1(\.beta)?$/,
+  describe: function (s) { try { var d = JSON.parse(s[Object.keys(s)[0]]); return 'Dan ' + (Math.floor(d.clock / 1440) + 1) + ' · $' + Math.round(d.cash).toLocaleString('sl-SI'); } catch (e) { return ''; } } });</script>
 </head>
 <body>
   <div id="app">

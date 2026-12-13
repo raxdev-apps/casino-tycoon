@@ -88,7 +88,7 @@
       bgSvg() + '<div class="lx-shade"></div>' +
       '<main class="lx-main">' +
       '<div class="lx-top"><span style="display:inline-flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="lx-chip"><i class="lx-dot"></i> Casino Tycoon · <b>v5.4.2</b></span><span class="lx-chip lx-beta">BETA</span>' +
-      '<span class="lx-lang" data-notr><button data-ld-lang="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">SL</button><button data-ld-lang="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">EN</button></span></span>' +
+      '<span class="lx-lang" data-notr><button data-ld-lang="sl" class="' + (CT.LANG === 'sl' ? 'on' : '') + '">SL</button><button data-ld-lang="en" class="' + (CT.LANG === 'en' ? 'on' : '') + '">EN</button></span><span data-rx-slot></span></span>' +
       (canContinue ? '<span class="lx-chip">🏆 Najvišja raven: <b>' + lvName + '</b></span>' : '<span class="lx-chip">🎰 <b>' + itemsN + '+</b> naprav in miz</span>') + '</div>' +
       '<section class="lx-left">' +
       '<div class="lx-kicker">Zgradi · Upravljaj · Osvoji svet</div>' +
